@@ -1,0 +1,146 @@
+// Code shown in content pages without a picture. Kept here only so it compiles; never rendered.
+@file:OptIn(
+    androidx.compose.foundation.layout.ExperimentalGridApi::class,
+    androidx.compose.foundation.layout.ExperimentalFlexBoxApi::class,
+)
+
+package samples.checks
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.animation.animateBounds
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.foundation.background
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.graphicsLayer
+
+@Composable
+fun GridSnippet() {
+    Grid(
+        config = {
+            column(120.dp)   // a fixed column
+            column(1.fr)     // takes the rest
+            row(48.dp)
+            row(48.dp)
+            gap(8.dp)
+        },
+    ) {
+        Text("Name")
+        Text("Ada Lovelace")
+        Text("Notes", Modifier.gridItem(row = 2, column = 1))
+        Text("First programmer", Modifier.gridItem(row = 2, column = 2))
+    }
+}
+
+@Composable
+fun FlexBoxSnippet() {
+    FlexBox(
+        config = FlexBoxConfig {
+            direction(FlexDirection.Row)
+            wrap(FlexWrap.Wrap)
+            gap(8.dp)
+        },
+    ) {
+        Text("Grows", Modifier.flex { grow(1f) })
+        Text("Fixed")
+        Text("Shrinks first", Modifier.flex { shrink(2f) })
+    }
+}
+
+@Composable
+private fun Item(modifier: Modifier) = Text("Item", modifier)
+
+@OptIn(androidx.compose.animation.ExperimentalSharedTransitionApi::class)
+@Composable
+fun LookaheadSnippet(wide: Boolean) {
+    androidx.compose.ui.layout.LookaheadScope {
+        val itemModifier = Modifier.animateBounds(this)
+        if (wide) Row { Item(itemModifier); Item(itemModifier) }
+        else Column { Item(itemModifier); Item(itemModifier) }
+    }
+}
+
+@Composable private fun Header() = Text("Header")
+@Composable private fun Body(headerHeight: Int) = Text("Body below $headerHeight px")
+
+@Composable
+fun SubcomposeSnippet() {
+    androidx.compose.ui.layout.SubcomposeLayout { constraints ->
+        val header = subcompose("header") { Header() }.map { it.measure(constraints) }
+        val headerHeight = header.sumOf { it.height }
+        val body = subcompose("body") { Body(headerHeight) }.map { it.measure(constraints) }
+        layout(constraints.maxWidth, constraints.maxHeight) {
+            header.forEach { it.place(0, 0) }
+            body.forEach { it.place(0, headerHeight) }
+        }
+    }
+}
+
+/* ---------- Animation guide ---------- */
+
+@Composable
+fun AnimSnippets(selected: Boolean, expanded: Boolean, visible: Boolean, count: Int) {
+    val size by androidx.compose.animation.core.animateDpAsState(if (selected) 64.dp else 48.dp, label = "size")
+    val color by androidx.compose.animation.animateColorAsState(
+        if (selected) androidx.compose.material3.MaterialTheme.colorScheme.primary
+        else androidx.compose.material3.MaterialTheme.colorScheme.surfaceVariant,
+        label = "color",
+    )
+    Box(Modifier.size(size).background(color))
+
+    val alpha by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (selected) 1f else 0.4f,
+        animationSpec = androidx.compose.animation.core.tween(durationMillis = 300),
+        label = "alpha",
+    )
+    val bouncy by androidx.compose.animation.core.animateDpAsState(
+        targetValue = if (selected) 16.dp else 0.dp,
+        animationSpec = androidx.compose.animation.core.spring(
+            dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy,
+            stiffness = androidx.compose.animation.core.Spring.StiffnessLow,
+        ),
+        label = "offset",
+    )
+    val themed by androidx.compose.animation.core.animateDpAsState(
+        targetValue = if (selected) 16.dp else 0.dp,
+        animationSpec = androidx.compose.material3.MaterialTheme.motionScheme.defaultSpatialSpec(),
+        label = "themed",
+    )
+
+    androidx.compose.animation.AnimatedVisibility(
+        visible = visible,
+        enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.expandVertically(),
+        exit = androidx.compose.animation.fadeOut() + androidx.compose.animation.shrinkVertically(),
+    ) { Text("Details") }
+
+    androidx.compose.animation.AnimatedContent(targetState = count, label = "count") { value -> Text("$value") }
+    androidx.compose.animation.Crossfade(targetState = selected, label = "fade") { s -> Text(if (s) "On" else "Off") }
+
+    Column(Modifier.animateContentSize()) { Text(if (expanded) "Long text..." else "Short") }
+
+    val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "pulse")
+    val pulse by transition.animateFloat(
+        initialValue = 0.6f,
+        targetValue = 1f,
+        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+            androidx.compose.animation.core.tween(800),
+            androidx.compose.animation.core.RepeatMode.Reverse,
+        ),
+        label = "pulse",
+    )
+    Text("Live", Modifier.graphicsLayer { this.alpha = pulse * alpha; translationX = bouncy.toPx() + themed.toPx() })
+}
+
+@Composable
+fun AnimatableSnippet(target: Float) {
+    val offset = remember { androidx.compose.animation.core.Animatable(0f) }
+    androidx.compose.runtime.LaunchedEffect(target) {
+        offset.animateTo(target)
+    }
+    Text("Moves", Modifier.graphicsLayer { translationX = offset.value })
+}

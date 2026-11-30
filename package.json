@@ -1,0 +1,14 @@
+{
+  "name": "material3-compose-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "extract": "node tools/gradle.mjs :extractor:run",
+    "render": "node tools/gradle.mjs :examples:run",
+    "all": "npm run extract && npm run render && npm run build"
+  },
+  "dependencies": {
+    "marked": "15.0.12"
+  }
+}

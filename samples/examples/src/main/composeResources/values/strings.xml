@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Trail Notes</string>
+    <string name="launch">Launch</string>
+    <string name="greeting">Hello, %1$s!</string>
+</resources>
