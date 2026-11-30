@@ -90,6 +90,6 @@ application {
 tasks.named<JavaExec>("run") {
     workingDir = rootProject.projectDir.parentFile
     // Optional filter: ./gradlew :examples:run --args="button."
-    args = listOf("site/img") + (project.findProperty("only")?.toString()?.let { listOf(it) } ?: emptyList())
+    args = listOf("img") + (project.findProperty("only")?.toString()?.let { listOf(it) } ?: emptyList())
     jvmArgs("-Djava.awt.headless=true", "-Dskiko.renderApi=SOFTWARE")
 }

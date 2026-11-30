@@ -10,7 +10,7 @@ Open `site/index.html` in a browser.
 npm install
 npm run all        # extract API, render pictures, build site
 npm run extract    # api/material3.json from the sources jars in ~/.gradle/caches
-npm run render     # site/img/*.png from samples/examples
+npm run render     # img/*.png from samples/examples (committed, copied into site/img by the build)
 npm run build      # site/*.html
 ```
 

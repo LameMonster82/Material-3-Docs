@@ -85,7 +85,7 @@ private fun renderPng(ex: Example, dark: Boolean): ByteArray {
 }
 
 fun main(args: Array<String>) {
-    val outDir = File(args.getOrElse(0) { "site/img" }).apply { mkdirs() }
+    val outDir = File(args.getOrElse(0) { "img" }).apply { mkdirs() }
     val filter = args.getOrNull(1)
     val todo = EXAMPLES.filter { filter == null || it.id.startsWith(filter) }
     var failed = 0

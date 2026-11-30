@@ -388,7 +388,7 @@ function makeLinker(from) {
   function example(id, file) {
     const ex = examples.get(id);
     if (!ex) throw new Error(`${file ?? 'content'}: unknown example '${id}'`);
-    const size = pngSize(path.join(OUT, 'img', `${id}-light.png`));
+    const size = pngSize(path.join(ROOT, 'img', `${id}-light.png`));
     if (!size) console.warn(`  ! no picture for ${id} (run: npm run render)`);
     const dim = size ? ` width="${size.w / 2}" height="${size.h / 2}"` : '';
     const tag = ex.theme === 'expressive' ? '<span class="tag">Expressive theme</span>' : '';
@@ -931,7 +931,7 @@ function galleryPage() {
     for (const c of sortItems(list, order.Material)) {
       const t = resolveName(c.meta.api);
       const thumb = c.meta.thumb;
-      const size = thumb && pngSize(path.join(OUT, 'img', `${thumb}-light.png`));
+      const size = thumb && pngSize(path.join(ROOT, 'img', `${thumb}-light.png`));
       const img = thumb ? `<picture><source srcset="img/${thumb}-dark.png" media="(prefers-color-scheme: dark)"><img src="img/${thumb}-light.png" alt=""${size ? ` width="${size.w / 2}" height="${size.h / 2}"` : ''}></picture>` : '';
       b += `<a href="${L.toTarget(t)}"><div class="thumb">${img}</div><div class="name">${esc(c.meta.title)}</div><div class="desc">${L.md(c.meta.summary ?? '', { inline: true, file: c.file })}</div></a>`;
     }
@@ -988,6 +988,8 @@ for (const f of fs.existsSync(path.join(OUT, 'api')) ? fs.readdirSync(path.join(
 fs.mkdirSync(OUT, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'style', 'site.css'), path.join(OUT, 'style.css'));
 fs.copyFileSync(path.join(ROOT, 'style', 'search.js'), path.join(OUT, 'search.js'));
+// Pictures are rendered into img/ (committed), so the site builds with Node only, no Java.
+fs.cpSync(path.join(ROOT, 'img'), path.join(OUT, 'img'), { recursive: true });
 
 let errors = 0;
 for (const fq of pages) {
