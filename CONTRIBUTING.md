@@ -139,7 +139,8 @@ Write one Kotlin file in `samples/examples/src/main/kotlin/samples/screens/` wit
 
 1. Add a `Lib(...)` to `LIBS` in `samples/extractor/src/main/kotlin/m3docs/Extract.kt`. `primary = true` gives
    every declaration a page. Use `repo = "https://dl.google.com/android/maven2"` for androidx libraries.
-   If the Compose Multiplatform sources jar is empty, read the androidx one instead.
+   If the Compose Multiplatform sources jar is empty, read the androidx one instead. Sources jars missing from the Gradle cache
+   are downloaded from `repo` into `.cache/sources/`.
 2. Add the dependency to `samples/examples/build.gradle.kts` so examples can use it.
 3. `npm run extract`.
 

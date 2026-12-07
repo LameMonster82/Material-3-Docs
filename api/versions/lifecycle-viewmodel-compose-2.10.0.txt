@@ -1,0 +1,15 @@
+androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner.current
+androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner.provides
+androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner.provides(viewModelStoreOwner
+androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner.provides{viewModelStoreOwner}
+androidx.lifecycle.viewmodel.compose.viewModel
+androidx.lifecycle.viewmodel.compose.viewModel(extras
+androidx.lifecycle.viewmodel.compose.viewModel(factory
+androidx.lifecycle.viewmodel.compose.viewModel(initializer
+androidx.lifecycle.viewmodel.compose.viewModel(key
+androidx.lifecycle.viewmodel.compose.viewModel(modelClass
+androidx.lifecycle.viewmodel.compose.viewModel(viewModelStoreOwner
+androidx.lifecycle.viewmodel.compose.viewModel{extras,factory,key,modelClass,viewModelStoreOwner}
+androidx.lifecycle.viewmodel.compose.viewModel{extras,factory,key,viewModelStoreOwner}
+androidx.lifecycle.viewmodel.compose.viewModel{initializer,key,viewModelStoreOwner}

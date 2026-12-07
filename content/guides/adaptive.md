@@ -1,7 +1,7 @@
 ---
 title: Adaptive layouts
 summary: Window size classes, switching between a navigation bar and a rail, and list-detail layouts.
-order: 9
+order: 10
 ---
 
 An adaptive app changes its layout with the window size: a bar at the bottom on a phone, a rail at the side on a tablet, two panes on a desktop. On desktop, the user can resize the window at any time, so this matters there too.

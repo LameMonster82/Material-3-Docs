@@ -59,9 +59,19 @@ private fun Themed(theme: Theme, dark: Boolean, content: @Composable () -> Unit)
         // Surface paints the page background colour, so pictures blend into the docs page.
         Surface(color = MaterialTheme.colorScheme.surface) { content() }
     }
-    when (theme) {
-        Theme.BASELINE -> MaterialTheme(colorScheme = colors, typography = InterTypography, content = body)
-        Theme.EXPRESSIVE -> MaterialExpressiveTheme(colorScheme = colors, motionScheme = MotionScheme.expressive(), typography = InterTypography, content = body)
+    // Like a window or an Activity in an app: an owner for viewModel(), so ViewModel examples work.
+    val viewModelOwner = androidx.compose.runtime.remember {
+        object : androidx.lifecycle.ViewModelStoreOwner {
+            override val viewModelStore = androidx.lifecycle.ViewModelStore()
+        }
+    }
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner provides viewModelOwner,
+    ) {
+        when (theme) {
+            Theme.BASELINE -> MaterialTheme(colorScheme = colors, typography = InterTypography, content = body)
+            Theme.EXPRESSIVE -> MaterialExpressiveTheme(colorScheme = colors, motionScheme = MotionScheme.expressive(), typography = InterTypography, content = body)
+        }
     }
 }
 

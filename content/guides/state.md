@@ -119,13 +119,13 @@ Without it, everything reading `showButton` would recompose on every scrolled pi
 
 ## State from outside Compose
 
-App data often lives in a class outside the UI, like a ViewModel, as a Kotlin `StateFlow`. Turn it into Compose state with `collectAsState()`:
+App data often lives in a [[ViewModel]], as a Kotlin `StateFlow`. Turn it into Compose state with [[collectAsStateWithLifecycle]]:
 
 ```kotlin
-val uiState by viewModel.uiState.collectAsState()
+val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 ```
 
-On Android, prefer `collectAsStateWithLifecycle()` from `androidx.lifecycle:lifecycle-runtime-compose`, which also exists for Compose Multiplatform. It stops collecting while the app is in the background.
+It stops collecting while the screen is in the background. `collectAsState()` does the same without pausing. See the [ViewModel guide](viewmodel.html).
 
 ## Summary
 
@@ -138,4 +138,4 @@ On Android, prefer `collectAsStateWithLifecycle()` from `androidx.lifecycle:life
 | Call a suspend function on click | `val scope = rememberCoroutineScope()` + `scope.launch { }` |
 | Run once when shown | `LaunchedEffect(Unit) { }` |
 | Compute from fast-changing state | `remember { derivedStateOf { ... } }` |
-| Data from a ViewModel | `flow.collectAsState()` |
+| Data from a ViewModel | `flow.collectAsStateWithLifecycle()` |

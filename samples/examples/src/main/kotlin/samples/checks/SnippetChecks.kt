@@ -13,6 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.animation.animateBounds
 import androidx.compose.animation.togetherWith
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewmodel.initializer
 import kotlinx.serialization.modules.polymorphic
 import kotlinx.serialization.modules.subclass
 import androidx.compose.runtime.setValue
@@ -229,4 +232,56 @@ fun TransitionSnippet(backStack: androidx.compose.runtime.snapshots.SnapshotStat
             }) { Text("Item") }
         },
     )
+}
+
+/* ---------- ViewModel guide ---------- */
+
+/** Keeps the draft text through process death with a SavedStateHandle. */
+class EditorViewModel(private val savedState: androidx.lifecycle.SavedStateHandle) : androidx.lifecycle.ViewModel() {
+    val draft: kotlinx.coroutines.flow.StateFlow<String> = savedState.getStateFlow("draft", "")
+    fun onDraftChange(text: String) { savedState["draft"] = text }
+}
+
+@Composable
+fun EditorSnippet() {
+    val vm = androidx.lifecycle.viewmodel.compose.viewModel { EditorViewModel(createSavedStateHandle()) }
+    val draft by vm.draft.collectAsStateWithLifecycle()
+    Text(draft)
+}
+
+/** A ViewModel that needs an argument: the id of the note it shows. */
+class NoteViewModel(val noteId: Int) : androidx.lifecycle.ViewModel()
+
+@Composable
+fun PerScreenViewModelSnippet() {
+    val backStack = remember { androidx.compose.runtime.mutableStateListOf<Any>(HomeKey) }
+    androidx.navigation3.ui.NavDisplay(
+        backStack = backStack,
+        onBack = { backStack.removeLastOrNull() },
+        entryDecorators = listOf(
+            androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator(),
+            // Each entry gets its own ViewModels, cleared when the entry leaves the back stack.
+            androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator(),
+        ),
+        entryProvider = androidx.navigation3.runtime.entryProvider {
+            entry<HomeKey> { Text("Home") }
+            entry<ItemKey> { key ->
+                val vm = androidx.lifecycle.viewmodel.compose.viewModel { NoteViewModel(key.id) }
+                Text("Note ${vm.noteId}")
+            }
+        },
+    )
+}
+
+val notesFactory = androidx.lifecycle.viewmodel.viewModelFactory {
+    initializer { EditorViewModel(createSavedStateHandle()) }
+}
+
+@Composable
+fun LifecycleSnippet(onRefresh: () -> Unit) {
+    // Runs when the screen is resumed (shown and in front), and again each time it comes back.
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
+        onRefresh()
+        onPauseOrDispose { }
+    }
 }

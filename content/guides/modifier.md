@@ -1,7 +1,7 @@
 ---
 title: Modifier
 summary: What a Modifier is, why the order matters, and the modifiers for size, looks, clicks, scrolling and layout.
-order: 2
+order: 3
 ---
 
 Almost every composable has a `modifier` parameter. A [[Modifier]] changes how an element is sized, placed, drawn, and how it reacts to input, without the composable having a parameter for each.

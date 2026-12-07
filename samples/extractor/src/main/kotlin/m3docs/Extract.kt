@@ -43,13 +43,27 @@ val LIBS = listOf(
     Lib("navigation3-runtime", "androidx.navigation3", "navigation3-runtime", "1.2.0", primary = true, repo = "https://dl.google.com/android/maven2"),
     Lib("navigation3-ui", "org.jetbrains.androidx.navigation3", "navigation3-ui", "1.2.0", primary = true),
     Lib("adaptive-navigation3", "org.jetbrains.compose.material3.adaptive", "adaptive-navigation3", "1.3.0", primary = true),
+    // Lifecycle and ViewModel: the CMP sources jars are empty; read androidx (same API and version numbers).
+    Lib("lifecycle-viewmodel", "androidx.lifecycle", "lifecycle-viewmodel", "2.11.0", primary = true, repo = "https://dl.google.com/android/maven2"),
+    Lib("lifecycle-viewmodel-compose", "androidx.lifecycle", "lifecycle-viewmodel-compose", "2.11.0", primary = true, repo = "https://dl.google.com/android/maven2"),
+    Lib("lifecycle-runtime-compose", "androidx.lifecycle", "lifecycle-runtime-compose", "2.11.0", primary = true, repo = "https://dl.google.com/android/maven2"),
+    Lib("lifecycle-viewmodel-savedstate", "androidx.lifecycle", "lifecycle-viewmodel-savedstate", "2.11.0", primary = true, repo = "https://dl.google.com/android/maven2"),
+    Lib("lifecycle-viewmodel-navigation3", "androidx.lifecycle", "lifecycle-viewmodel-navigation3", "2.11.0", primary = true, repo = "https://dl.google.com/android/maven2"),
 )
 
 fun findSourcesJar(lib: Lib): File {
     val dir = File(System.getProperty("user.home"), ".gradle/caches/modules-2/files-2.1/${lib.group}/${lib.artifact}/${lib.version}")
     val name = "${lib.artifact}-${lib.version}-sources.jar"
-    return dir.walk().firstOrNull { it.name == name }
-        ?: error("Missing $name in $dir. Add the dependency to a Gradle build once so it gets downloaded.")
+    dir.walk().firstOrNull { it.name == name }?.let { return it }
+    // Not in the Gradle cache (IDEs download sources only on demand): fetch it from the library's repository.
+    val cached = File(".cache/sources", name)
+    if (!cached.exists()) {
+        cached.parentFile.mkdirs()
+        val url = "${lib.repo}/${lib.group.replace('.', '/')}/${lib.artifact}/${lib.version}/$name"
+        println("Downloading $url")
+        java.net.URI(url).toURL().openStream().use { input -> cached.outputStream().use { input.copyTo(it) } }
+    }
+    return cached
 }
 
 /**
@@ -522,6 +536,12 @@ val SINCE_VERSIONS = mapOf(
     // Navigation 3: 1.0 of the CMP UI library was only released as alphas, so 1.1 is its baseline.
     "navigation3-runtime" to listOf("1.0.1", "1.1.7"),
     "navigation3-ui" to listOf("1.1.2"),
+    // Lifecycle 2.8 (2024) is the baseline.
+    "lifecycle-viewmodel" to listOf("2.8.7", "2.9.4", "2.10.0"),
+    "lifecycle-viewmodel-compose" to listOf("2.8.7", "2.9.4", "2.10.0"),
+    "lifecycle-runtime-compose" to listOf("2.8.7", "2.9.4", "2.10.0"),
+    "lifecycle-viewmodel-savedstate" to listOf("2.8.7", "2.9.4", "2.10.0"),
+    "lifecycle-viewmodel-navigation3" to listOf("2.10.0"),
 )
 
 /** Keys of a declaration list: "fq" for each declaration, "fq(param" for each parameter,

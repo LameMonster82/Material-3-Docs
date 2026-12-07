@@ -79,6 +79,31 @@
       "id": "adaptive-navigation3",
       "coords": "org.jetbrains.compose.material3.adaptive:adaptive-navigation3:1.3.0",
       "primary": true
+    },
+    {
+      "id": "lifecycle-viewmodel",
+      "coords": "androidx.lifecycle:lifecycle-viewmodel:2.11.0",
+      "primary": true
+    },
+    {
+      "id": "lifecycle-viewmodel-compose",
+      "coords": "androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0",
+      "primary": true
+    },
+    {
+      "id": "lifecycle-runtime-compose",
+      "coords": "androidx.lifecycle:lifecycle-runtime-compose:2.11.0",
+      "primary": true
+    },
+    {
+      "id": "lifecycle-viewmodel-savedstate",
+      "coords": "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0",
+      "primary": true
+    },
+    {
+      "id": "lifecycle-viewmodel-navigation3",
+      "coords": "androidx.lifecycle:lifecycle-viewmodel-navigation3:2.11.0",
+      "primary": true
     }
   ],
   "decls": [
@@ -208905,6 +208930,3537 @@
       "refs": {
         "PaneExpansionState": "androidx.compose.material3.adaptive.layout.PaneExpansionState"
       }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/HasDefaultViewModelProviderFactory.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "interface",
+      "name": "HasDefaultViewModelProviderFactory",
+      "fq": "androidx.lifecycle.HasDefaultViewModelProviderFactory",
+      "doc": "Interface that marks a [ViewModelStoreOwner] as having a default [ViewModelProvider.Factory] for\nuse with [ViewModelProvider].",
+      "line": 26
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/HasDefaultViewModelProviderFactory.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.HasDefaultViewModelProviderFactory",
+      "kind": "property",
+      "name": "defaultViewModelProviderFactory",
+      "fq": "androidx.lifecycle.HasDefaultViewModelProviderFactory.defaultViewModelProviderFactory",
+      "type": "ViewModelProvider.Factory",
+      "value": "DefaultViewModelProviderFactory",
+      "doc": "Returns the default [ViewModelProvider.Factory] that should be used when no custom `Factory`\nis provided to the [ViewModelProvider] constructors.",
+      "line": 31,
+      "refs": {
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/HasDefaultViewModelProviderFactory.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.HasDefaultViewModelProviderFactory",
+      "kind": "property",
+      "name": "defaultViewModelCreationExtras",
+      "fq": "androidx.lifecycle.HasDefaultViewModelProviderFactory.defaultViewModelCreationExtras",
+      "type": "CreationExtras",
+      "value": "CreationExtras.Empty",
+      "doc": "Returns the default [CreationExtras] that should be passed into\n[ViewModelProvider.Factory.create] when no overriding [CreationExtras] were passed to the\n[ViewModelProvider] constructors.",
+      "line": 39,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModel.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "class",
+      "name": "ViewModel",
+      "fq": "androidx.lifecycle.ViewModel",
+      "modifiers": ["abstract", "expect"],
+      "ctors2": [
+        [],
+        [
+          {
+            "name": "viewModelScope",
+            "type": "CoroutineScope"
+          }
+        ],
+        [
+          {
+            "name": "closeables",
+            "type": "AutoCloseable",
+            "vararg": true
+          }
+        ],
+        [
+          {
+            "name": "viewModelScope",
+            "type": "CoroutineScope"
+          },
+          {
+            "name": "closeables",
+            "type": "AutoCloseable",
+            "vararg": true
+          }
+        ]
+      ],
+      "doc": "ViewModel is a class that is responsible for preparing and managing the data for an\n`androidx.activity.ComponentActivity` or a `androidx.fragment.app.Fragment`. It also handles the\ncommunication of the Activity / Fragment with the rest of the application (e.g. calling the\nbusiness logic classes).\n\nA ViewModel is always created in association with a scope (a fragment or an activity) and will be\nretained as long as the scope is alive. E.g. if it is an Activity, until it is finished.\n\nIn other words, this means that a ViewModel will not be destroyed if its owner is destroyed for a\nconfiguration change (e.g. rotation). The new owner instance just re-connects to the existing\nmodel.\n\nThe purpose of the ViewModel is to acquire and keep the information that is necessary for an\nActivity or a Fragment. The Activity or the Fragment should be able to observe changes in the\nViewModel. ViewModels usually expose this information via `androidx.lifecycle.LiveData` or\nAndroid Data Binding. You can also use any observability construct from your favorite framework.\n\nViewModel's only responsibility is to manage the data for the UI. It **should never** access your\nview hierarchy or hold a reference back to the Activity or the Fragment.\n\nTypical usage from an Activity standpoint would be:\n```\nclass UserActivity : ComponentActivity {\n    private val viewModel by viewModels<UserViewModel>()\n\n    override fun onCreate(savedInstanceState: Bundle) {\n        super.onCreate(savedInstanceState)\n        setContentView(R.layout.user_activity_layout)\n        viewModel.user.observe(this) { user: User ->\n            // update ui.\n        }\n        requireViewById(R.id.button).setOnClickListener {\n            viewModel.doAction()\n        }\n    }\n}\n```\n\nViewModel would be:\n```\nclass UserViewModel : ViewModel {\n    private val userLiveData = MutableLiveData<User>()\n    val user: LiveData<User> get() = userLiveData\n\n    init {\n        // trigger user load.\n    }\n\n    fun doAction() {\n        // depending on the action, do necessary business logic calls and update the\n        // userLiveData.\n    }\n}\n```\n\nViewModels can also be used as a communication layer between different Fragments of an Activity.\nEach Fragment can acquire the ViewModel using the same key via their Activity. This allows\ncommunication between Fragments in a de-coupled fashion such that they never need to talk to the\nother Fragment directly.\n\n```\nclass MyFragment : Fragment {\n  val viewModel by activityViewModels<UserViewModel>()\n}\n```",
+      "line": 100
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModel.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModel",
+      "kind": "function",
+      "name": "addCloseable",
+      "fq": "androidx.lifecycle.ViewModel.addCloseable",
+      "params": [
+        {
+          "name": "key",
+          "type": "String"
+        },
+        {
+          "name": "closeable",
+          "type": "AutoCloseable"
+        }
+      ],
+      "returns": "Unit",
+      "doc": "Adds an [AutoCloseable] resource with an associated [key] to this [ViewModel]. The resource\nwill be closed right **before** the [onCleared] method is called.\n\nIf the [key] already has a resource associated with it, the old resource will be replaced and\nclosed immediately.\n\nIf [onCleared] has already been called, the provided resource will not be added and will be\nclosed immediately.",
+      "paramDocs": {
+        "key": "the key to associate with the resource, for retrieval with [getCloseable].",
+        "closeable": "the resource to be closed when the [ViewModel] is cleared, right **before** the [onCleared] method is called."
+      },
+      "line": 184
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModel.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModel",
+      "kind": "function",
+      "name": "addCloseable",
+      "fq": "androidx.lifecycle.ViewModel.addCloseable",
+      "params": [
+        {
+          "name": "closeable",
+          "type": "AutoCloseable"
+        }
+      ],
+      "returns": "Unit",
+      "doc": "Adds an [AutoCloseable] resource to this [ViewModel]. The resource will be closed right\n**before** the [onCleared] method is called.\n\nIf [onCleared] has already been called, the provided resource will not be added and will be\nclosed immediately.",
+      "paramDocs": {
+        "closeable": "the resource to be closed when the [ViewModel] is cleared, right **before** the [onCleared] method is called."
+      },
+      "line": 196
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModel.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModel",
+      "kind": "function",
+      "name": "getCloseable",
+      "fq": "androidx.lifecycle.ViewModel.getCloseable",
+      "typeParams": ["T : AutoCloseable"],
+      "params": [
+        {
+          "name": "key",
+          "type": "String"
+        }
+      ],
+      "returns": "T?",
+      "doc": "Returns the [AutoCloseable] resource associated to the given [key], or `null` if such a [key]\nis not present in this [ViewModel].",
+      "paramDocs": {
+        "key": "the key associated with a resource via [addCloseable]."
+      },
+      "line": 204
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModel.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "property",
+      "name": "viewModelScope",
+      "fq": "androidx.lifecycle.viewModelScope",
+      "receiver": "ViewModel",
+      "type": "CoroutineScope",
+      "doc": "The [CoroutineScope] associated with this [ViewModel].\n\nThe [CoroutineScope.coroutineContext] is configured with:\n- [SupervisorJob]: ensures children jobs can fail independently of each other.\n- [MainCoroutineDispatcher.immediate]: executes jobs immediately on the main (UI) thread. If the\n  [Dispatchers.Main] is not available on the current platform (e.g., Linux), we fall back to an\n  [EmptyCoroutineContext].\n\nThis scope is automatically canceled when the [ViewModel] is cleared, and can be replaced by\nusing the [ViewModel] constructor overload that takes in a `viewModelScope: CoroutineScope`.\n\nFor background execution, use [kotlinx.coroutines.withContext] to switch to appropriate\ndispatchers (e.g., `kotlinx.coroutines.IO`).",
+      "line": 224,
+      "refs": {
+        "ViewModel": "androidx.lifecycle.ViewModel"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelLazy.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "class",
+      "name": "ViewModelLazy",
+      "fq": "androidx.lifecycle.ViewModelLazy",
+      "typeParams": ["VM : ViewModel"],
+      "supertypes": ["Lazy<VM>"],
+      "ctor": [
+        {
+          "name": "viewModelClass",
+          "type": "KClass<VM>"
+        },
+        {
+          "name": "storeProducer",
+          "type": "() -> ViewModelStore"
+        },
+        {
+          "name": "factoryProducer",
+          "type": "() -> ViewModelProvider.Factory"
+        },
+        {
+          "name": "extrasProducer",
+          "type": "() -> CreationExtras",
+          "default": "{ CreationExtras.Empty }"
+        }
+      ],
+      "doc": "An implementation of [Lazy] used by `androidx.fragment.app.viewModels` and\n`androidx.activity.viewModels`.\n\n[storeProducer] is a lambda that will be called during initialization, [VM] will be created in\nthe scope of returned [ViewModelStore].\n\n[factoryProducer] is a lambda that will be called during initialization, returned\n[ViewModelProvider.Factory] will be used for creation of [VM]\n\n[extrasProducer] is a lambda that will be called during initialization, returned\n[HasDefaultViewModelProviderFactory] will get [CreationExtras] used for creation of [VM]",
+      "line": 35,
+      "refs": {
+        "ViewModelStore": "androidx.lifecycle.ViewModelStore",
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelProvider.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "class",
+      "name": "ViewModelProvider",
+      "fq": "androidx.lifecycle.ViewModelProvider",
+      "modifiers": ["expect"],
+      "doc": "A utility class that provides `ViewModels` for a scope.\n\nDefault `ViewModelProvider` for an `Activity` or a `Fragment` can be obtained by passing it to\nthe constructor: `ViewModelProvider(myFragment)`",
+      "line": 31,
+      "hasCompanion": true
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelProvider.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelProvider",
+      "kind": "function",
+      "name": "get",
+      "fq": "androidx.lifecycle.ViewModelProvider.get",
+      "typeParams": ["T : ViewModel"],
+      "params": [
+        {
+          "name": "modelClass",
+          "type": "KClass<T>"
+        }
+      ],
+      "returns": "T",
+      "modifiers": ["operator"],
+      "annotations": ["MainThread"],
+      "doc": "Returns an existing ViewModel or creates a new one in the scope (usually, a fragment or an\nactivity), associated with this `ViewModelProvider`.\n\nThe created ViewModel is associated with the given scope and will be retained as long as the\nscope is alive (e.g. if it is an activity, until it is finished or process is killed).",
+      "paramDocs": {
+        "modelClass": "The class of the ViewModel to create an instance of it if it is not present."
+      },
+      "line": 45
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelProvider.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelProvider",
+      "kind": "function",
+      "name": "get",
+      "fq": "androidx.lifecycle.ViewModelProvider.get",
+      "typeParams": ["T : ViewModel"],
+      "params": [
+        {
+          "name": "key",
+          "type": "String"
+        },
+        {
+          "name": "modelClass",
+          "type": "KClass<T>"
+        }
+      ],
+      "returns": "T",
+      "modifiers": ["operator"],
+      "annotations": ["MainThread"],
+      "doc": "Returns an existing ViewModel or creates a new one in the scope (usually, a fragment or an\nactivity), associated with this `ViewModelProvider`.\n\nThe created ViewModel is associated with the given scope and will be retained as long as the\nscope is alive (e.g. if it is an activity, until it is finished or process is killed).",
+      "paramDocs": {
+        "key": "The key to use to identify the ViewModel.",
+        "modelClass": "The class of the ViewModel to create an instance of it if it is not present."
+      },
+      "line": 59
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelProvider.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelProvider",
+      "kind": "interface",
+      "name": "Factory",
+      "fq": "androidx.lifecycle.ViewModelProvider.Factory",
+      "doc": "Implementations of `Factory` interface are responsible to instantiate ViewModels.",
+      "line": 62
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelProvider.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelProvider.Factory",
+      "kind": "function",
+      "name": "create",
+      "fq": "androidx.lifecycle.ViewModelProvider.Factory.create",
+      "typeParams": ["T : ViewModel"],
+      "params": [
+        {
+          "name": "modelClass",
+          "type": "KClass<T>"
+        },
+        {
+          "name": "extras",
+          "type": "CreationExtras"
+        }
+      ],
+      "returns": "T",
+      "doc": "Creates a new instance of the given `Class`.",
+      "paramDocs": {
+        "modelClass": "a [KClass] whose instance is requested",
+        "extras": "an additional information for this creation request"
+      },
+      "line": 71,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelProvider.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelProvider",
+      "kind": "class",
+      "name": "OnRequeryFactory",
+      "fq": "androidx.lifecycle.ViewModelProvider.OnRequeryFactory",
+      "modifiers": ["open"],
+      "annotations": ["RestrictTo"],
+      "line": 75
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelProvider.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelProvider.OnRequeryFactory",
+      "kind": "function",
+      "name": "onRequery",
+      "fq": "androidx.lifecycle.ViewModelProvider.OnRequeryFactory.onRequery",
+      "params": [
+        {
+          "name": "viewModel",
+          "type": "ViewModel"
+        }
+      ],
+      "returns": "Unit",
+      "line": 76,
+      "refs": {
+        "ViewModel": "androidx.lifecycle.ViewModel"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelProvider.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelProvider",
+      "kind": "function",
+      "name": "create",
+      "fq": "androidx.lifecycle.ViewModelProvider.create",
+      "params": [
+        {
+          "name": "owner",
+          "type": "ViewModelStoreOwner"
+        },
+        {
+          "name": "factory",
+          "type": "Factory",
+          "default": "owner.defaultViewModelProviderFactory"
+        },
+        {
+          "name": "extras",
+          "type": "CreationExtras",
+          "default": "owner.defaultViewModelCreationExtras"
+        }
+      ],
+      "returns": "ViewModelProvider",
+      "doc": "Creates a [ViewModelProvider]. This provider generates [ViewModel] instances using the\nspecified [Factory] and stores them within the [ViewModelStore] of the provided\n[ViewModelStoreOwner].",
+      "paramDocs": {
+        "owner": "The [ViewModelStoreOwner] that will manage the lifecycle of the created [ViewModel] instances.",
+        "factory": "The [Factory] responsible for creating new [ViewModel] instances.",
+        "extras": "Additional data to be passed to the [Factory] during [ViewModel] creation."
+      },
+      "line": 90,
+      "refs": {
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner",
+        "Factory": "androidx.lifecycle.ViewModelProvider.Factory",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelProvider.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelProvider",
+      "kind": "function",
+      "name": "create",
+      "fq": "androidx.lifecycle.ViewModelProvider.create",
+      "params": [
+        {
+          "name": "store",
+          "type": "ViewModelStore"
+        },
+        {
+          "name": "factory",
+          "type": "Factory",
+          "default": "DefaultViewModelProviderFactory"
+        },
+        {
+          "name": "extras",
+          "type": "CreationExtras",
+          "default": "CreationExtras.Empty"
+        }
+      ],
+      "returns": "ViewModelProvider",
+      "doc": "Creates a [ViewModelProvider]. This provider generates [ViewModel] instances using the\nspecified [Factory] and stores them within the [ViewModelStore] of the provided\n[ViewModelStoreOwner].",
+      "paramDocs": {
+        "store": "`ViewModelStore` where ViewModels will be stored.",
+        "factory": "factory a `Factory` which will be used to instantiate new `ViewModels`",
+        "extras": "Additional data to be passed to the [Factory] during [ViewModel] creation."
+      },
+      "line": 105,
+      "refs": {
+        "ViewModelStore": "androidx.lifecycle.ViewModelStore",
+        "Factory": "androidx.lifecycle.ViewModelProvider.Factory",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelProvider.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelProvider",
+      "kind": "property",
+      "name": "VIEW_MODEL_KEY",
+      "fq": "androidx.lifecycle.ViewModelProvider.VIEW_MODEL_KEY",
+      "type": "CreationExtras.Key<String>",
+      "doc": "A [CreationExtras.Key] used to retrieve the key associated with a requested [ViewModel].\n\nThe [ViewModelProvider] automatically includes the key in the [CreationExtras] passed to\n[ViewModelProvider.Factory]. This applies to keys generated by either of these usage\npatterns:\n- `ViewModelProvider.get(key, MyViewModel::class)`: provided `key` is used.\n- `ViewModelProvider.get(MyViewModel::class)`: generates a `key` from given `class`.",
+      "line": 120,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelProviderGet.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "function",
+      "name": "get",
+      "fq": "androidx.lifecycle.get",
+      "typeParams": ["reified VM : ViewModel"],
+      "receiver": "ViewModelProvider",
+      "returns": "VM",
+      "modifiers": ["inline"],
+      "annotations": ["MainThread"],
+      "doc": "Returns an existing ViewModel or creates a new one in the scope (usually, a fragment or an\nactivity), associated with this `ViewModelProvider`.",
+      "line": 29,
+      "refs": {
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelProviderGet.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "function",
+      "name": "get",
+      "fq": "androidx.lifecycle.get",
+      "typeParams": ["reified VM : ViewModel"],
+      "receiver": "ViewModelProvider",
+      "params": [
+        {
+          "name": "key",
+          "type": "String"
+        }
+      ],
+      "returns": "VM",
+      "modifiers": ["inline"],
+      "annotations": ["MainThread", "Suppress"],
+      "doc": "Returns an existing ViewModel or creates a new one in the scope (usually, a fragment or an\nactivity), associated with this `ViewModelProvider` and the given [key].",
+      "paramDocs": {
+        "key": "The key to use to identify the ViewModel."
+      },
+      "line": 40,
+      "refs": {
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelStore.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "class",
+      "name": "ViewModelStore",
+      "fq": "androidx.lifecycle.ViewModelStore",
+      "modifiers": ["open"],
+      "doc": "Stores [ViewModel] instances by key.\n\nA [ViewModelStore] instance must be retained across configuration changes. If an owner (typically\na [ViewModelStoreOwner]) is destroyed and recreated due to a configuration change, the new owner\nmust reuse the previous [ViewModelStore] instance.\n\nWhen the owner is being destroyed permanently (i.e., it will not be recreated), it should call\n[clear] to notify all stored [ViewModel] instances that they are no longer needed (see\n[ViewModel.onCleared]).\n\nUse [ViewModelStoreOwner.viewModelStore] to retrieve a [ViewModelStore] for activities and\nfragments.\n\n### Not stable for inheritance\n\n**This class is not intended for inheritance.** It is technically `open` for binary compatibility\nwith previous versions, but extending this class is unsupported.",
+      "line": 42
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelStore.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelStore",
+      "kind": "function",
+      "name": "put",
+      "fq": "androidx.lifecycle.ViewModelStore.put",
+      "params": [
+        {
+          "name": "key",
+          "type": "Any?"
+        },
+        {
+          "name": "viewModel",
+          "type": "ViewModel"
+        }
+      ],
+      "returns": "Unit",
+      "annotations": ["RestrictTo"],
+      "doc": "Stores [viewModel] under [key], replacing any existing entry.\n\nIf a [ViewModel] is already stored for [key], it is removed and immediately cleared.",
+      "line": 52,
+      "refs": {
+        "ViewModel": "androidx.lifecycle.ViewModel"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelStore.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelStore",
+      "kind": "function",
+      "name": "get",
+      "fq": "androidx.lifecycle.ViewModelStore.get",
+      "params": [
+        {
+          "name": "key",
+          "type": "Any?"
+        }
+      ],
+      "returns": "ViewModel?",
+      "modifiers": ["operator"],
+      "annotations": ["RestrictTo"],
+      "doc": "Returns the [ViewModel] stored under [key], or `null` if none exists.",
+      "line": 59,
+      "refs": {
+        "ViewModel": "androidx.lifecycle.ViewModel"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelStore.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelStore",
+      "kind": "function",
+      "name": "getOrPut",
+      "fq": "androidx.lifecycle.ViewModelStore.getOrPut",
+      "typeParams": ["T : ViewModel"],
+      "params": [
+        {
+          "name": "key",
+          "type": "Any?"
+        },
+        {
+          "name": "defaultValue",
+          "type": "() -> T"
+        }
+      ],
+      "returns": "T",
+      "annotations": ["RestrictTo", "Suppress"],
+      "doc": "Returns the value for the given [key] if the value is present and not `null`. Otherwise,\ncalls the [defaultValue] function, puts its result into the map under the given [key] and\nreturns the call result.",
+      "line": 68
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelStore.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelStore",
+      "kind": "function",
+      "name": "keys",
+      "fq": "androidx.lifecycle.ViewModelStore.keys",
+      "returns": "Set<Any?>",
+      "annotations": ["RestrictTo"],
+      "doc": "Returns a snapshot of currently stored keys.\n\nThe returned set is not backed by this store and will not reflect subsequent changes.",
+      "line": 76
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelStore.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelStore",
+      "kind": "function",
+      "name": "clear",
+      "fq": "androidx.lifecycle.ViewModelStore.clear",
+      "returns": "Unit",
+      "doc": "Clears this store and notifies all stored [ViewModel] instances that they are no longer used.\n\nAfter this call, the store is empty.",
+      "line": 85
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelStoreOwner.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "interface",
+      "name": "ViewModelStoreOwner",
+      "fq": "androidx.lifecycle.ViewModelStoreOwner",
+      "doc": "A scope that owns [ViewModelStore].\n\nA responsibility of an implementation of this interface is to retain owned ViewModelStore during\nthe configuration changes and call [ViewModelStore.clear], when this scope is going to be\ndestroyed.",
+      "line": 25
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelStoreOwner.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.ViewModelStoreOwner",
+      "kind": "property",
+      "name": "viewModelStore",
+      "fq": "androidx.lifecycle.ViewModelStoreOwner.viewModelStore",
+      "type": "ViewModelStore",
+      "doc": "The owned [ViewModelStore]",
+      "line": 28,
+      "refs": {
+        "ViewModelStore": "androidx.lifecycle.ViewModelStore"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelStoreOwnerDefaults.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "property",
+      "name": "defaultViewModelProviderFactory",
+      "fq": "androidx.lifecycle.defaultViewModelProviderFactory",
+      "receiver": "ViewModelStoreOwner?",
+      "type": "ViewModelProvider.Factory",
+      "value": "{ return if (this is HasDefaultViewModelProviderFactory) { this.defaultViewModelProviderFactory } else { DefaultViewModelProviderFactory } }",
+      "annotations": ["JvmName"],
+      "doc": "Returns the appropriate default [ViewModelProvider.Factory] to use.\n\nIf the provided [ViewModelStoreOwner] implements [HasDefaultViewModelProviderFactory], this will\nreturn its [HasDefaultViewModelProviderFactory.defaultViewModelProviderFactory]. Otherwise, or if\n[ViewModelStoreOwner] is `null`, it falls back to the standard [DefaultViewModelProviderFactory].",
+      "line": 33,
+      "refs": {
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner",
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider",
+        "HasDefaultViewModelProviderFactory": "androidx.lifecycle.HasDefaultViewModelProviderFactory"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/ViewModelStoreOwnerDefaults.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "property",
+      "name": "defaultViewModelCreationExtras",
+      "fq": "androidx.lifecycle.defaultViewModelCreationExtras",
+      "receiver": "ViewModelStoreOwner?",
+      "type": "CreationExtras",
+      "value": "{ return if (this is HasDefaultViewModelProviderFactory) { this.defaultViewModelCreationExtras } else { CreationExtras.Empty } }",
+      "annotations": ["JvmName"],
+      "doc": "Returns the appropriate default [CreationExtras] to use.\n\nIf the provided [ViewModelStoreOwner] implements [HasDefaultViewModelProviderFactory], this will\nreturn its [HasDefaultViewModelProviderFactory.defaultViewModelCreationExtras]. Otherwise, or if\n[ViewModelStoreOwner] is `null`, it falls back to [CreationExtras.Empty].",
+      "line": 50,
+      "refs": {
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "HasDefaultViewModelProviderFactory": "androidx.lifecycle.HasDefaultViewModelProviderFactory"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/CreationExtras.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "class",
+      "name": "CreationExtras",
+      "fq": "androidx.lifecycle.viewmodel.CreationExtras",
+      "modifiers": ["abstract"],
+      "doc": "A map-like object holding pairs of [CreationExtras.Key] and [Any], enabling efficient value\nretrieval for each key. Each key in [CreationExtras] is unique, storing only one value per key.\n\n[CreationExtras] is used in [ViewModelProvider.Factory.create] to provide extra information to\nthe [Factory]. This makes [Factory] implementations stateless, simplifying factory injection by\nnot requiring all information at construction time.\n\nThis abstract class supports read-only access; use [MutableCreationExtras] for read-write access.",
+      "line": 39,
+      "hasCompanion": true
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/CreationExtras.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "parent": "androidx.lifecycle.viewmodel.CreationExtras",
+      "kind": "interface",
+      "name": "Key",
+      "fq": "androidx.lifecycle.viewmodel.CreationExtras.Key",
+      "typeParams": ["T"],
+      "doc": "Key for the elements of [CreationExtras]. [T] represents the type of element associated with\nthis key.",
+      "line": 46
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/CreationExtras.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "parent": "androidx.lifecycle.viewmodel.CreationExtras",
+      "kind": "function",
+      "name": "get",
+      "fq": "androidx.lifecycle.viewmodel.CreationExtras.get",
+      "typeParams": ["T"],
+      "params": [
+        {
+          "name": "key",
+          "type": "Key<T>"
+        }
+      ],
+      "returns": "T?",
+      "modifiers": ["operator"],
+      "doc": "Returns the value to which the specified [key] is associated, or null if this\n[CreationExtras] contains no mapping for the key.",
+      "line": 52,
+      "refs": {
+        "Key": "androidx.lifecycle.viewmodel.CreationExtras.Key"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/CreationExtras.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "parent": "androidx.lifecycle.viewmodel.CreationExtras",
+      "kind": "object",
+      "name": "Empty",
+      "fq": "androidx.lifecycle.viewmodel.CreationExtras.Empty",
+      "supertypes": ["CreationExtras"],
+      "doc": "An empty read-only [CreationExtras].",
+      "line": 67,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/CreationExtras.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "parent": "androidx.lifecycle.viewmodel.CreationExtras",
+      "kind": "function",
+      "name": "Key",
+      "fq": "androidx.lifecycle.viewmodel.CreationExtras.Key",
+      "typeParams": ["reified T"],
+      "returns": "Key<T>",
+      "modifiers": ["inline"],
+      "annotations": ["JvmStatic"],
+      "doc": "Returns a unique [Key] to be associated with an extra.",
+      "line": 74,
+      "refs": {
+        "Key": "androidx.lifecycle.viewmodel.CreationExtras.Key"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/CreationExtras.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "class",
+      "name": "MutableCreationExtras",
+      "fq": "androidx.lifecycle.viewmodel.MutableCreationExtras",
+      "supertypes": ["CreationExtras"],
+      "ctors2": [
+        [
+          {
+            "name": "initialExtras",
+            "type": "CreationExtras",
+            "default": "Empty"
+          }
+        ]
+      ],
+      "doc": "A modifiable [CreationExtras] that holds pairs of [CreationExtras.Key] and [Any], allowing\nefficient value retrieval for each key.\n\nEach key in [CreationExtras] is unique, storing only one value per key.",
+      "line": 93,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "Empty": "androidx.lifecycle.viewmodel.CreationExtras.Empty"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/CreationExtras.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "parent": "androidx.lifecycle.viewmodel.MutableCreationExtras",
+      "kind": "function",
+      "name": "set",
+      "fq": "androidx.lifecycle.viewmodel.MutableCreationExtras.set",
+      "typeParams": ["T"],
+      "params": [
+        {
+          "name": "key",
+          "type": "Key<T>"
+        },
+        {
+          "name": "t",
+          "type": "T"
+        }
+      ],
+      "returns": "Unit",
+      "modifiers": ["operator"],
+      "doc": "Associates the specified [t] with the specified [key] in this [CreationExtras].",
+      "line": 112,
+      "refs": {
+        "Key": "androidx.lifecycle.viewmodel.CreationExtras.Key"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/CreationExtras.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "function",
+      "name": "CreationExtras",
+      "fq": "androidx.lifecycle.viewmodel.CreationExtras",
+      "params": [
+        {
+          "name": "initialExtras",
+          "type": "CreationExtras",
+          "default": "Empty"
+        },
+        {
+          "name": "builderAction",
+          "type": "MutableCreationExtras.() -> Unit",
+          "default": "{}"
+        }
+      ],
+      "returns": "CreationExtras",
+      "annotations": ["JvmOverloads"],
+      "doc": "Builds a new read-only [CreationExtras] starting with the given [initialExtras].\n\nYou can customize the extras further by applying a [builderAction] on a [MutableCreationExtras].\n\nThe [MutableCreationExtras] passed as a receiver to the [builderAction] is valid only inside that\nfunction. Using it outside of the function produces an unspecified behavior.",
+      "line": 132,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "Empty": "androidx.lifecycle.viewmodel.CreationExtras.Empty",
+        "MutableCreationExtras": "androidx.lifecycle.viewmodel.MutableCreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/CreationExtras.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "function",
+      "name": "contains",
+      "fq": "androidx.lifecycle.viewmodel.contains",
+      "receiver": "CreationExtras",
+      "params": [
+        {
+          "name": "key",
+          "type": "Key<*>"
+        }
+      ],
+      "returns": "Boolean",
+      "modifiers": ["operator"],
+      "doc": "Checks if the [CreationExtras] contains the given [key].\n\nThis method allows to use the `key in creationExtras` syntax for checking whether an [key] is\ncontained in the [CreationExtras].",
+      "line": 143,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "Key": "androidx.lifecycle.viewmodel.CreationExtras.Key"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/CreationExtras.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "function",
+      "name": "plus",
+      "fq": "androidx.lifecycle.viewmodel.plus",
+      "receiver": "CreationExtras",
+      "params": [
+        {
+          "name": "creationExtras",
+          "type": "CreationExtras"
+        }
+      ],
+      "returns": "MutableCreationExtras",
+      "modifiers": ["operator"],
+      "doc": "Creates a new read-only [CreationExtras] by replacing or adding entries to [this] extras from\nanother [creationExtras].\n\nThe returned [CreationExtras] preserves the entry iteration order of the original\n[CreationExtras].\n\nThose entries of another [creationExtras] that are missing in [this] extras are iterated in the\nend in the order of that [creationExtras].",
+      "line": 155,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "MutableCreationExtras": "androidx.lifecycle.viewmodel.MutableCreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/CreationExtras.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "function",
+      "name": "plusAssign",
+      "fq": "androidx.lifecycle.viewmodel.plusAssign",
+      "receiver": "MutableCreationExtras",
+      "params": [
+        {
+          "name": "creationExtras",
+          "type": "CreationExtras"
+        }
+      ],
+      "returns": "Unit",
+      "modifiers": ["operator"],
+      "doc": "Appends or replaces all entries from the given [creationExtras] in [this] mutable extras.",
+      "line": 159,
+      "refs": {
+        "MutableCreationExtras": "androidx.lifecycle.viewmodel.MutableCreationExtras",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/InitializerViewModelFactory.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "annotation",
+      "name": "ViewModelFactoryDsl",
+      "fq": "androidx.lifecycle.viewmodel.ViewModelFactoryDsl",
+      "annotations": ["DslMarker"],
+      "line": 27
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/InitializerViewModelFactory.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "function",
+      "name": "viewModelFactory",
+      "fq": "androidx.lifecycle.viewmodel.viewModelFactory",
+      "params": [
+        {
+          "name": "builder",
+          "type": "InitializerViewModelFactoryBuilder.() -> Unit"
+        }
+      ],
+      "returns": "ViewModelProvider.Factory",
+      "modifiers": ["inline"],
+      "doc": "Creates an [InitializerViewModelFactory] with the initializers provided in the builder.",
+      "line": 30,
+      "refs": {
+        "InitializerViewModelFactoryBuilder": "androidx.lifecycle.viewmodel.InitializerViewModelFactoryBuilder",
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/InitializerViewModelFactory.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "class",
+      "name": "InitializerViewModelFactoryBuilder",
+      "fq": "androidx.lifecycle.viewmodel.InitializerViewModelFactoryBuilder",
+      "annotations": ["ViewModelFactoryDsl"],
+      "doc": "DSL for constructing a new [ViewModelProvider.Factory]",
+      "line": 36
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/InitializerViewModelFactory.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "parent": "androidx.lifecycle.viewmodel.InitializerViewModelFactoryBuilder",
+      "kind": "function",
+      "name": "addInitializer",
+      "fq": "androidx.lifecycle.viewmodel.InitializerViewModelFactoryBuilder.addInitializer",
+      "typeParams": ["T : ViewModel"],
+      "params": [
+        {
+          "name": "clazz",
+          "type": "KClass<T>"
+        },
+        {
+          "name": "initializer",
+          "type": "CreationExtras.() -> T"
+        }
+      ],
+      "returns": "Unit",
+      "annotations": ["Suppress"],
+      "doc": "Associates the specified [initializer] with the given [ViewModel] class.",
+      "paramDocs": {
+        "clazz": "[ViewModel] class with which the specified [initializer] is to be associated.",
+        "initializer": "factory lambda to be associated with the specified [ViewModel] class."
+      },
+      "line": 47,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/InitializerViewModelFactory.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "parent": "androidx.lifecycle.viewmodel.InitializerViewModelFactoryBuilder",
+      "kind": "function",
+      "name": "build",
+      "fq": "androidx.lifecycle.viewmodel.InitializerViewModelFactoryBuilder.build",
+      "returns": "ViewModelProvider.Factory",
+      "doc": "Returns an instance of [ViewModelProvider.Factory] created from the initializers set on this\nbuilder.",
+      "line": 61,
+      "refs": {
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/InitializerViewModelFactory.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "function",
+      "name": "initializer",
+      "fq": "androidx.lifecycle.viewmodel.initializer",
+      "typeParams": ["reified VM : ViewModel"],
+      "receiver": "InitializerViewModelFactoryBuilder",
+      "params": [
+        {
+          "name": "initializer",
+          "type": "CreationExtras.() -> VM"
+        }
+      ],
+      "returns": "Unit",
+      "modifiers": ["inline"],
+      "doc": "Add an initializer to the [InitializerViewModelFactoryBuilder]",
+      "line": 66,
+      "refs": {
+        "InitializerViewModelFactoryBuilder": "androidx.lifecycle.viewmodel.InitializerViewModelFactoryBuilder",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/InitializerViewModelFactory.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "class",
+      "name": "ViewModelInitializer",
+      "fq": "androidx.lifecycle.viewmodel.ViewModelInitializer",
+      "modifiers": ["expect"],
+      "typeParams": ["T : ViewModel"],
+      "ctor": [
+        {
+          "name": "clazz",
+          "type": "KClass<T>"
+        },
+        {
+          "name": "initializer",
+          "type": "CreationExtras.() -> T"
+        }
+      ],
+      "doc": "Holds a [ViewModel] class and initializer for that class",
+      "line": 73,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/LocalViewModelStoreOwner.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "object",
+      "name": "LocalViewModelStoreOwner",
+      "fq": "androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner",
+      "doc": "The CompositionLocal containing the current [ViewModelStoreOwner].",
+      "line": 27
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/LocalViewModelStoreOwner.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "parent": "androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner",
+      "kind": "property",
+      "name": "current",
+      "fq": "androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner.current",
+      "type": "ViewModelStoreOwner?",
+      "composable": true,
+      "value": "LocalViewModelStoreOwner.current",
+      "doc": "Returns current composition local value for the owner or `null` if one has not been provided.\nOn Android it will also try to get it via\n`androidx.lifecycle.findViewTreeViewModelStoreOwner` on the current\n`androidx.compose.ui.platform.LocalView`.",
+      "line": 37,
+      "refs": {
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner",
+        "LocalViewModelStoreOwner": "androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/LocalViewModelStoreOwner.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "parent": "androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner",
+      "kind": "function",
+      "name": "provides",
+      "fq": "androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner.provides",
+      "params": [
+        {
+          "name": "viewModelStoreOwner",
+          "type": "ViewModelStoreOwner"
+        }
+      ],
+      "returns": "ProvidedValue<ViewModelStoreOwner?>",
+      "modifiers": ["infix"],
+      "doc": "Associates a [LocalViewModelStoreOwner] key to a value in a call to\n[CompositionLocalProvider].",
+      "line": 44,
+      "refs": {
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner",
+        "ProvidedValue": "androidx.compose.runtime.ProvidedValue"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/LocalViewModelStoreOwner.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "property",
+      "name": "ViewModelStoreOwnerHostDefaultKey",
+      "fq": "androidx.lifecycle.viewmodel.compose.ViewModelStoreOwnerHostDefaultKey",
+      "type": "HostDefaultKey<ViewModelStoreOwner?>",
+      "doc": "A [HostDefaultKey] used to retrieve the [ViewModelStoreOwner] provided by the current hosting\nenvironment.\n\nThis key allows the composition to access the host's [ViewModelStoreOwner] through a decoupled\nmechanism, typically used by [compositionLocalWithHostDefaultOf].\n\nOn platforms where a [ViewModelStoreOwner] is not present or supported, this may resolve to\n`null`.",
+      "line": 64,
+      "refs": {
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner",
+        "HostDefaultKey": "androidx.compose.runtime.HostDefaultKey"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/RememberViewModelStoreOwner.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "function",
+      "name": "rememberViewModelStoreOwner",
+      "fq": "androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner",
+      "params": [
+        {
+          "name": "parent",
+          "type": "ViewModelStoreOwner?",
+          "default": "checkNotNull(LocalViewModelStoreOwner.current) { \"CompositionLocal LocalViewModelStoreOwner not present\" }"
+        },
+        {
+          "name": "savedStateRegistryOwner",
+          "type": "SavedStateRegistryOwner?",
+          "default": "LocalSavedStateRegistryOwner.current"
+        },
+        {
+          "name": "defaultArgs",
+          "type": "SavedState",
+          "default": "savedState()"
+        },
+        {
+          "name": "defaultCreationExtras",
+          "type": "CreationExtras",
+          "default": "parent.defaultViewModelCreationExtras"
+        },
+        {
+          "name": "defaultFactory",
+          "type": "ViewModelProvider.Factory",
+          "default": "parent.defaultViewModelProviderFactory"
+        }
+      ],
+      "returns": "ViewModelStoreOwner",
+      "composable": true,
+      "doc": "Remembers a [ViewModelStoreOwner] scoped to the current composable.\n\nThis function creates an owner that is unique to this specific call site in the composition\nhierarchy. It allows creating ViewModels that are strictly scoped to this composable's lifecycle:\nthey are created when this composable enters the composition and cleared immediately when it\nleaves.\n\nThe owner is linked to the [parent], ensuring that configuration changes (like rotation) are\nhandled correctly: the ViewModels survive rotation if the parent does, but are destroyed if the\nparent is destroyed.\n\n**Null parent:** If [parent] is **EXPLICITLY** `null`, this creates a root provider that runs\nindependently. By default, it requires a parent from the [LocalViewModelStoreOwner] and will\nthrow an [IllegalStateException] if one is not present.",
+      "paramDocs": {
+        "parent": "The [ViewModelStoreOwner] to use as the parent. Defaults to the owner from [LocalViewModelStoreOwner]. If this value changes, the [ViewModelStoreOwner] will be recreated.",
+        "savedStateRegistryOwner": "An optional [SavedStateRegistryOwner] to delegate saved state operations. When `null`, ViewModels created in this scope do not support saved state. If this value changes, the [ViewModelStoreOwner] will be recreated.",
+        "defaultArgs": "The [SavedState] containing default arguments to be passed to ViewModels created in this scope. These arguments are merged with any default arguments in [defaultCreationExtras]. If the same key exists in both, the value from [defaultArgs] takes precedence. This value is only read during the initial creation of the owner; subsequent recompositions with different values will not update the existing owner.",
+        "defaultCreationExtras": "The [CreationExtras] to use. Defaults to the [parent]'s default extras. This value is only read during the initial creation of the owner; subsequent recompositions with different values will not update or recreate the existing owner.",
+        "defaultFactory": "The [ViewModelProvider.Factory] to use for creating ViewModels in this scope. Defaults to the [parent]'s default factory. This value is only read during the initial creation of the owner; subsequent recompositions with different values will not update or recreate the existing owner."
+      },
+      "line": 73,
+      "refs": {
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner",
+        "LocalViewModelStoreOwner": "androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/RememberViewModelStoreOwner.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "function",
+      "name": "rememberViewModelStoreOwner",
+      "fq": "androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner",
+      "params": [
+        {
+          "name": "provider",
+          "type": "ViewModelStoreProvider"
+        },
+        {
+          "name": "savedStateRegistryOwner",
+          "type": "SavedStateRegistryOwner?",
+          "default": "LocalSavedStateRegistryOwner.current"
+        }
+      ],
+      "returns": "ViewModelStoreOwner",
+      "composable": true,
+      "doc": "Remembers a [ViewModelStoreOwner] scoped to the current composable using an existing [provider].\n\nThis function creates an owner scoped to this specific call site in the composition.\n\nThis function is responsible for releasing its reference to the store when it leaves the\ncomposition, allowing the [provider] to perform cleanup if the store has been marked for\nclearing.",
+      "paramDocs": {
+        "provider": "The [ViewModelStoreProvider] that manages the creation and cleanup of the underlying [ViewModelStore]. If this value changes, the [ViewModelStoreOwner] will be recreated.",
+        "savedStateRegistryOwner": "An optional [SavedStateRegistryOwner] to delegate saved state operations. When `null`, ViewModels created in this scope do not support saved state. If this value changes, the [ViewModelStoreOwner] will be recreated."
+      },
+      "line": 118,
+      "refs": {
+        "ViewModelStoreProvider": "androidx.lifecycle.viewmodel.ViewModelStoreProvider",
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/RememberViewModelStoreOwner.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "function",
+      "name": "rememberViewModelStoreOwner",
+      "fq": "androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner",
+      "params": [
+        {
+          "name": "key",
+          "type": "Any?"
+        },
+        {
+          "name": "provider",
+          "type": "ViewModelStoreProvider"
+        },
+        {
+          "name": "savedStateRegistryOwner",
+          "type": "SavedStateRegistryOwner?",
+          "default": "LocalSavedStateRegistryOwner.current"
+        }
+      ],
+      "returns": "ViewModelStoreOwner",
+      "composable": true,
+      "doc": "Remembers a [ViewModelStoreOwner] scoped to the current composable using an existing [provider]\nand a specific [key].\n\nThis function allows you to scope a [ViewModelStoreOwner] to a custom [key]. This is useful in\ncases where using a key in different parts of the UI should yield the same state or instance\n(similar to how a ViewModel is shared). For example, you might use a key derived from navigation\narguments, such as `ViewModelNavEntryDecorator.contentKey`, to share the same owner across\ndifferent screens or components.\n\n**Note:** Unlike many other scoped owners, ViewModels created with this owner are **not**\nautomatically cleared simply because this composable leaves the composition. The [ViewModelStore]\nis only cleared when [ViewModelStoreProvider.clearKey] is explicitly called for this [key].\n\nThis function is responsible for releasing its reference to the store when it leaves the\ncomposition, allowing the [provider] to perform cleanup if the store has been marked for\nclearing.",
+      "paramDocs": {
+        "key": "A unique identifier to isolate this store from others. Providing the same [key] and [provider] to multiple [rememberViewModelStoreOwner] calls will yield the same [ViewModelStoreOwner] and shared state. If this value changes, the [ViewModelStoreOwner] will be recreated.",
+        "provider": "The [ViewModelStoreProvider] that manages the creation and cleanup of the underlying [ViewModelStore]. If this value changes, the [ViewModelStoreOwner] will be recreated.",
+        "savedStateRegistryOwner": "An optional [SavedStateRegistryOwner] to delegate saved state operations. When `null`, ViewModels created in this scope do not support saved state. If this value changes, the [ViewModelStoreOwner] will be recreated."
+      },
+      "line": 158,
+      "refs": {
+        "ViewModelStoreProvider": "androidx.lifecycle.viewmodel.ViewModelStoreProvider",
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/RememberViewModelStoreProvider.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "function",
+      "name": "rememberViewModelStoreProvider",
+      "fq": "androidx.lifecycle.viewmodel.compose.rememberViewModelStoreProvider",
+      "params": [
+        {
+          "name": "parent",
+          "type": "ViewModelStoreOwner?",
+          "default": "checkNotNull(LocalViewModelStoreOwner.current) { \"CompositionLocal LocalViewModelStoreOwner not present\" }"
+        },
+        {
+          "name": "defaultArgs",
+          "type": "SavedState",
+          "default": "savedState()"
+        },
+        {
+          "name": "defaultCreationExtras",
+          "type": "CreationExtras",
+          "default": "parent.defaultViewModelCreationExtras"
+        },
+        {
+          "name": "defaultFactory",
+          "type": "ViewModelProvider.Factory",
+          "default": "parent.defaultViewModelProviderFactory"
+        }
+      ],
+      "returns": "ViewModelStoreProvider",
+      "composable": true,
+      "doc": "Remembers a new [ViewModelStoreProvider] which creates a ViewModel scope linked to a parent found\nin the composition.\n\nThis function creates a provider scoped to this specific call site in the composition.\n\nThe provider's lifecycle is automatically managed. It is created only once and automatically\ndisposed of when the composable leaves the composition. Crucially, it is aware of the parent's\nstate and will survive configuration changes (like device rotation) if the parent does.\n\n**Null parent:** If [parent] is **EXPLICITLY** `null`, this creates a root provider that runs\nindependently. By default, it requires a parent from the [LocalViewModelStoreOwner] and will\nthrow an [IllegalStateException] if one is not present.",
+      "paramDocs": {
+        "parent": "The [ViewModelStoreOwner] to use as the parent, or `null` if it is a root. Defaults to the owner from [LocalViewModelStoreOwner]. If this value changes, the provider will be recreated.",
+        "defaultArgs": "The [SavedState] containing default arguments to be passed to ViewModels created in this scope. These arguments are merged with any default arguments in [defaultCreationExtras]. If the same key exists in both, the value from [defaultArgs] takes precedence. This value is only read during the initial creation of the provider; subsequent recompositions with different values will not update the existing provider.",
+        "defaultCreationExtras": "The [CreationExtras] to use. Defaults to the [parent]'s default extras. This value is only read during the initial creation of the provider; subsequent recompositions with different values will not update or recreate the existing provider.",
+        "defaultFactory": "The [ViewModelProvider.Factory] to use for creating ViewModels in this scope. Defaults to the [parent]'s default factory. This value is only read during the initial creation of the provider; subsequent recompositions with different values will not update or recreate the existing provider."
+      },
+      "line": 68,
+      "refs": {
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner",
+        "LocalViewModelStoreOwner": "androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider",
+        "ViewModelStoreProvider": "androidx.lifecycle.viewmodel.ViewModelStoreProvider"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/RememberViewModelStoreProvider.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "function",
+      "name": "rememberViewModelStoreProvider",
+      "fq": "androidx.lifecycle.viewmodel.compose.rememberViewModelStoreProvider",
+      "params": [
+        {
+          "name": "key",
+          "type": "Any?"
+        },
+        {
+          "name": "parent",
+          "type": "ViewModelStoreOwner?",
+          "default": "checkNotNull(LocalViewModelStoreOwner.current) { \"CompositionLocal LocalViewModelStoreOwner not present\" }"
+        },
+        {
+          "name": "defaultArgs",
+          "type": "SavedState",
+          "default": "savedState()"
+        },
+        {
+          "name": "defaultCreationExtras",
+          "type": "CreationExtras",
+          "default": "parent.defaultViewModelCreationExtras"
+        },
+        {
+          "name": "defaultFactory",
+          "type": "ViewModelProvider.Factory",
+          "default": "parent.defaultViewModelProviderFactory"
+        }
+      ],
+      "returns": "ViewModelStoreProvider",
+      "composable": true,
+      "doc": "Remembers a new [ViewModelStoreProvider] which creates a ViewModel scope linked to a parent found\nin the composition, using a specific [key].\n\nThis function allows you to scope a [ViewModelStoreProvider] to a custom [key]. This is useful in\ncases where using a key in different parts of the UI should yield the same state or instance\n(similar to how a ViewModel is shared). For example, you might use a key derived from navigation\narguments, such as `ViewModelNavEntryDecorator.contentKey`, to share the same owner across\ndifferent screens or components.\n\nThe provider's lifecycle is automatically managed. It is created only once and automatically\ndisposed of when the composable leaves the composition. Crucially, it is aware of the parent's\nstate and will survive configuration changes (like device rotation) if the parent does.\n\n**Null parent:** If [parent] is **EXPLICITLY** `null`, this creates a root provider that runs\nindependently. By default, it requires a parent from the [LocalViewModelStoreOwner] and will\nthrow an [IllegalStateException] if one is not present.",
+      "paramDocs": {
+        "key": "A unique identifier to isolate this provider from others. Providing the same [key] and [parent] to multiple [rememberViewModelStoreProvider] calls will yield providers that share the same internal state, so matching child keys will share the same state. If this value changes, the provider will be recreated.",
+        "parent": "The [ViewModelStoreOwner] to use as the parent, or `null` if it is a root. Defaults to the owner from [LocalViewModelStoreOwner]. If this value changes, the provider will be recreated.",
+        "defaultArgs": "The [SavedState] containing default arguments to be passed to ViewModels created in this scope. These arguments are merged with any default arguments in [defaultCreationExtras]. If the same key exists in both, the value from [defaultArgs] takes precedence. This value is only read during the initial creation of the provider; subsequent recompositions with different values will not update the existing provider.",
+        "defaultCreationExtras": "The [CreationExtras] to use. Defaults to the [parent]'s default extras. This value is only read during the initial creation of the provider; subsequent recompositions with different values will not update or recreate the existing provider.",
+        "defaultFactory": "The [ViewModelProvider.Factory] to use for creating ViewModels in this scope. Defaults to the [parent]'s default factory. This value is only read during the initial creation of the provider; subsequent recompositions with different values will not update or recreate the existing provider."
+      },
+      "line": 128,
+      "refs": {
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner",
+        "LocalViewModelStoreOwner": "androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider",
+        "ViewModelStoreProvider": "androidx.lifecycle.viewmodel.ViewModelStoreProvider"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/SavedStateHandleSaveableApi.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "annotation",
+      "name": "SavedStateHandleSaveableApi",
+      "fq": "androidx.lifecycle.viewmodel.compose.SavedStateHandleSaveableApi",
+      "annotations": ["Retention", "Target", "RequiresOptIn"],
+      "line": 23
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/SavedStateHandleSaver.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "function",
+      "name": "saveable",
+      "fq": "androidx.lifecycle.viewmodel.compose.saveable",
+      "typeParams": ["T : Any"],
+      "receiver": "SavedStateHandle",
+      "params": [
+        {
+          "name": "key",
+          "type": "String"
+        },
+        {
+          "name": "saver",
+          "type": "Saver<T, out Any>",
+          "default": "autoSaver()"
+        },
+        {
+          "name": "init",
+          "type": "() -> T"
+        }
+      ],
+      "returns": "T",
+      "annotations": ["SavedStateHandleSaveableApi"],
+      "doc": "Inter-opt between [SavedStateHandle] and [Saver] so that any state holder that is being saved via\n[androidx.compose.runtime.saveable.rememberSaveable] with a custom [Saver] can also be saved with\n[SavedStateHandle].\n\nThe returned state [T] should be the only way that a value is saved or restored from the\n[SavedStateHandle] with the given [key].\n\nUsing the same key again with another [SavedStateHandle] method is not supported, as values won't\ncross-set or communicate updates.",
+      "line": 54,
+      "refs": {
+        "SavedStateHandle": "androidx.lifecycle.SavedStateHandle"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/SavedStateHandleSaver.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "function",
+      "name": "saveable",
+      "fq": "androidx.lifecycle.viewmodel.compose.saveable",
+      "typeParams": ["T"],
+      "receiver": "SavedStateHandle",
+      "params": [
+        {
+          "name": "key",
+          "type": "String"
+        },
+        {
+          "name": "stateSaver",
+          "type": "Saver<T, out Any>"
+        },
+        {
+          "name": "init",
+          "type": "() -> MutableState<T>"
+        }
+      ],
+      "returns": "MutableState<T>",
+      "annotations": ["SavedStateHandleSaveableApi"],
+      "doc": "Inter-opt between [SavedStateHandle] and [Saver] so that any state holder that is being saved via\n[androidx.compose.runtime.saveable.rememberSaveable] with a custom [Saver] can also be saved with\n[SavedStateHandle].\n\nThe returned [MutableState] should be the only way that a value is saved or restored from the\n[SavedStateHandle] with the given [key].\n\nUsing the same key again with another [SavedStateHandle] method is not supported, as values won't\ncross-set or communicate updates.\n\nUse this overload if you remember a mutable state with a type which can't be stored in the Bundle\nso you have to provide a custom saver object.",
+      "line": 88,
+      "refs": {
+        "SavedStateHandle": "androidx.lifecycle.SavedStateHandle",
+        "MutableState": "androidx.compose.runtime.MutableState"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/SavedStateHandleSaver.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "function",
+      "name": "saveable",
+      "fq": "androidx.lifecycle.viewmodel.compose.saveable",
+      "typeParams": ["T : Any"],
+      "receiver": "SavedStateHandle",
+      "params": [
+        {
+          "name": "saver",
+          "type": "Saver<T, out Any>",
+          "default": "autoSaver()"
+        },
+        {
+          "name": "init",
+          "type": "() -> T"
+        }
+      ],
+      "returns": "PropertyDelegateProvider<Any?, ReadOnlyProperty<Any?, T>>",
+      "annotations": ["SavedStateHandleSaveableApi"],
+      "doc": "Inter-opt between [SavedStateHandle] and [Saver] so that any state holder that is being saved via\n[androidx.compose.runtime.saveable.rememberSaveable] with a custom [Saver] can also be saved with\n[SavedStateHandle].\n\nThe key is automatically retrieved as the name of the property this delegate is being used to\ncreate.\n\nThe returned state [T] should be the only way that a value is saved or restored from the\n[SavedStateHandle] with the automatic key.\n\nUsing the same key again with another [SavedStateHandle] method is not supported, as values won't\ncross-set or communicate updates.",
+      "line": 111,
+      "refs": {
+        "SavedStateHandle": "androidx.lifecycle.SavedStateHandle"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/SavedStateHandleSaver.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "function",
+      "name": "saveable",
+      "fq": "androidx.lifecycle.viewmodel.compose.saveable",
+      "typeParams": ["T", "M : MutableState<T>"],
+      "receiver": "SavedStateHandle",
+      "params": [
+        {
+          "name": "stateSaver",
+          "type": "Saver<T, out Any>",
+          "default": "autoSaver()"
+        },
+        {
+          "name": "init",
+          "type": "() -> M"
+        }
+      ],
+      "returns": "PropertyDelegateProvider<Any?, ReadWriteProperty<Any?, T>>",
+      "annotations": ["SavedStateHandleSaveableApi", "JvmName"],
+      "doc": "Inter-opt between [SavedStateHandle] and [Saver] so that any state holder that is being saved via\n[androidx.compose.runtime.saveable.rememberSaveable] with a custom [Saver] can also be saved with\n[SavedStateHandle].\n\nThe key is automatically retrieved as the name of the property this delegate is being used to\ncreate.\n\nThe delegated [MutableState] should be the only way that a value is saved or restored from the\n[SavedStateHandle] with the automatic key.\n\nUsing the same key again with another [SavedStateHandle] method is not supported, as values won't\ncross-set or communicate updates.\n\nUse this overload to allow delegating to a mutable state just like you can with\n`rememberSaveable`:\n```\nvar value by savedStateHandle.saveable { mutableStateOf(\"initialValue\") }\n```",
+      "line": 150,
+      "refs": {
+        "SavedStateHandle": "androidx.lifecycle.SavedStateHandle"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/ViewModel.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "function",
+      "name": "viewModel",
+      "fq": "androidx.lifecycle.viewmodel.compose.viewModel",
+      "typeParams": ["reified VM : ViewModel"],
+      "params": [
+        {
+          "name": "viewModelStoreOwner",
+          "type": "ViewModelStoreOwner",
+          "default": "checkNotNull(LocalViewModelStoreOwner.current) { \"No ViewModelStoreOwner was provided via LocalViewModelStoreOwner\" }"
+        },
+        {
+          "name": "key",
+          "type": "String?",
+          "default": "null"
+        },
+        {
+          "name": "factory",
+          "type": "ViewModelProvider.Factory?",
+          "default": "null"
+        },
+        {
+          "name": "extras",
+          "type": "CreationExtras",
+          "default": "viewModelStoreOwner.defaultViewModelCreationExtras"
+        }
+      ],
+      "returns": "VM",
+      "composable": true,
+      "modifiers": ["inline"],
+      "annotations": ["Suppress"],
+      "doc": "Returns an existing [ViewModel] or creates a new one in the given owner (usually, a fragment or\nan activity), defaulting to the owner provided by [LocalViewModelStoreOwner].\n\nThe created [ViewModel] is associated with the given [viewModelStoreOwner] and will be retained\nas long as the owner is alive (e.g. if it is an activity, until it is finished or process is\nkilled).\n\nIf default arguments are provided via the [CreationExtras], they will be available to the\nappropriate factory when the [ViewModel] is created.",
+      "paramDocs": {
+        "viewModelStoreOwner": "The owner of the [ViewModel] that controls the scope and lifetime of the returned [ViewModel]. Defaults to using [LocalViewModelStoreOwner].",
+        "key": "The key to use to identify the [ViewModel].",
+        "factory": "The [ViewModelProvider.Factory] that should be used to create the [ViewModel] or null if you would like to use the default factory from the [LocalViewModelStoreOwner]",
+        "extras": "The default extras used to create the [ViewModel]."
+      },
+      "line": 57,
+      "refs": {
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner",
+        "LocalViewModelStoreOwner": "androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner",
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/ViewModel.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "function",
+      "name": "viewModel",
+      "fq": "androidx.lifecycle.viewmodel.compose.viewModel",
+      "typeParams": ["VM : ViewModel"],
+      "params": [
+        {
+          "name": "modelClass",
+          "type": "KClass<VM>"
+        },
+        {
+          "name": "viewModelStoreOwner",
+          "type": "ViewModelStoreOwner",
+          "default": "checkNotNull(LocalViewModelStoreOwner.current) { \"No ViewModelStoreOwner was provided via LocalViewModelStoreOwner\" }"
+        },
+        {
+          "name": "key",
+          "type": "String?",
+          "default": "null"
+        },
+        {
+          "name": "factory",
+          "type": "ViewModelProvider.Factory?",
+          "default": "null"
+        },
+        {
+          "name": "extras",
+          "type": "CreationExtras",
+          "default": "viewModelStoreOwner.defaultViewModelCreationExtras"
+        }
+      ],
+      "returns": "VM",
+      "composable": true,
+      "annotations": ["Suppress"],
+      "doc": "Returns an existing [ViewModel] or creates a new one in the scope (usually, a fragment or an\nactivity)\n\nThe created [ViewModel] is associated with the given [viewModelStoreOwner] and will be retained\nas long as the scope is alive (e.g. if it is an activity, until it is finished or process is\nkilled).\n\nIf default arguments are provided via the [CreationExtras], they will be available to the\nappropriate factory when the [ViewModel] is created.",
+      "paramDocs": {
+        "modelClass": "The class of the [ViewModel] to create an instance of it if it is not present.",
+        "viewModelStoreOwner": "The scope that the created [ViewModel] should be associated with.",
+        "key": "The key to use to identify the [ViewModel].",
+        "factory": "The [ViewModelProvider.Factory] that should be used to create the [ViewModel] or null if you would like to use the default factory from the [LocalViewModelStoreOwner]",
+        "extras": "The default extras used to create the [ViewModel]."
+      },
+      "line": 89,
+      "refs": {
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner",
+        "LocalViewModelStoreOwner": "androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner",
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/compose/ViewModel.kt",
+      "pkg": "androidx.lifecycle.viewmodel.compose",
+      "kind": "function",
+      "name": "viewModel",
+      "fq": "androidx.lifecycle.viewmodel.compose.viewModel",
+      "typeParams": ["reified VM : ViewModel"],
+      "params": [
+        {
+          "name": "viewModelStoreOwner",
+          "type": "ViewModelStoreOwner",
+          "default": "checkNotNull(LocalViewModelStoreOwner.current) { \"No ViewModelStoreOwner was provided via LocalViewModelStoreOwner\" }"
+        },
+        {
+          "name": "key",
+          "type": "String?",
+          "default": "null"
+        },
+        {
+          "name": "initializer",
+          "type": "CreationExtras.() -> VM"
+        }
+      ],
+      "returns": "VM",
+      "composable": true,
+      "modifiers": ["inline"],
+      "doc": "Returns an existing [ViewModel] or creates a new one in the scope (usually, a fragment or an\nactivity)\n\nThe created [ViewModel] is associated with the given [viewModelStoreOwner] and will be retained\nas long as the scope is alive (e.g. if it is an activity, until it is finished or process is\nkilled).\n\nIf the [viewModelStoreOwner] implements [HasDefaultViewModelProviderFactory] its default\n[CreationExtras] are the ones that will be provided to the receiver scope from the [initializer]",
+      "paramDocs": {
+        "viewModelStoreOwner": "The scope that the created [ViewModel] should be associated with.",
+        "key": "The key to use to identify the [ViewModel].",
+        "initializer": "lambda used to create an instance of the ViewModel class"
+      },
+      "line": 126,
+      "refs": {
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner",
+        "LocalViewModelStoreOwner": "androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/DropUnlessLifecycle.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "dropUnlessStarted",
+      "fq": "androidx.lifecycle.compose.dropUnlessStarted",
+      "params": [
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "block",
+          "type": "() -> Unit"
+        }
+      ],
+      "returns": "() -> Unit",
+      "composable": true,
+      "annotations": ["CheckResult"],
+      "doc": "Returns a new decorated function that will invoke the given [block] if the [lifecycleOwner]'s\nlifecycle state is at least [State.STARTED]. Otherwise, [block] is not invoked.",
+      "paramDocs": {
+        "lifecycleOwner": "The [LifecycleOwner] whose lifecycle will be observed. Defaults to the current [LocalLifecycleOwner].",
+        "block": "The callback to be executed when the observed lifecycle state is at least [State.STARTED]."
+      },
+      "line": 75,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/DropUnlessLifecycle.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "dropUnlessResumed",
+      "fq": "androidx.lifecycle.compose.dropUnlessResumed",
+      "params": [
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "block",
+          "type": "() -> Unit"
+        }
+      ],
+      "returns": "() -> Unit",
+      "composable": true,
+      "annotations": ["CheckResult"],
+      "doc": "Returns a new decorated function that will invoke the given [block] if the [lifecycleOwner]'s\nlifecycle state is at least [State.RESUMED]. Otherwise, [block] is not invoked.\n\nFor Navigation users, it's recommended to safeguard navigate methods when using them while a\ncomposable is in transition as a result of navigation.",
+      "paramDocs": {
+        "lifecycleOwner": "The [LifecycleOwner] whose lifecycle will be observed. Defaults to the current [LocalLifecycleOwner].",
+        "block": "The callback to be executed when the observed lifecycle state is at least [State.RESUMED]."
+      },
+      "line": 97,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/FlowExt.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "collectAsStateWithLifecycle",
+      "fq": "androidx.lifecycle.compose.collectAsStateWithLifecycle",
+      "typeParams": ["T"],
+      "receiver": "StateFlow<T>",
+      "params": [
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "minActiveState",
+          "type": "Lifecycle.State",
+          "default": "Lifecycle.State.STARTED"
+        },
+        {
+          "name": "context",
+          "type": "CoroutineContext",
+          "default": "EmptyCoroutineContext"
+        }
+      ],
+      "returns": "State<T>",
+      "composable": true,
+      "annotations": ["Suppress"],
+      "doc": "Collects values from this [StateFlow] and represents its latest value via [State] in a\nlifecycle-aware manner.\n\nThe [StateFlow.value] is used as an initial value. Every time there would be new value posted\ninto the [StateFlow] the returned [State] will be updated causing recomposition of every\n[State.value] usage whenever the [lifecycleOwner]'s lifecycle is at least [minActiveState].\n\nThis [StateFlow] is collected every time the [lifecycleOwner]'s lifecycle reaches the\n[minActiveState] Lifecycle state. The collection stops when the [lifecycleOwner]'s lifecycle\nfalls below [minActiveState].",
+      "paramDocs": {
+        "lifecycleOwner": "[LifecycleOwner] whose `lifecycle` is used to restart collecting `this` flow.",
+        "minActiveState": "[Lifecycle.State] in which the upstream flow gets collected. The collection will stop if the lifecycle falls below that state, and will restart if it's in that state again.",
+        "context": "[CoroutineContext] to use for collecting."
+      },
+      "line": 58,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner",
+        "State": "androidx.compose.runtime.State"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/FlowExt.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "collectAsStateWithLifecycle",
+      "fq": "androidx.lifecycle.compose.collectAsStateWithLifecycle",
+      "typeParams": ["T"],
+      "receiver": "StateFlow<T>",
+      "params": [
+        {
+          "name": "lifecycle",
+          "type": "Lifecycle"
+        },
+        {
+          "name": "minActiveState",
+          "type": "Lifecycle.State",
+          "default": "Lifecycle.State.STARTED"
+        },
+        {
+          "name": "context",
+          "type": "CoroutineContext",
+          "default": "EmptyCoroutineContext"
+        }
+      ],
+      "returns": "State<T>",
+      "composable": true,
+      "annotations": ["Suppress"],
+      "doc": "Collects values from this [StateFlow] and represents its latest value via [State] in a\nlifecycle-aware manner.\n\nThe [StateFlow.value] is used as an initial value. Every time there would be new value posted\ninto the [StateFlow] the returned [State] will be updated causing recomposition of every\n[State.value] usage whenever the [lifecycle] is at least [minActiveState].\n\nThis [StateFlow] is collected every time [lifecycle] reaches the [minActiveState] Lifecycle\nstate. The collection stops when [lifecycle] falls below [minActiveState].",
+      "paramDocs": {
+        "lifecycle": "[Lifecycle] used to restart collecting `this` flow.",
+        "minActiveState": "[Lifecycle.State] in which the upstream flow gets collected. The collection will stop if the lifecycle falls below that state, and will restart if it's in that state again.",
+        "context": "[CoroutineContext] to use for collecting."
+      },
+      "line": 95,
+      "refs": {
+        "State": "androidx.compose.runtime.State"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/FlowExt.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "collectAsStateWithLifecycle",
+      "fq": "androidx.lifecycle.compose.collectAsStateWithLifecycle",
+      "typeParams": ["T"],
+      "receiver": "Flow<T>",
+      "params": [
+        {
+          "name": "initialValue",
+          "type": "T"
+        },
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "minActiveState",
+          "type": "Lifecycle.State",
+          "default": "Lifecycle.State.STARTED"
+        },
+        {
+          "name": "context",
+          "type": "CoroutineContext",
+          "default": "EmptyCoroutineContext"
+        }
+      ],
+      "returns": "State<T>",
+      "composable": true,
+      "doc": "Collects values from this [Flow] and represents its latest value via [State] in a lifecycle-aware\nmanner.\n\nEvery time there would be new value posted into the [Flow] the returned [State] will be updated\ncausing recomposition of every [State.value] usage whenever the [lifecycleOwner]'s lifecycle is\nat least [minActiveState].\n\nThis [Flow] is collected every time the [lifecycleOwner]'s lifecycle reaches the [minActiveState]\nLifecycle state. The collection stops when the [lifecycleOwner]'s lifecycle falls below\n[minActiveState].",
+      "paramDocs": {
+        "initialValue": "The initial value given to the returned [State.value].",
+        "lifecycleOwner": "[LifecycleOwner] whose `lifecycle` is used to restart collecting `this` flow.",
+        "minActiveState": "[Lifecycle.State] in which the upstream flow gets collected. The collection will stop if the lifecycle falls below that state, and will restart if it's in that state again.",
+        "context": "[CoroutineContext] to use for collecting."
+      },
+      "line": 133,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner",
+        "State": "androidx.compose.runtime.State"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/FlowExt.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "collectAsStateWithLifecycle",
+      "fq": "androidx.lifecycle.compose.collectAsStateWithLifecycle",
+      "typeParams": ["T"],
+      "receiver": "Flow<T>",
+      "params": [
+        {
+          "name": "initialValue",
+          "type": "T"
+        },
+        {
+          "name": "lifecycle",
+          "type": "Lifecycle"
+        },
+        {
+          "name": "minActiveState",
+          "type": "Lifecycle.State",
+          "default": "Lifecycle.State.STARTED"
+        },
+        {
+          "name": "context",
+          "type": "CoroutineContext",
+          "default": "EmptyCoroutineContext"
+        }
+      ],
+      "returns": "State<T>",
+      "composable": true,
+      "doc": "Collects values from this [Flow] and represents its latest value via [State] in a lifecycle-aware\nmanner.\n\nEvery time there would be new value posted into the [Flow] the returned [State] will be updated\ncausing recomposition of every [State.value] usage whenever the [lifecycle] is at least\n[minActiveState].\n\nThis [Flow] is collected every time [lifecycle] reaches the [minActiveState] Lifecycle state. The\ncollection stops when [lifecycle] falls below [minActiveState].",
+      "paramDocs": {
+        "initialValue": "The initial value given to the returned [State.value].",
+        "lifecycle": "[Lifecycle] used to restart collecting `this` flow.",
+        "minActiveState": "[Lifecycle.State] in which the upstream flow gets collected. The collection will stop if the lifecycle falls below that state, and will restart if it's in that state again.",
+        "context": "[CoroutineContext] to use for collecting."
+      },
+      "line": 170,
+      "refs": {
+        "State": "androidx.compose.runtime.State"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "LifecycleEventEffect",
+      "fq": "androidx.lifecycle.compose.LifecycleEventEffect",
+      "params": [
+        {
+          "name": "event",
+          "type": "Lifecycle.Event"
+        },
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "onEvent",
+          "type": "() -> Unit"
+        }
+      ],
+      "returns": "Unit",
+      "composable": true,
+      "doc": "Schedule an effect to run when the [Lifecycle] receives a specific [Lifecycle.Event].\n\nUsing a [LifecycleEventObserver] to listen for when [LifecycleEventEffect] enters the\ncomposition, [onEvent] will be launched when receiving the specified [event].\n\nThis function should **not** be used to listen for [Lifecycle.Event.ON_DESTROY] because Compose\nstops recomposing after receiving a [Lifecycle.Event.ON_STOP] and will never be aware of an\nON_DESTROY to launch [onEvent].\n\nThis function should also **not** be used to launch tasks in response to callback events by way\nof storing callback data as a [Lifecycle.State] in a [MutableState]. Instead, see\n[currentStateAsState] to obtain a [State<Lifecycle.State>][State] that may be used to launch jobs\nin response to state changes.",
+      "paramDocs": {
+        "event": "The [Lifecycle.Event] to listen for",
+        "lifecycleOwner": "The lifecycle owner to attach an observer",
+        "onEvent": "The effect to be launched when we receive an [event] callback"
+      },
+      "line": 52,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "LifecycleStartEffect",
+      "fq": "androidx.lifecycle.compose.LifecycleStartEffect",
+      "params": [
+        {
+          "name": "key1",
+          "type": "Any?"
+        },
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "effects",
+          "type": "LifecycleStartStopEffectScope.() -> LifecycleStopOrDisposeEffectResult"
+        }
+      ],
+      "returns": "Unit",
+      "composable": true,
+      "doc": "Schedule a pair of effects to run when the [Lifecycle] receives either a\n[Lifecycle.Event.ON_START] or [Lifecycle.Event.ON_STOP] (or any new unique value of [key1]). The\nON_START effect will be the body of the [effects] block and the ON_STOP effect will be within the\n(onStopOrDispose clause)[LifecycleStartStopEffectScope.onStopOrDispose]:\n```\nLifecycleStartEffect(lifecycleOwner) {\n    // add ON_START effect here\n\n    onStopOrDispose {\n        // add clean up for work kicked off in the ON_START effect here\n    }\n}\n```",
+      "paramDocs": {
+        "key1": "The unique value to trigger recomposition upon change",
+        "lifecycleOwner": "The lifecycle owner to attach an observer",
+        "effects": "The effects to be launched when we receive the respective event callbacks"
+      },
+      "line": 126,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner",
+        "LifecycleStartStopEffectScope": "androidx.lifecycle.compose.LifecycleStartStopEffectScope",
+        "LifecycleStopOrDisposeEffectResult": "androidx.lifecycle.compose.LifecycleStopOrDisposeEffectResult"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "LifecycleStartEffect",
+      "fq": "androidx.lifecycle.compose.LifecycleStartEffect",
+      "params": [
+        {
+          "name": "key1",
+          "type": "Any?"
+        },
+        {
+          "name": "key2",
+          "type": "Any?"
+        },
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "effects",
+          "type": "LifecycleStartStopEffectScope.() -> LifecycleStopOrDisposeEffectResult"
+        }
+      ],
+      "returns": "Unit",
+      "composable": true,
+      "doc": "Schedule a pair of effects to run when the [Lifecycle] receives either a\n[Lifecycle.Event.ON_START] or [Lifecycle.Event.ON_STOP] (or any new unique value of [key1] or\n[key2]). The ON_START effect will be the body of the [effects] block and the ON_STOP effect will\nbe within the (onStopOrDispose clause)[LifecycleStartStopEffectScope.onStopOrDispose]:\n```\nLifecycleStartEffect(lifecycleOwner) {\n    // add ON_START effect here\n\n    onStopOrDispose {\n        // add clean up for work kicked off in the ON_START effect here\n    }\n}\n```",
+      "paramDocs": {
+        "key1": "A unique value to trigger recomposition upon change",
+        "key2": "A unique value to trigger recomposition upon change",
+        "lifecycleOwner": "The lifecycle owner to attach an observer",
+        "effects": "The effects to be launched when we receive the respective event callbacks"
+      },
+      "line": 183,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner",
+        "LifecycleStartStopEffectScope": "androidx.lifecycle.compose.LifecycleStartStopEffectScope",
+        "LifecycleStopOrDisposeEffectResult": "androidx.lifecycle.compose.LifecycleStopOrDisposeEffectResult"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "LifecycleStartEffect",
+      "fq": "androidx.lifecycle.compose.LifecycleStartEffect",
+      "params": [
+        {
+          "name": "key1",
+          "type": "Any?"
+        },
+        {
+          "name": "key2",
+          "type": "Any?"
+        },
+        {
+          "name": "key3",
+          "type": "Any?"
+        },
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "effects",
+          "type": "LifecycleStartStopEffectScope.() -> LifecycleStopOrDisposeEffectResult"
+        }
+      ],
+      "returns": "Unit",
+      "composable": true,
+      "doc": "Schedule a pair of effects to run when the [Lifecycle] receives either a\n[Lifecycle.Event.ON_START] or [Lifecycle.Event.ON_STOP] (or any new unique value of [key1] or\n[key2] or [key3]). The ON_START effect will be the body of the [effects] block and the ON_STOP\neffect will be within the (onStopOrDispose\nclause)[LifecycleStartStopEffectScope.onStopOrDispose]:\n```\nLifecycleStartEffect(lifecycleOwner) {\n    // add ON_START effect here\n\n    onStopOrDispose {\n        // add clean up for work kicked off in the ON_START effect here\n    }\n}\n```",
+      "paramDocs": {
+        "key1": "The unique value to trigger recomposition upon change",
+        "key2": "The unique value to trigger recomposition upon change",
+        "key3": "The unique value to trigger recomposition upon change",
+        "lifecycleOwner": "The lifecycle owner to attach an observer",
+        "effects": "The effects to be launched when we receive the respective event callbacks"
+      },
+      "line": 245,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner",
+        "LifecycleStartStopEffectScope": "androidx.lifecycle.compose.LifecycleStartStopEffectScope",
+        "LifecycleStopOrDisposeEffectResult": "androidx.lifecycle.compose.LifecycleStopOrDisposeEffectResult"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "LifecycleStartEffect",
+      "fq": "androidx.lifecycle.compose.LifecycleStartEffect",
+      "params": [
+        {
+          "name": "keys",
+          "type": "Any?",
+          "vararg": true
+        },
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "effects",
+          "type": "LifecycleStartStopEffectScope.() -> LifecycleStopOrDisposeEffectResult"
+        }
+      ],
+      "returns": "Unit",
+      "composable": true,
+      "doc": "Schedule a pair of effects to run when the [Lifecycle] receives either a\n[Lifecycle.Event.ON_START] or [Lifecycle.Event.ON_STOP] (or any new unique value of [keys]). The\nON_START effect will be the body of the [effects] block and the ON_STOP effect will be within the\n(onStopOrDispose clause)[LifecycleStartStopEffectScope.onStopOrDispose]:\n```\nLifecycleStartEffect(lifecycleOwner) {\n    // add ON_START effect here\n\n    onStopOrDispose {\n        // add clean up for work kicked off in the ON_START effect here\n    }\n}\n```",
+      "paramDocs": {
+        "keys": "The unique values to trigger recomposition upon changes",
+        "lifecycleOwner": "The lifecycle owner to attach an observer",
+        "effects": "The effects to be launched when we receive the respective event callbacks"
+      },
+      "line": 305,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner",
+        "LifecycleStartStopEffectScope": "androidx.lifecycle.compose.LifecycleStartStopEffectScope",
+        "LifecycleStopOrDisposeEffectResult": "androidx.lifecycle.compose.LifecycleStopOrDisposeEffectResult"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "LifecycleStartEffect",
+      "fq": "androidx.lifecycle.compose.LifecycleStartEffect",
+      "params": [
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "effects",
+          "type": "LifecycleStartStopEffectScope.() -> LifecycleStopOrDisposeEffectResult"
+        }
+      ],
+      "returns": "Unit",
+      "composable": true,
+      "annotations": ["Suppress"],
+      "deprecated": "LifecycleStartEffectNoParamError",
+      "doc": "It is an error to call [LifecycleStartEffect] without at least one `key` parameter.\n\nThis deprecated-error function shadows the varargs overload so that the varargs version is not\nused without key parameters.",
+      "line": 331,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner",
+        "LifecycleStartStopEffectScope": "androidx.lifecycle.compose.LifecycleStartStopEffectScope",
+        "LifecycleStopOrDisposeEffectResult": "androidx.lifecycle.compose.LifecycleStopOrDisposeEffectResult"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "interface",
+      "name": "LifecycleStopOrDisposeEffectResult",
+      "fq": "androidx.lifecycle.compose.LifecycleStopOrDisposeEffectResult",
+      "doc": "Interface used for [LifecycleStartEffect] to run the effect within the onStopOrDispose clause\nwhen an (ON_STOP)[Lifecycle.Event.ON_STOP] event is received or when cleanup is needed for the\nwork that was kicked off in the ON_START effect.",
+      "line": 369
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "parent": "androidx.lifecycle.compose.LifecycleStopOrDisposeEffectResult",
+      "kind": "function",
+      "name": "runStopOrDisposeEffect",
+      "fq": "androidx.lifecycle.compose.LifecycleStopOrDisposeEffectResult.runStopOrDisposeEffect",
+      "returns": "Unit",
+      "line": 370
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "class",
+      "name": "LifecycleStartStopEffectScope",
+      "fq": "androidx.lifecycle.compose.LifecycleStartStopEffectScope",
+      "supertypes": ["LifecycleOwner"],
+      "ctor": [
+        {
+          "name": "lifecycle",
+          "type": "Lifecycle"
+        }
+      ],
+      "doc": "Receiver scope for [LifecycleStartEffect] that offers the [onStopOrDispose] clause to couple the\nON_START effect. This should be the last statement in any call to [LifecycleStartEffect].\n\nThis scope is also a [LifecycleOwner] to allow access to the\n(lifecycle)[LifecycleStartStopEffectScope.lifecycle] within the [onStopOrDispose] clause.",
+      "paramDocs": {
+        "lifecycle": "The lifecycle being observed by this receiver scope"
+      },
+      "line": 382
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "parent": "androidx.lifecycle.compose.LifecycleStartStopEffectScope",
+      "kind": "function",
+      "name": "onStopOrDispose",
+      "fq": "androidx.lifecycle.compose.LifecycleStartStopEffectScope.onStopOrDispose",
+      "params": [
+        {
+          "name": "onStopOrDisposeEffect",
+          "type": "LifecycleOwner.() -> Unit"
+        }
+      ],
+      "returns": "LifecycleStopOrDisposeEffectResult",
+      "modifiers": ["inline"],
+      "doc": "Provide the [onStopOrDisposeEffect] to the [LifecycleStartEffect] to run when the observer\nreceives an (ON_STOP)[Lifecycle.Event.ON_STOP] event or must undergo cleanup.",
+      "line": 387,
+      "refs": {
+        "LifecycleStopOrDisposeEffectResult": "androidx.lifecycle.compose.LifecycleStopOrDisposeEffectResult"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "LifecycleResumeEffect",
+      "fq": "androidx.lifecycle.compose.LifecycleResumeEffect",
+      "params": [
+        {
+          "name": "key1",
+          "type": "Any?"
+        },
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "effects",
+          "type": "LifecycleResumePauseEffectScope.() -> LifecyclePauseOrDisposeEffectResult"
+        }
+      ],
+      "returns": "Unit",
+      "composable": true,
+      "doc": "Schedule a pair of effects to run when the [Lifecycle] receives either a\n[Lifecycle.Event.ON_RESUME] or [Lifecycle.Event.ON_PAUSE] (or any new unique value of [key1]).\nThe ON_RESUME effect will be the body of the [effects] block and the ON_PAUSE effect will be\nwithin the (onPauseOrDispose clause)[LifecycleResumePauseEffectScope.onPauseOrDispose]:\n```\nLifecycleResumeEffect(lifecycleOwner) {\n    // add ON_RESUME effect here\n\n    onPauseOrDispose {\n        // add clean up for work kicked off in the ON_RESUME effect here\n    }\n}\n```",
+      "paramDocs": {
+        "key1": "The unique value to trigger recomposition upon change",
+        "lifecycleOwner": "The lifecycle owner to attach an observer",
+        "effects": "The effects to be launched when we receive the respective event callbacks"
+      },
+      "line": 444,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner",
+        "LifecycleResumePauseEffectScope": "androidx.lifecycle.compose.LifecycleResumePauseEffectScope",
+        "LifecyclePauseOrDisposeEffectResult": "androidx.lifecycle.compose.LifecyclePauseOrDisposeEffectResult"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "LifecycleResumeEffect",
+      "fq": "androidx.lifecycle.compose.LifecycleResumeEffect",
+      "params": [
+        {
+          "name": "key1",
+          "type": "Any?"
+        },
+        {
+          "name": "key2",
+          "type": "Any?"
+        },
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "effects",
+          "type": "LifecycleResumePauseEffectScope.() -> LifecyclePauseOrDisposeEffectResult"
+        }
+      ],
+      "returns": "Unit",
+      "composable": true,
+      "doc": "Schedule a pair of effects to run when the [Lifecycle] receives either a\n[Lifecycle.Event.ON_RESUME] or [Lifecycle.Event.ON_PAUSE] (or any new unique value of [key1] or\n[key2]). The ON_RESUME effect will be the body of the [effects] block and the ON_PAUSE effect\nwill be within the (onPauseOrDispose clause)[LifecycleResumePauseEffectScope.onPauseOrDispose]:\n```\nLifecycleResumeEffect(lifecycleOwner) {\n    // add ON_RESUME effect here\n\n    onPauseOrDispose {\n        // add clean up for work kicked off in the ON_RESUME effect here\n    }\n}\n```",
+      "paramDocs": {
+        "key1": "A unique value to trigger recomposition upon change",
+        "key2": "A unique value to trigger recomposition upon change",
+        "lifecycleOwner": "The lifecycle owner to attach an observer",
+        "effects": "The effects to be launched when we receive the respective event callbacks"
+      },
+      "line": 502,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner",
+        "LifecycleResumePauseEffectScope": "androidx.lifecycle.compose.LifecycleResumePauseEffectScope",
+        "LifecyclePauseOrDisposeEffectResult": "androidx.lifecycle.compose.LifecyclePauseOrDisposeEffectResult"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "LifecycleResumeEffect",
+      "fq": "androidx.lifecycle.compose.LifecycleResumeEffect",
+      "params": [
+        {
+          "name": "key1",
+          "type": "Any?"
+        },
+        {
+          "name": "key2",
+          "type": "Any?"
+        },
+        {
+          "name": "key3",
+          "type": "Any?"
+        },
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "effects",
+          "type": "LifecycleResumePauseEffectScope.() -> LifecyclePauseOrDisposeEffectResult"
+        }
+      ],
+      "returns": "Unit",
+      "composable": true,
+      "doc": "Schedule a pair of effects to run when the [Lifecycle] receives either a\n[Lifecycle.Event.ON_RESUME] or [Lifecycle.Event.ON_PAUSE] (or any new unique value of [key1] or\n[key2] or [key3]). The ON_RESUME effect will be the body of the [effects] block and the ON_PAUSE\neffect will be within the (onPauseOrDispose\nclause)[LifecycleResumePauseEffectScope.onPauseOrDispose]:\n```\nLifecycleResumeEffect(lifecycleOwner) {\n    // add ON_RESUME effect here\n\n    onPauseOrDispose {\n        // add clean up for work kicked off in the ON_RESUME effect here\n    }\n}\n```",
+      "paramDocs": {
+        "key1": "A unique value to trigger recomposition upon change",
+        "key2": "A unique value to trigger recomposition upon change",
+        "key3": "A unique value to trigger recomposition upon change",
+        "lifecycleOwner": "The lifecycle owner to attach an observer",
+        "effects": "The effects to be launched when we receive the respective event callbacks"
+      },
+      "line": 565,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner",
+        "LifecycleResumePauseEffectScope": "androidx.lifecycle.compose.LifecycleResumePauseEffectScope",
+        "LifecyclePauseOrDisposeEffectResult": "androidx.lifecycle.compose.LifecyclePauseOrDisposeEffectResult"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "LifecycleResumeEffect",
+      "fq": "androidx.lifecycle.compose.LifecycleResumeEffect",
+      "params": [
+        {
+          "name": "keys",
+          "type": "Any?",
+          "vararg": true
+        },
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "effects",
+          "type": "LifecycleResumePauseEffectScope.() -> LifecyclePauseOrDisposeEffectResult"
+        }
+      ],
+      "returns": "Unit",
+      "composable": true,
+      "doc": "Schedule a pair of effects to run when the [Lifecycle] receives either a\n[Lifecycle.Event.ON_RESUME] or [Lifecycle.Event.ON_PAUSE] (or any new unique value of [keys]).\nThe ON_RESUME effect will be the body of the [effects] block and the ON_PAUSE effect will be\nwithin the (onPauseOrDispose clause)[LifecycleResumePauseEffectScope.onPauseOrDispose]:\n```\nLifecycleResumeEffect(lifecycleOwner) {\n    // add ON_RESUME effect here\n\n    onPauseOrDispose {\n        // add clean up for work kicked off in the ON_RESUME effect here\n    }\n}\n```",
+      "paramDocs": {
+        "keys": "The unique values to trigger recomposition upon changes",
+        "lifecycleOwner": "The lifecycle owner to attach an observer",
+        "effects": "The effects to be launched when we receive the respective event callbacks"
+      },
+      "line": 626,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner",
+        "LifecycleResumePauseEffectScope": "androidx.lifecycle.compose.LifecycleResumePauseEffectScope",
+        "LifecyclePauseOrDisposeEffectResult": "androidx.lifecycle.compose.LifecyclePauseOrDisposeEffectResult"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "LifecycleResumeEffect",
+      "fq": "androidx.lifecycle.compose.LifecycleResumeEffect",
+      "params": [
+        {
+          "name": "lifecycleOwner",
+          "type": "LifecycleOwner",
+          "default": "LocalLifecycleOwner.current"
+        },
+        {
+          "name": "effects",
+          "type": "LifecycleResumePauseEffectScope.() -> LifecyclePauseOrDisposeEffectResult"
+        }
+      ],
+      "returns": "Unit",
+      "composable": true,
+      "annotations": ["Suppress"],
+      "deprecated": "LifecycleResumeEffectNoParamError",
+      "doc": "It is an error to call [LifecycleStartEffect] without at least one `key` parameter.\n\nThis deprecated-error function shadows the varargs overload so that the varargs version is not\nused without key parameters.",
+      "line": 654,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner",
+        "LifecycleResumePauseEffectScope": "androidx.lifecycle.compose.LifecycleResumePauseEffectScope",
+        "LifecyclePauseOrDisposeEffectResult": "androidx.lifecycle.compose.LifecyclePauseOrDisposeEffectResult"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "interface",
+      "name": "LifecyclePauseOrDisposeEffectResult",
+      "fq": "androidx.lifecycle.compose.LifecyclePauseOrDisposeEffectResult",
+      "doc": "Interface used for [LifecycleResumeEffect] to run the effect within the onPauseOrDispose clause\nwhen an (ON_PAUSE)[Lifecycle.Event.ON_PAUSE] event is received or when cleanup is\n* needed for the work that was kicked off in the ON_RESUME effect.",
+      "line": 692
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "parent": "androidx.lifecycle.compose.LifecyclePauseOrDisposeEffectResult",
+      "kind": "function",
+      "name": "runPauseOrOnDisposeEffect",
+      "fq": "androidx.lifecycle.compose.LifecyclePauseOrDisposeEffectResult.runPauseOrOnDisposeEffect",
+      "returns": "Unit",
+      "line": 693
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "class",
+      "name": "LifecycleResumePauseEffectScope",
+      "fq": "androidx.lifecycle.compose.LifecycleResumePauseEffectScope",
+      "supertypes": ["LifecycleOwner"],
+      "ctor": [
+        {
+          "name": "lifecycle",
+          "type": "Lifecycle"
+        }
+      ],
+      "doc": "Receiver scope for [LifecycleResumeEffect] that offers the [onPauseOrDispose] clause to couple\nthe ON_RESUME effect. This should be the last statement in any call to [LifecycleResumeEffect].\n\nThis scope is also a [LifecycleOwner] to allow access to the\n(lifecycle)[LifecycleResumePauseEffectScope.lifecycle] within the [onPauseOrDispose] clause.",
+      "paramDocs": {
+        "lifecycle": "The lifecycle being observed by this receiver scope"
+      },
+      "line": 705
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "parent": "androidx.lifecycle.compose.LifecycleResumePauseEffectScope",
+      "kind": "function",
+      "name": "onPauseOrDispose",
+      "fq": "androidx.lifecycle.compose.LifecycleResumePauseEffectScope.onPauseOrDispose",
+      "params": [
+        {
+          "name": "onPauseOrDisposeEffect",
+          "type": "LifecycleOwner.() -> Unit"
+        }
+      ],
+      "returns": "LifecyclePauseOrDisposeEffectResult",
+      "modifiers": ["inline"],
+      "doc": "Provide the [onPauseOrDisposeEffect] to the [LifecycleResumeEffect] to run when the observer\nreceives an (ON_PAUSE)[Lifecycle.Event.ON_PAUSE] event or must undergo cleanup.",
+      "line": 710,
+      "refs": {
+        "LifecyclePauseOrDisposeEffectResult": "androidx.lifecycle.compose.LifecyclePauseOrDisposeEffectResult"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LifecycleExt.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "currentStateAsState",
+      "fq": "androidx.lifecycle.compose.currentStateAsState",
+      "receiver": "Lifecycle",
+      "returns": "State<Lifecycle.State>",
+      "composable": true,
+      "doc": "Collects values from the [Lifecycle.currentStateFlow] and represents its latest value via\n[State]. The [StateFlow.value] is used as an initial value. Every time there would be new value\nposted into the [StateFlow] the returned [State] will be updated causing recomposition of every\n[State.value] usage.",
+      "line": 32,
+      "refs": {
+        "State": "androidx.compose.runtime.State"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/LocalLifecycleOwner.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "property",
+      "name": "LocalLifecycleOwner",
+      "fq": "androidx.lifecycle.compose.LocalLifecycleOwner",
+      "type": "ProvidableCompositionLocal<LifecycleOwner>",
+      "value": "staticCompositionLocalOf { error(\"CompositionLocal LocalLifecycleOwner not present\") }",
+      "doc": "The CompositionLocal containing the current [LifecycleOwner].",
+      "line": 26,
+      "refs": {
+        "ProvidableCompositionLocal": "androidx.compose.runtime.ProvidableCompositionLocal"
+      }
+    },
+    {
+      "lib": "lifecycle-runtime-compose",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/compose/RememberLifecycleOwner.kt",
+      "pkg": "androidx.lifecycle.compose",
+      "kind": "function",
+      "name": "rememberLifecycleOwner",
+      "fq": "androidx.lifecycle.compose.rememberLifecycleOwner",
+      "params": [
+        {
+          "name": "maxLifecycle",
+          "type": "State",
+          "default": "RESUMED"
+        },
+        {
+          "name": "parent",
+          "type": "LifecycleOwner?",
+          "default": "LocalLifecycleOwner.current"
+        }
+      ],
+      "returns": "LifecycleOwner",
+      "composable": true,
+      "doc": "Remembers a new [LifecycleOwner] with a lifecycle that is a child of the parent composition's\nlifecycle.\n\nThis is useful for creating components (e.g., a map view) that need a lifecycle shorter than the\nhost screen. The child lifecycle will never be in a state greater than its parent, and it can be\nfurther restricted by the [maxLifecycle] parameter.\n\nThe [Lifecycle] states are ordered: [Lifecycle.State.INITIALIZED] < [Lifecycle.State.CREATED] <\n[Lifecycle.State.STARTED] < [Lifecycle.State.RESUMED]. [Lifecycle.State.DESTROYED] is a terminal\nstate. Setting a [maxLifecycle] of [Lifecycle.State.STARTED], for example, ensures the child's\nlifecycle will never enter the [Lifecycle.State.RESUMED] state, even if the parent is [RESUMED].\n\nWhen the composable leaves the composition, the child lifecycle will be moved to [DESTROYED].\nThis ensures the child is properly cleaned up even if it is referenced outside the composition.\n\nTo provide the new [LifecycleOwner] to a sub-composition, use [CompositionLocalProvider]:",
+      "paramDocs": {
+        "maxLifecycle": "The maximum [Lifecycle.State] this child lifecycle is allowed to enter. Defaults to [RESUMED].",
+        "parent": "The [LifecycleOwner] to use as the parent, or null if it is a root. Defaults to the [LocalLifecycleOwner]."
+      },
+      "line": 76,
+      "refs": {
+        "LocalLifecycleOwner": "androidx.lifecycle.compose.LocalLifecycleOwner"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandle.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "class",
+      "name": "SavedStateHandle",
+      "fq": "androidx.lifecycle.SavedStateHandle",
+      "modifiers": ["expect"],
+      "ctors2": [
+        [
+          {
+            "name": "initialState",
+            "type": "Map<String, Any?>"
+          }
+        ],
+        []
+      ],
+      "doc": "A handle to saved state passed down to [androidx.lifecycle.ViewModel]. You should use\n[SavedStateViewModelFactory] if you want to receive this object in `ViewModel`'s constructor.\n\nThis is a key-value map that will let you write and retrieve objects to and from the saved state.\nThese values will persist after the process is killed by the system and remain available via the\nsame object.\n\nYou can read a value from it via [get] or observe it via `androidx.lifecycle.LiveData` returned\nby `getLiveData`.\n\nYou can write a value to it via [set] or setting a value to `androidx.lifecycle.MutableLiveData`\nreturned by `getLiveData`.",
+      "line": 44,
+      "hasCompanion": true
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandle.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.SavedStateHandle",
+      "kind": "function",
+      "name": "savedStateProvider",
+      "fq": "androidx.lifecycle.SavedStateHandle.savedStateProvider",
+      "returns": "SavedStateProvider",
+      "annotations": ["RestrictTo"],
+      "line": 74
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandle.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.SavedStateHandle",
+      "kind": "function",
+      "name": "contains",
+      "fq": "androidx.lifecycle.SavedStateHandle.contains",
+      "params": [
+        {
+          "name": "key",
+          "type": "String"
+        }
+      ],
+      "returns": "Boolean",
+      "modifiers": ["operator"],
+      "annotations": ["MainThread"],
+      "paramDocs": {
+        "key": "The identifier for the value"
+      },
+      "line": 80
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandle.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.SavedStateHandle",
+      "kind": "function",
+      "name": "getStateFlow",
+      "fq": "androidx.lifecycle.SavedStateHandle.getStateFlow",
+      "typeParams": ["T"],
+      "params": [
+        {
+          "name": "key",
+          "type": "String"
+        },
+        {
+          "name": "initialValue",
+          "type": "T"
+        }
+      ],
+      "returns": "StateFlow<T>",
+      "annotations": ["MainThread"],
+      "doc": "Returns a [StateFlow] that will emit the currently active value associated with the given\nkey.\n\n```\nval flow = savedStateHandle.getStateFlow(KEY, \"defaultValue\")\n```\n\nSince this is a [StateFlow] there will always be a value available which, is why an initial\nvalue must be provided. The value of this flow is changed by making a call to [set], passing\nin the key that references this flow.\n\nIf there is already a value associated with the given key, the initial value will be ignored.\n\nNote: If [T] is an [Array] of `android.os.Parcelable` classes, note that you should always\nuse `Array<Parcelable>` and create a typed array from the result as going through process\ndeath and recreation (or using the `Don't keep activities` developer option) will result in\nthe type information being lost, thus resulting in a `ClassCastException` if you directly try\nto collect the result as an `Array<CustomParcelable>`.\n\n```\nval typedArrayFlow = savedStateHandle.getStateFlow<Array<Parcelable>>(\n  \"KEY\"\n).map { array ->\n  // Convert the Array<Parcelable> to an Array<CustomParcelable>\n  array.map { it as CustomParcelable }.toTypedArray()\n}\n```",
+      "paramDocs": {
+        "key": "The identifier for the flow",
+        "initialValue": "If no value exists with the given `key`, a new one is created with the given `initialValue`."
+      },
+      "line": 115
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandle.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.SavedStateHandle",
+      "kind": "function",
+      "name": "getMutableStateFlow",
+      "fq": "androidx.lifecycle.SavedStateHandle.getMutableStateFlow",
+      "typeParams": ["T"],
+      "params": [
+        {
+          "name": "key",
+          "type": "String"
+        },
+        {
+          "name": "initialValue",
+          "type": "T"
+        }
+      ],
+      "returns": "MutableStateFlow<T>",
+      "annotations": ["MainThread"],
+      "doc": "Returns a [MutableStateFlow] that will emit the currently active value associated with the\ngiven key.\n\n```\nval flow = savedStateHandle.getMutableStateFlow(KEY, \"defaultValue\")\n```\n\nSince this is a [MutableStateFlow] there will always be a value available which, is why an\ninitial value must be provided. The value of this flow is changed by making a call to [set],\npassing in the key that references this flow or by updating the value of the returned\n[MutableStateFlow]\n\nIf there is already a value associated with the given key, the initial value will be ignored.\n\n**Note 1:** If [T] is an [Array] of `Parcelable` classes, note that you should always use\n`Array<Parcelable>` and create a typed array from the result as going through process death\nand recreation (or using the `Don't keep activities` developer option) will result in the\ntype information being lost, thus resulting in a `ClassCastException` if you directly try to\ncollect the result as an `Array<CustomParcelable>`.\n\n```\nval typedArrayFlow = savedStateHandle.getMutableStateFlow<Array<Parcelable>>(\n  \"KEY\"\n).map { array ->\n  // Convert the Array<Parcelable> to an Array<CustomParcelable>\n  array.map { it as CustomParcelable }.toTypedArray()\n}\n```\n\n**Note 2:** On Android, this method is mutually exclusive with `getLiveData` for the same\nkey. You should use either `getMutableStateFlow` or `getLiveData` to access the stored value,\nbut not both. Using both methods with the same key will result in an `IllegalStateException`.",
+      "paramDocs": {
+        "key": "The identifier for the flow",
+        "initialValue": "If no value exists with the given `key`, a new one is created with the given `initialValue`."
+      },
+      "line": 156
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandle.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.SavedStateHandle",
+      "kind": "function",
+      "name": "keys",
+      "fq": "androidx.lifecycle.SavedStateHandle.keys",
+      "returns": "Set<String>",
+      "annotations": ["MainThread"],
+      "doc": "Returns all keys contained in this [SavedStateHandle]\n\nReturned set contains all keys: keys used to get LiveData-s, to set SavedStateProviders and\nkeys used in regular [set].",
+      "line": 164
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandle.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.SavedStateHandle",
+      "kind": "function",
+      "name": "get",
+      "fq": "androidx.lifecycle.SavedStateHandle.get",
+      "typeParams": ["T"],
+      "params": [
+        {
+          "name": "key",
+          "type": "String"
+        }
+      ],
+      "returns": "T?",
+      "modifiers": ["operator"],
+      "annotations": ["MainThread"],
+      "doc": "Returns a value associated with the given key.\n\nNote: If [T] is an [Array] of `android.os.Parcelable` classes, note that you should always\nuse `Array<Parcelable>` and create a typed array from the result as going through process\ndeath and recreation (or using the `Don't keep activities` developer option) will result in\nthe type information being lost, thus resulting in a `ClassCastException` if you directly try\nto assign the result to an `Array<CustomParcelable>` value.\n\n```\nval typedArray = savedStateHandle.get<Array<Parcelable>>(\"KEY\").map {\n  it as CustomParcelable\n}.toTypedArray()\n```",
+      "paramDocs": {
+        "key": "a key used to retrieve a value."
+      },
+      "line": 183
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandle.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.SavedStateHandle",
+      "kind": "function",
+      "name": "set",
+      "fq": "androidx.lifecycle.SavedStateHandle.set",
+      "typeParams": ["T"],
+      "params": [
+        {
+          "name": "key",
+          "type": "String"
+        },
+        {
+          "name": "value",
+          "type": "T?"
+        }
+      ],
+      "returns": "Unit",
+      "modifiers": ["operator"],
+      "annotations": ["MainThread"],
+      "doc": "Associate the given value with the key. The value must have a type that could be stored in\n[SavedState]\n\nThis also sets values for any active `androidx.lifecycle.LiveData` or [StateFlow].",
+      "paramDocs": {
+        "key": "a key used to associate with the given value.",
+        "value": "object of any type that can be accepted by Bundle."
+      },
+      "line": 195
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandle.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.SavedStateHandle",
+      "kind": "function",
+      "name": "remove",
+      "fq": "androidx.lifecycle.SavedStateHandle.remove",
+      "typeParams": ["T"],
+      "params": [
+        {
+          "name": "key",
+          "type": "String"
+        }
+      ],
+      "returns": "T?",
+      "annotations": ["MainThread"],
+      "doc": "Removes a value associated with the given key. If there is a `androidx.lifecycle.LiveData`\nand/or [StateFlow] associated with the given key, they will be removed as well.\n\nAll changes to `LiveData` or [StateFlow] previously returned by\n`SavedStateHandle.getLiveData` or [getStateFlow] won't be reflected in the saved state. Also,\nthat `LiveData` or [StateFlow] won't receive any updates about new values associated by the\ngiven key.",
+      "paramDocs": {
+        "key": "a key"
+      },
+      "line": 209
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandle.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.SavedStateHandle",
+      "kind": "function",
+      "name": "setSavedStateProvider",
+      "fq": "androidx.lifecycle.SavedStateHandle.setSavedStateProvider",
+      "params": [
+        {
+          "name": "key",
+          "type": "String"
+        },
+        {
+          "name": "provider",
+          "type": "SavedStateProvider"
+        }
+      ],
+      "returns": "Unit",
+      "annotations": ["MainThread"],
+      "doc": "Set a [SavedStateProvider] that will have its state saved into this SavedStateHandle. This\nprovides a mechanism to lazily provide the [SavedState] of saved state for the given key.\n\nCalls to [get] with this same key will return the previously saved state as a [SavedState] if\nit exists.\n\n```\nBundle previousState = savedStateHandle.get(\"custom_object\");\nif (previousState != null) {\n    // Convert the previousState into your custom object\n}\nsavedStateHandle.setSavedStateProvider(\"custom_object\", () -> {\n    Bundle savedState = new Bundle();\n    // Put your custom object into the Bundle, doing any conversion required\n    return savedState;\n});\n```\n\nNote: calling this method within [SavedStateProvider.saveState] is supported, but will only\naffect future state saving operations.",
+      "paramDocs": {
+        "key": "a key which will populated with a [SavedState] produced by the provider",
+        "provider": "a SavedStateProvider which will receive a callback to [SavedStateProvider.saveState] when the state should be saved"
+      },
+      "line": 237
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandle.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.SavedStateHandle",
+      "kind": "function",
+      "name": "clearSavedStateProvider",
+      "fq": "androidx.lifecycle.SavedStateHandle.clearSavedStateProvider",
+      "params": [
+        {
+          "name": "key",
+          "type": "String"
+        }
+      ],
+      "returns": "Unit",
+      "annotations": ["MainThread"],
+      "doc": "Clear any [SavedStateProvider] that was previously set via [setSavedStateProvider].\n\nNote: calling this method within [SavedStateProvider.saveState] is supported, but will only\naffect future state saving operations.",
+      "paramDocs": {
+        "key": "a key previously used with [setSavedStateProvider]"
+      },
+      "line": 247
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandle.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.SavedStateHandle",
+      "kind": "function",
+      "name": "createHandle",
+      "fq": "androidx.lifecycle.SavedStateHandle.createHandle",
+      "params": [
+        {
+          "name": "restoredState",
+          "type": "SavedState?"
+        },
+        {
+          "name": "defaultState",
+          "type": "SavedState?"
+        }
+      ],
+      "returns": "SavedStateHandle",
+      "annotations": ["RestrictTo", "JvmStatic", "Suppress"],
+      "line": 254,
+      "refs": {
+        "SavedStateHandle": "androidx.lifecycle.SavedStateHandle"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandle.kt",
+      "pkg": "androidx.lifecycle",
+      "parent": "androidx.lifecycle.SavedStateHandle",
+      "kind": "function",
+      "name": "validateValue",
+      "fq": "androidx.lifecycle.SavedStateHandle.validateValue",
+      "params": [
+        {
+          "name": "value",
+          "type": "Any?"
+        }
+      ],
+      "returns": "Boolean",
+      "annotations": ["RestrictTo"],
+      "line": 259
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandleSupport.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "function",
+      "name": "enableSavedStateHandles",
+      "fq": "androidx.lifecycle.enableSavedStateHandles",
+      "typeParams": ["T"],
+      "receiver": "T",
+      "returns": "Unit",
+      "annotations": ["MainThread"],
+      "doc": "Enables the support of [SavedStateHandle] in a component.\n\nAfter this method, [createSavedStateHandle] can be called on [CreationExtras] containing this\n[SavedStateRegistryOwner] / [ViewModelStoreOwner].\n\nMust be called while component is in `INITIALIZED` or `CREATED` state and before a [ViewModel]\nwith [SavedStateHandle] is requested.",
+      "line": 47
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandleSupport.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "function",
+      "name": "createSavedStateHandle",
+      "fq": "androidx.lifecycle.createSavedStateHandle",
+      "receiver": "CreationExtras",
+      "returns": "SavedStateHandle",
+      "annotations": ["MainThread"],
+      "doc": "Creates `SavedStateHandle` that can be used in your ViewModels\n\nThis function requires [enableSavedStateHandles] call during the component initialization. Latest\nversions of androidx components like `ComponentActivity`, `Fragment`, `NavBackStackEntry` makes\nthis call automatically.\n\nThis [CreationExtras] must contain [SAVED_STATE_REGISTRY_OWNER_KEY], [VIEW_MODEL_STORE_OWNER_KEY]\nand [VIEW_MODEL_KEY].",
+      "line": 97,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "SavedStateHandle": "androidx.lifecycle.SavedStateHandle"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandleSupport.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "property",
+      "name": "SAVED_STATE_REGISTRY_OWNER_KEY",
+      "fq": "androidx.lifecycle.SAVED_STATE_REGISTRY_OWNER_KEY",
+      "type": "CreationExtras.Key<SavedStateRegistryOwner>",
+      "value": "CreationExtras.Key<SavedStateRegistryOwner>()",
+      "annotations": ["JvmField"],
+      "doc": "A key for [SavedStateRegistryOwner] that corresponds to [ViewModelStoreOwner] of a [ViewModel]\nthat is being created.",
+      "line": 235,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandleSupport.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "property",
+      "name": "VIEW_MODEL_STORE_OWNER_KEY",
+      "fq": "androidx.lifecycle.VIEW_MODEL_STORE_OWNER_KEY",
+      "type": "CreationExtras.Key<ViewModelStoreOwner>",
+      "value": "CreationExtras.Key<ViewModelStoreOwner>()",
+      "annotations": ["JvmField"],
+      "doc": "A key for [ViewModelStoreOwner] that is an owner of a [ViewModel] that is being created.",
+      "line": 240,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateHandleSupport.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "property",
+      "name": "DEFAULT_ARGS_KEY",
+      "fq": "androidx.lifecycle.DEFAULT_ARGS_KEY",
+      "type": "CreationExtras.Key<SavedState>",
+      "value": "CreationExtras.Key<SavedState>()",
+      "annotations": ["JvmField"],
+      "doc": "A key for default arguments that should be passed to [SavedStateHandle] if needed.",
+      "line": 245,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/SavedStateViewModelFactory.kt",
+      "pkg": "androidx.lifecycle",
+      "kind": "class",
+      "name": "SavedStateViewModelFactory",
+      "fq": "androidx.lifecycle.SavedStateViewModelFactory",
+      "modifiers": ["expect"],
+      "supertypes": ["ViewModelProvider.Factory"],
+      "ctors2": [
+        []
+      ],
+      "doc": "[androidx.lifecycle.ViewModelProvider.Factory] that can create ViewModels accessing and\ncontributing to a saved state via [SavedStateHandle] received in a constructor. If `defaultArgs`\nbundle was passed into the constructor, it will provide default values in `SavedStateHandle`.",
+      "line": 29,
+      "refs": {
+        "ViewModelProvider": "androidx.lifecycle.ViewModelProvider"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/serialization/SavedStateHandleDelegate.kt",
+      "pkg": "androidx.lifecycle.serialization",
+      "kind": "function",
+      "name": "saved",
+      "fq": "androidx.lifecycle.serialization.saved",
+      "typeParams": ["reified T"],
+      "receiver": "SavedStateHandle",
+      "params": [
+        {
+          "name": "key",
+          "type": "String?",
+          "default": "null"
+        },
+        {
+          "name": "configuration",
+          "type": "SavedStateConfiguration",
+          "default": "SavedStateConfiguration.DEFAULT"
+        },
+        {
+          "name": "init",
+          "type": "() -> T"
+        }
+      ],
+      "returns": "ReadWriteProperty<Any?, T>",
+      "modifiers": ["inline"],
+      "annotations": ["JvmName"],
+      "doc": "Returns a property delegate that uses [SavedStateHandle] to save and restore a value of type [T]\nwith the default serializer.",
+      "paramDocs": {
+        "key": "An optional [String] key to use for storing the value in the [SavedStateHandle]. A default key will be generated if it's omitted or when 'null' is passed.",
+        "configuration": "The [SavedStateConfiguration] to use. Defaults to [SavedStateConfiguration.DEFAULT].",
+        "init": "The function to provide the initial value of the property."
+      },
+      "line": 72,
+      "refs": {
+        "SavedStateHandle": "androidx.lifecycle.SavedStateHandle"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/serialization/SavedStateHandleDelegate.kt",
+      "pkg": "androidx.lifecycle.serialization",
+      "kind": "function",
+      "name": "saved",
+      "fq": "androidx.lifecycle.serialization.saved",
+      "typeParams": ["T"],
+      "receiver": "SavedStateHandle",
+      "params": [
+        {
+          "name": "serializer",
+          "type": "KSerializer<T>"
+        },
+        {
+          "name": "key",
+          "type": "String?",
+          "default": "null"
+        },
+        {
+          "name": "configuration",
+          "type": "SavedStateConfiguration",
+          "default": "SavedStateConfiguration.DEFAULT"
+        },
+        {
+          "name": "init",
+          "type": "() -> T"
+        }
+      ],
+      "returns": "ReadWriteProperty<Any?, T>",
+      "annotations": ["JvmName"],
+      "doc": "Returns a property delegate that uses [SavedStateHandle] to save and restore a value of type [T].",
+      "paramDocs": {
+        "serializer": "The [KSerializer] to use for serializing and deserializing the value.",
+        "key": "An optional [String] key to use for storing the value in the [SavedStateHandle]. A default key will be generated if it's omitted or when 'null' is passed.",
+        "configuration": "The [SavedStateConfiguration] to use. Defaults to [SavedStateConfiguration.DEFAULT].",
+        "init": "The function to provide the initial value of the property."
+      },
+      "line": 118,
+      "refs": {
+        "SavedStateHandle": "androidx.lifecycle.SavedStateHandle"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/ViewModelStoreOwnerFactory.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "function",
+      "name": "ViewModelStoreOwner",
+      "fq": "androidx.lifecycle.viewmodel.ViewModelStoreOwner",
+      "params": [
+        {
+          "name": "viewModelStore",
+          "type": "ViewModelStore"
+        },
+        {
+          "name": "defaultArgs",
+          "type": "SavedState",
+          "default": "savedState()"
+        },
+        {
+          "name": "defaultCreationExtras",
+          "type": "CreationExtras",
+          "default": "CreationExtras.Empty"
+        },
+        {
+          "name": "defaultFactory",
+          "type": "Factory",
+          "default": "SavedStateViewModelFactory()"
+        }
+      ],
+      "returns": "ViewModelStoreOwner",
+      "annotations": ["JvmName", "JvmOverloads"],
+      "doc": "Creates a [ViewModelStoreOwner] by composing a store, factory, and creation extras.",
+      "line": 43,
+      "refs": {
+        "ViewModelStore": "androidx.lifecycle.ViewModelStore",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "Factory": "androidx.lifecycle.ViewModelProvider.Factory",
+        "SavedStateViewModelFactory": "androidx.lifecycle.SavedStateViewModelFactory",
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/ViewModelStoreOwnerFactory.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "function",
+      "name": "ViewModelStoreOwner",
+      "fq": "androidx.lifecycle.viewmodel.ViewModelStoreOwner",
+      "params": [
+        {
+          "name": "viewModelStore",
+          "type": "ViewModelStore"
+        },
+        {
+          "name": "savedStateRegistryOwner",
+          "type": "SavedStateRegistryOwner"
+        },
+        {
+          "name": "defaultArgs",
+          "type": "SavedState",
+          "default": "savedState()"
+        },
+        {
+          "name": "defaultCreationExtras",
+          "type": "CreationExtras",
+          "default": "CreationExtras.Empty"
+        },
+        {
+          "name": "defaultFactory",
+          "type": "Factory",
+          "default": "SavedStateViewModelFactory()"
+        }
+      ],
+      "returns": "ViewModelStoreOwner",
+      "annotations": ["JvmName", "JvmOverloads"],
+      "doc": "Creates a [ViewModelStoreOwner] that also acts as a [SavedStateRegistryOwner], composing a store,\nstate registry, lifecycle, factory, and creation extras.\n\nWhile the simpler [ViewModelStoreOwner] factory handles standard ViewModels, this overload\nprovides the necessary infrastructure for ViewModels that rely on [SavedStateHandle]. By bundling\nthe [SavedStateRegistryOwner] with the store, it creates a fully equipped scope capable of\nproperly wiring up state-saving mechanisms for its ViewModels.",
+      "line": 83,
+      "refs": {
+        "ViewModelStore": "androidx.lifecycle.ViewModelStore",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "Factory": "androidx.lifecycle.ViewModelProvider.Factory",
+        "SavedStateViewModelFactory": "androidx.lifecycle.SavedStateViewModelFactory",
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/ViewModelStoreOwnerFactory.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "function",
+      "name": "ViewModelStoreOwner",
+      "fq": "androidx.lifecycle.viewmodel.ViewModelStoreOwner",
+      "params": [
+        {
+          "name": "viewModelStore",
+          "type": "ViewModelStore"
+        },
+        {
+          "name": "savedStateRegistry",
+          "type": "SavedStateRegistry"
+        },
+        {
+          "name": "lifecycle",
+          "type": "Lifecycle"
+        },
+        {
+          "name": "defaultArgs",
+          "type": "SavedState",
+          "default": "savedState()"
+        },
+        {
+          "name": "defaultCreationExtras",
+          "type": "CreationExtras",
+          "default": "CreationExtras.Empty"
+        },
+        {
+          "name": "defaultFactory",
+          "type": "Factory",
+          "default": "SavedStateViewModelFactory()"
+        }
+      ],
+      "returns": "ViewModelStoreOwner",
+      "annotations": ["JvmName", "JvmOverloads"],
+      "doc": "Creates a [ViewModelStoreOwner] that also acts as a [SavedStateRegistryOwner], composing a store,\nstate registry, lifecycle, factory, and creation extras.\n\nWhile the simpler [ViewModelStoreOwner] factory handles standard ViewModels, this overload\nprovides the necessary infrastructure for ViewModels that rely on [SavedStateHandle]. By bundling\nthe [SavedStateRegistry] and [Lifecycle] with the store, it creates a fully equipped scope\ncapable of properly wiring up state-saving mechanisms for its ViewModels.",
+      "line": 111,
+      "refs": {
+        "ViewModelStore": "androidx.lifecycle.ViewModelStore",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "Factory": "androidx.lifecycle.ViewModelProvider.Factory",
+        "SavedStateViewModelFactory": "androidx.lifecycle.SavedStateViewModelFactory",
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/ViewModelStoreProvider.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "kind": "class",
+      "name": "ViewModelStoreProvider",
+      "fq": "androidx.lifecycle.viewmodel.ViewModelStoreProvider",
+      "ctor": [
+        {
+          "name": "parentStore",
+          "type": "ViewModelStore?"
+        },
+        {
+          "name": "parentKey",
+          "type": "Any?",
+          "default": "null"
+        },
+        {
+          "name": "defaultArgs",
+          "type": "SavedState",
+          "default": "savedState()"
+        },
+        {
+          "name": "defaultCreationExtras",
+          "type": "CreationExtras",
+          "default": "CreationExtras.Empty"
+        },
+        {
+          "name": "defaultFactory",
+          "type": "Factory",
+          "default": "SavedStateViewModelFactory()"
+        }
+      ],
+      "ctors2": [
+        [
+          {
+            "name": "parentOwner",
+            "type": "ViewModelStoreOwner?"
+          },
+          {
+            "name": "parentKey",
+            "type": "Any?",
+            "default": "null"
+          },
+          {
+            "name": "defaultArgs",
+            "type": "SavedState",
+            "default": "savedState()"
+          },
+          {
+            "name": "defaultCreationExtras",
+            "type": "CreationExtras",
+            "default": "parentOwner.defaultViewModelCreationExtras"
+          },
+          {
+            "name": "defaultFactory",
+            "type": "Factory",
+            "default": "parentOwner.defaultViewModelProviderFactory"
+          }
+        ]
+      ],
+      "doc": "Manages a set of [ViewModelStore] instances scoped to a parent [ViewModelStore].\n\nThis class allows the creation of \"child\" scopes that survive configuration changes (via the\nparent) but can be independently cleared when no longer needed.\n\n**Important:** This class prevents a child [ViewModel] from being cleared while they are still in\nuse (e.g., during exit animations). Consumers must call [acquireToken] to mark a child\n[ViewModelStore] as active and then call [ReferenceToken.close] to release the token when\nfinished. Calling [clearKey] or [clearAllKeys] will only perform the actual cleanup once all of a\nstore's tokens have been released.\n\n**Null parentStore:** If [parentStore] is **EXPLICITLY** `null`, this creates a root provider\nthat runs independently. It manages its own state and will not be automatically cleared by\nconfiguration changes; you must manually call [clearAllKeys] to clean it up.",
+      "paramDocs": {
+        "parentStore": "The parent [ViewModelStore] to bind to, or `null` for an independent root provider.",
+        "parentKey": "A unique identifier used to scope this provider and its underlying state within the [parentStore]. Providers sharing the same key will share the same internal state. A `null` key is valid and acts as its own distinct shared scope. Defaults to `null`.",
+        "defaultArgs": "The default [SavedState] arguments to use for child stores. These arguments are merged with any default arguments in [defaultCreationExtras]. If the same key exists in both, the value from [defaultArgs] takes precedence.",
+        "defaultCreationExtras": "The default creation extras to use for child stores.",
+        "defaultFactory": "The default factory to use for child stores."
+      },
+      "line": 64,
+      "refs": {
+        "ViewModelStore": "androidx.lifecycle.ViewModelStore",
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "Factory": "androidx.lifecycle.ViewModelProvider.Factory",
+        "SavedStateViewModelFactory": "androidx.lifecycle.SavedStateViewModelFactory",
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/ViewModelStoreProvider.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "parent": "androidx.lifecycle.viewmodel.ViewModelStoreProvider",
+      "kind": "function",
+      "name": "acquireToken",
+      "fq": "androidx.lifecycle.viewmodel.ViewModelStoreProvider.acquireToken",
+      "params": [
+        {
+          "name": "key",
+          "type": "Any?"
+        }
+      ],
+      "returns": "ReferenceToken",
+      "doc": "Increments the reference count for the [ViewModelStore] associated with the given [key],\nensuring it is not cleared until the returned [ReferenceToken] is released.",
+      "paramDocs": {
+        "key": "The unique identifier for the child scope. A `null` key is valid and is treated as a distinct scope."
+      },
+      "line": 120,
+      "refs": {
+        "ReferenceToken": "androidx.lifecycle.viewmodel.ViewModelStoreProvider.ReferenceToken"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/ViewModelStoreProvider.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "parent": "androidx.lifecycle.viewmodel.ViewModelStoreProvider",
+      "kind": "function",
+      "name": "getOrCreate",
+      "fq": "androidx.lifecycle.viewmodel.ViewModelStoreProvider.getOrCreate",
+      "params": [
+        {
+          "name": "key",
+          "type": "Any?"
+        }
+      ],
+      "returns": "ViewModelStore",
+      "doc": "Retrieves or creates a [ViewModelStore] associated with the given [key].\n\nIf a store with this key already exists, it is returned. If not, a new store is created. To\nprotect this store from being prematurely cleared, you must call [acquireToken].",
+      "paramDocs": {
+        "key": "The unique identifier for the child scope. A `null` key is valid and is treated as a distinct scope."
+      },
+      "line": 141,
+      "refs": {
+        "ViewModelStore": "androidx.lifecycle.ViewModelStore"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/ViewModelStoreProvider.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "parent": "androidx.lifecycle.viewmodel.ViewModelStoreProvider",
+      "kind": "function",
+      "name": "getOrCreateOwner",
+      "fq": "androidx.lifecycle.viewmodel.ViewModelStoreProvider.getOrCreateOwner",
+      "params": [
+        {
+          "name": "key",
+          "type": "Any?"
+        },
+        {
+          "name": "savedStateRegistryOwner",
+          "type": "SavedStateRegistryOwner?",
+          "default": "null"
+        },
+        {
+          "name": "defaultArgs",
+          "type": "SavedState",
+          "default": "this.defaultArgs"
+        },
+        {
+          "name": "defaultCreationExtras",
+          "type": "CreationExtras",
+          "default": "this.defaultCreationExtras"
+        },
+        {
+          "name": "defaultFactory",
+          "type": "Factory",
+          "default": "this.defaultFactory"
+        }
+      ],
+      "returns": "ViewModelStoreOwner",
+      "annotations": ["JvmOverloads"],
+      "doc": "Retrieves or creates a [ViewModelStoreOwner] associated with the given [key].\n\nThis method creates a new lightweight wrapper around the [ViewModelStore].\n\n**Important:** This does *not* automatically increment the reference count. If you are\nholding onto this owner asynchronously or across recompositions, you should call\n[acquireToken] to protect its lifecycle.\n\n**Saved State Support:** If a [savedStateRegistryOwner] is provided, the returned\n[ViewModelStoreOwner] will also implement [SavedStateRegistryOwner], delegating state\nresolution to the provided owner. This is required if ViewModels within this scope depend on\n[SavedStateHandle]. When saved state is enabled and [defaultFactory] is not explicitly\noverridden, it automatically upgrades to a [SavedStateViewModelFactory].",
+      "paramDocs": {
+        "key": "The unique identifier for the child scope. A `null` key is valid and is treated as a distinct scope.",
+        "savedStateRegistryOwner": "An optional parent registry owner to delegate saved state operations to. If `null`, the returned owner will not support [SavedStateHandle].",
+        "defaultArgs": "The default [SavedState] arguments to use for child stores. These arguments are merged with any default arguments in [defaultCreationExtras]. If the same key exists in both, the value from [defaultArgs] takes precedence.",
+        "defaultFactory": "An optional override for the default [ViewModelProvider.Factory].",
+        "defaultCreationExtras": "An optional override for the default [CreationExtras]."
+      },
+      "line": 174,
+      "refs": {
+        "CreationExtras": "androidx.lifecycle.viewmodel.CreationExtras",
+        "Factory": "androidx.lifecycle.ViewModelProvider.Factory",
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/ViewModelStoreProvider.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "parent": "androidx.lifecycle.viewmodel.ViewModelStoreProvider",
+      "kind": "function",
+      "name": "clearKey",
+      "fq": "androidx.lifecycle.viewmodel.ViewModelStoreProvider.clearKey",
+      "params": [
+        {
+          "name": "key",
+          "type": "Any?"
+        }
+      ],
+      "returns": "Unit",
+      "doc": "Marks the [ViewModelStore] associated with the given [key] as removable.\n\nIf the store currently has a reference count of zero, it is cleared immediately. Otherwise,\nthe actual cleanup is deferred until all acquired tokens are released.",
+      "paramDocs": {
+        "key": "The unique identifier for the child scope. Passing `null` will target the specific scope associated with the `null` key."
+      },
+      "line": 211
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/ViewModelStoreProvider.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "parent": "androidx.lifecycle.viewmodel.ViewModelStoreProvider",
+      "kind": "function",
+      "name": "clearAllKeys",
+      "fq": "androidx.lifecycle.viewmodel.ViewModelStoreProvider.clearAllKeys",
+      "returns": "Unit",
+      "doc": "Triggers a cleanup pass on all managed stores.\n\nAny [ViewModelStore] that has a reference count of zero will have its [ViewModelStore.clear]\nmethod called and will be removed from the internal map. Stores with active references are\nmarked as removable and will be deferred until their count reaches zero.",
+      "line": 222
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/ViewModelStoreProvider.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "parent": "androidx.lifecycle.viewmodel.ViewModelStoreProvider",
+      "kind": "interface",
+      "name": "ReferenceToken",
+      "fq": "androidx.lifecycle.viewmodel.ViewModelStoreProvider.ReferenceToken",
+      "modifiers": ["fun"],
+      "supertypes": ["AutoCloseable"],
+      "doc": "Represents an active hold on a specific [ViewModelStore].\n\nAs long as this token remains active, the underlying ViewModels will survive calls to\n[clearKey] or [clearAllKeys]. This allows them to safely outlive their immediate UI (e.g.,\nduring exit animations).\n\nCalling [close] releases this hold and decrements the reference count for the store. If the\nstore has been marked for removal and this was the last active reference, the store will be\nimmediately cleared.",
+      "line": 243
+    },
+    {
+      "lib": "lifecycle-viewmodel-savedstate",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/ViewModelStoreProvider.kt",
+      "pkg": "androidx.lifecycle.viewmodel",
+      "parent": "androidx.lifecycle.viewmodel.ViewModelStoreProvider",
+      "kind": "object",
+      "name": "ProviderMarkerKey",
+      "fq": "androidx.lifecycle.viewmodel.ViewModelStoreProvider.ProviderMarkerKey",
+      "doc": "A special marker key that can be used with [acquireToken] to manage the lifecycle of the\nshared state associated with a particular [parentKey].\n\nWhen multiple instances of [ViewModelStoreProvider] are created with the same [parentStore]\nand [parentKey], they share a single internal state. By calling\n`acquireToken(ProviderMarkerKey)` on *any* of these instances, you increment a reference\ncount on this shared state. The shared state will not be fully cleared (and thus, no child\n[ViewModelStore] instances within it will be cleared) until all tokens acquired with\n[ProviderMarkerKey] have been released via [ReferenceToken.close].\n\nThis is useful in advanced scenarios where different parts of an application might create\n[ViewModelStoreProvider] instances with the same key but have different lifecycle\nrequirements.",
+      "line": 260
+    },
+    {
+      "lib": "lifecycle-viewmodel-navigation3",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/navigation3/ViewModelStoreNavEntryDecorator.kt",
+      "pkg": "androidx.lifecycle.viewmodel.navigation3",
+      "kind": "function",
+      "name": "rememberViewModelStoreNavEntryDecorator",
+      "fq": "androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator",
+      "typeParams": ["T : Any"],
+      "params": [
+        {
+          "name": "viewModelStoreOwner",
+          "type": "ViewModelStoreOwner",
+          "default": "checkNotNull(LocalViewModelStoreOwner.current) { \"No ViewModelStoreOwner was provided via LocalViewModelStoreOwner\" }"
+        },
+        {
+          "name": "removeViewModelStoreOnPop",
+          "type": "() -> Boolean",
+          "default": "{ true }"
+        }
+      ],
+      "returns": "ViewModelStoreNavEntryDecorator<T>",
+      "composable": true,
+      "deprecated": "This parameter was a workaround for detecting configuration changes and was never intended for conditional popping. Configuration changes are now handled internally. All decorator state must clear at the same time on pop. To keep decorator state around outside of when a back stack is passed to a NavDisplay, use the rememberDecoratedNavEntries API.",
+      "doc": "Returns a [ViewModelStoreNavEntryDecorator] that is remembered across recompositions.",
+      "paramDocs": {
+        "viewModelStoreOwner": "The [ViewModelStoreOwner] that provides the [ViewModelStore] to NavEntries. If this owner implements [HasDefaultViewModelProviderFactory], its default factory and creation extras will be propagated to the NavEntries.",
+        "removeViewModelStoreOnPop": "This parameter is now ignored and the lambda is never invoked. Previously, it was a lambda that returned a Boolean for whether the store for a [NavEntry] should be removed when the [NavEntry] is popped from the backStack."
+      },
+      "line": 60,
+      "refs": {
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner",
+        "LocalViewModelStoreOwner": "androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner",
+        "ViewModelStoreNavEntryDecorator": "androidx.lifecycle.viewmodel.navigation3.ViewModelStoreNavEntryDecorator"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-navigation3",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/navigation3/ViewModelStoreNavEntryDecorator.kt",
+      "pkg": "androidx.lifecycle.viewmodel.navigation3",
+      "kind": "function",
+      "name": "rememberViewModelStoreNavEntryDecorator",
+      "fq": "androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator",
+      "typeParams": ["T : Any"],
+      "params": [
+        {
+          "name": "viewModelStoreProvider",
+          "type": "ViewModelStoreProvider"
+        }
+      ],
+      "returns": "ViewModelStoreNavEntryDecorator<T>",
+      "composable": true,
+      "doc": "Returns a [ViewModelStoreNavEntryDecorator] that is remembered across recompositions.",
+      "paramDocs": {
+        "viewModelStoreProvider": "The [ViewModelStoreProvider] that provides the [ViewModelStoreOwner]s for [NavEntry]s."
+      },
+      "line": 78,
+      "refs": {
+        "ViewModelStoreProvider": "androidx.lifecycle.viewmodel.ViewModelStoreProvider",
+        "ViewModelStoreNavEntryDecorator": "androidx.lifecycle.viewmodel.navigation3.ViewModelStoreNavEntryDecorator"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-navigation3",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/navigation3/ViewModelStoreNavEntryDecorator.kt",
+      "pkg": "androidx.lifecycle.viewmodel.navigation3",
+      "kind": "function",
+      "name": "rememberViewModelStoreNavEntryDecorator",
+      "fq": "androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator",
+      "typeParams": ["T : Any"],
+      "params": [
+        {
+          "name": "viewModelStoreOwner",
+          "type": "ViewModelStoreOwner",
+          "default": "checkNotNull(LocalViewModelStoreOwner.current) { \"No ViewModelStoreOwner was provided via LocalViewModelStoreOwner\" }"
+        }
+      ],
+      "returns": "ViewModelStoreNavEntryDecorator<T>",
+      "composable": true,
+      "doc": "Returns a [ViewModelStoreNavEntryDecorator] that is remembered across recompositions.",
+      "paramDocs": {
+        "viewModelStoreOwner": "The [ViewModelStoreOwner] that provides the [ViewModelStore] to NavEntries. If this owner implements [androidx.lifecycle.HasDefaultViewModelProviderFactory], its default factory and creation extras will be propagated to the NavEntries."
+      },
+      "line": 94,
+      "refs": {
+        "ViewModelStoreOwner": "androidx.lifecycle.ViewModelStoreOwner",
+        "LocalViewModelStoreOwner": "androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner",
+        "ViewModelStoreNavEntryDecorator": "androidx.lifecycle.viewmodel.navigation3.ViewModelStoreNavEntryDecorator"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-navigation3",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/navigation3/ViewModelStoreNavEntryDecorator.kt",
+      "pkg": "androidx.lifecycle.viewmodel.navigation3",
+      "kind": "class",
+      "name": "ViewModelStoreNavEntryDecorator",
+      "fq": "androidx.lifecycle.viewmodel.navigation3.ViewModelStoreNavEntryDecorator",
+      "typeParams": ["T : Any"],
+      "supertypes": ["NavEntryDecorator<T>"],
+      "ctor": [
+        {
+          "name": "viewModelStoreProvider",
+          "type": "ViewModelStoreProvider"
+        }
+      ],
+      "ctors2": [
+        [
+          {
+            "name": "viewModelStore",
+            "type": "ViewModelStore"
+          },
+          {
+            "name": "removeViewModelStoreOnPop",
+            "type": "() -> Boolean"
+          }
+        ]
+      ],
+      "doc": "Provides the content of a [NavEntry] with a [ViewModelStoreOwner] and provides that\n[ViewModelStoreOwner] as a [LocalViewModelStoreOwner] so that it is available within the content.\n\nThis requires the usage of [SaveableStateHolderNavEntryDecorator] to ensure that the [NavEntry]\nscoped [ViewModel]s can properly provide access to [androidx.lifecycle.SavedStateHandle]s.",
+      "line": 113,
+      "refs": {
+        "NavEntryDecorator": "androidx.navigation3.runtime.NavEntryDecorator",
+        "ViewModelStoreProvider": "androidx.lifecycle.viewmodel.ViewModelStoreProvider",
+        "ViewModelStore": "androidx.lifecycle.ViewModelStore"
+      }
+    },
+    {
+      "lib": "lifecycle-viewmodel-navigation3",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/navigation3/ViewModelStoreNavEntryDecorator.kt",
+      "pkg": "androidx.lifecycle.viewmodel.navigation3",
+      "kind": "object",
+      "name": "ViewModelStoreNavEntryDecoratorDefaults",
+      "fq": "androidx.lifecycle.viewmodel.navigation3.ViewModelStoreNavEntryDecoratorDefaults",
+      "deprecated": "This object is obsolete. The removeViewModelStoreOnPop parameter was a workaround for detecting configuration changes, which are now handled internally. To preserve decorator state outside of a NavDisplay, use the rememberDecoratedNavEntries API.",
+      "doc": "Holds the default functions for the [ViewModelStoreNavEntryDecorator].",
+      "line": 162
+    },
+    {
+      "lib": "lifecycle-viewmodel-navigation3",
+      "primary": true,
+      "file": "commonMain/androidx/lifecycle/viewmodel/navigation3/ViewModelStoreNavEntryDecorator.kt",
+      "pkg": "androidx.lifecycle.viewmodel.navigation3",
+      "parent": "androidx.lifecycle.viewmodel.navigation3.ViewModelStoreNavEntryDecoratorDefaults",
+      "kind": "function",
+      "name": "removeViewModelStoreOnPop",
+      "fq": "androidx.lifecycle.viewmodel.navigation3.ViewModelStoreNavEntryDecoratorDefaults.removeViewModelStoreOnPop",
+      "returns": "() -> Boolean",
+      "composable": true,
+      "annotations": ["Suppress"],
+      "doc": "Controls whether the [ViewModelStoreNavEntryDecorator] should clear the ViewModelStore scoped\nto a [NavEntry] when [NavEntryDecorator.onPop] is invoked for that [NavEntry]'s\n[NavEntry.contentKey]\n\nThe ViewModelStore is cleared if this returns true. The store is retained if false.",
+      "line": 172
     }
   ]
 }

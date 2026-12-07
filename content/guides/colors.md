@@ -1,7 +1,7 @@
 ---
 title: Colors
 summary: Color roles, "on" colors, surface containers, and how components pick their colors.
-order: 5
+order: 6
 ---
 
 Components never use fixed colors. They take them from the theme's [[ColorScheme]]. Read it with `MaterialTheme.colorScheme`.

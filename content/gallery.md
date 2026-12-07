@@ -19,6 +19,10 @@ Pages not listed here go at the end of their category.
 - Lazy grids
 - Pager
 
+## State
+- viewModel()
+- Lifecycle effects
+
 ## Navigation
 - NavDisplay
 - List-detail scenes

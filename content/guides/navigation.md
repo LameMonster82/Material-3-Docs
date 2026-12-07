@@ -1,7 +1,7 @@
 ---
 title: Navigation
 summary: Move between screens with Navigation 3: a back stack you own, keys, NavDisplay, dialogs, list-detail, tabs and results.
-order: 3
+order: 4
 ---
 
 Navigation 3 is the navigation library for Compose. It has one big idea: **the back stack is a plain list that you own.** Each item is a **key** that names a screen. To navigate, you change the list; [[NavDisplay]] shows the screen of the last key.
@@ -171,7 +171,7 @@ To get an answer from a screen, like a picked color, use a [[ResultEventBus]]: t
 
 `rememberSaveable` inside a screen is kept while its key is on the back stack, even when another screen covers it. It is dropped when the key is removed. This comes from the default entry decorator, `rememberSaveableStateHolderNavEntryDecorator()`. Keep it in the list when you pass your own `entryDecorators`.
 
-For a ViewModel per screen, the `lifecycle-viewmodel-navigation3` library adds a decorator that scopes ViewModels to entries.
+For a ViewModel per screen, add [[rememberViewModelStoreNavEntryDecorator]] from `lifecycle-viewmodel-navigation3`. See the [ViewModel guide](viewmodel.html#where-a-viewmodel-lives).
 
 ## Deep links
 
