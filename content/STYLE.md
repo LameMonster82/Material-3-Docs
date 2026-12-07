@@ -66,3 +66,11 @@ The page shows the function body as the code. Keep it short and complete.
 
 `content/gallery.md` sets the order of sections, categories and pages in the gallery, most important first. A new page not listed there goes to the end of its category. Foundation pages (`section: foundation`) are listed without pictures.
 - A `## Longer Example` heading in the intro (before the `## param` sections) moves to the end of the main component page, after the parameters. Use it for a complete, realistic example.
+
+## Screens
+
+`content/screens/<slug>.md` describes one complete example screen. Its code is one file in `samples/examples/src/main/kotlin/samples/screens/`, with two marked examples: `screen.<id>.phone` and `screen.<id>.wide`.
+
+- Front matter: `title`, `summary`, `order`, `thumb` (the phone picture) and `uses: [Scaffold, TopAppBar, ...]`. Each name in `uses` gets a "Built with" link, and that component's page lists the screen under "Example screens".
+- `::picture <id>` shows an example's picture without its code.
+- `::source samples/screens/File.kt` shows a whole Kotlin file, without the package line and imports. Put it under `## Full code`.

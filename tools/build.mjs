@@ -225,6 +225,14 @@ function readDir(dir) {
 const components = readDir('components');
 const typeDocs = readDir('types');
 const guides = readDir('guides');
+const screens = readDir('screens').sort((a, b) => Number(a.meta.order ?? 99) - Number(b.meta.order ?? 99));
+/** Component fq -> screens that list it in `uses`. */
+const screensUsing = new Map();
+for (const sc of screens) for (const n of [].concat(sc.meta.uses ?? [])) {
+  const t = resolveName(n);
+  if (!t) throw new Error(`${sc.file}: unknown name '${n}' in uses`);
+  (screensUsing.get(t.entity.fq) ?? screensUsing.set(t.entity.fq, []).get(t.entity.fq)).push(sc);
+}
 
 /** fq -> content doc. A component doc can cover several functions (variants). */
 const docFor = new Map();
@@ -263,7 +271,7 @@ const examples = new Map();
       const indent = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^ */)[0].length));
       let code = lines.map((l) => l.slice(indent)).join('\n');
       // Private helpers in the same file that the example calls are shown below it.
-      for (const h of text.matchAll(/(?:\/\*\*[\s\S]*?\*\/\n)?(?:@\w+\n)*private fun (\w+)\b/g)) {
+      for (const h of text.matchAll(/(?:\/\*\*[\s\S]*?\*\/\n)?(?:@\w+\n)*private fun (?:[\w.]+\.)?(\w+)\b/g)) { // also extension functions: Modifier.screenEdge
         if (!new RegExp(`\\b${h[1]}\\(`).test(code)) continue;
         const hOpen = text.indexOf('{', text.indexOf(')', h.index + h[0].length));
         let dd = 0, j = hOpen;
@@ -364,6 +372,9 @@ function makeLinker(from) {
   function md(src, opts = {}) {
     if (!src) return '';
     let s = src.replace(/^::example\s+(\S+)\s*$/gm, (_, id) => `\n<!--EX:${id}-->\n`);
+    // "::picture id": the picture only. "::source path": a whole Kotlin file from samples/examples/src/main/kotlin.
+    s = s.replace(/^::picture\s+(\S+)\s*$/gm, (_, id) => `\n<!--PIC:${id}-->\n`);
+    s = s.replace(/^::source\s+(\S+)\s*$/gm, (_, p) => `\n<!--SRC:${p}-->\n`);
     s = s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, name, label) => {
       const t = resolveName(name.trim());
       if (!t || !pages.has(t.entity.fq)) throw new Error(`${opts.file ?? 'content'}: unknown link [[${name}]]`);
@@ -382,10 +393,23 @@ function makeLinker(from) {
       return `<pre><code${attrs}>${code(txt, null, { hl: !/language-text/.test(attrs) })}</code></pre>`;
     });
     // Examples last: their code is already linked.
-    return html.replace(/<!--EX:(\S+?)-->/g, (_, id) => example(id, opts.file));
+    return html.replace(/<!--EX:(\S+?)-->/g, (_, id) => example(id, opts.file))
+      .replace(/<!--PIC:(\S+?)-->/g, (_, id) => example(id, opts.file, { picture: true }))
+      .replace(/<!--SRC:(\S+?)-->/g, (_, p) => source(p, opts.file));
   }
 
-  function example(id, file) {
+  /** A whole example file, without the package line, imports and example markers. */
+  function source(rel, file) {
+    const p = path.join(ROOT, 'samples', 'examples', 'src', 'main', 'kotlin', rel);
+    if (!fs.existsSync(p)) throw new Error(`${file ?? 'content'}: no source file '${rel}'`);
+    const text = fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n')
+      .replace(/^(package|import) .*\n/gm, '')
+      .replace(/^\/\/ (example|title|theme):.*\n/gm, '')
+      .replace(/^\n+/, '').replace(/\n{3,}/g, '\n\n');
+    return `<pre class="source"><code>${code(text.trimEnd(), null)}</code></pre>`;
+  }
+
+  function example(id, file, { picture = false } = {}) {
     const ex = examples.get(id);
     if (!ex) throw new Error(`${file ?? 'content'}: unknown example '${id}'`);
     const size = pngSize(path.join(ROOT, 'img', `${id}-light.png`));
@@ -395,7 +419,7 @@ function makeLinker(from) {
     return `<figure class="example" id="ex-${esc(id)}">
 <figcaption>${esc(ex.title)}${tag}</figcaption>
 <picture><source srcset="${url(`img/${id}-dark.png`)}" media="(prefers-color-scheme: dark)"><img src="${url(`img/${id}-light.png`)}" alt="${esc(ex.title)}"${dim} loading="lazy"></picture>
-<pre><code>${code(ex.code, null)}</code></pre>
+${picture ? '' : `<pre><code>${code(ex.code, null)}</code></pre>`}
 </figure>`;
   }
 
@@ -492,6 +516,7 @@ function layout(file, title, rawBody) {
 <a class="home" href="${L.url('index.html')}">M3 Compose Docs</a>
 <a href="${L.url('index.html')}">Gallery</a>
 <a href="${L.url('guides/index.html')}">Guides</a>
+<a href="${L.url('screens/index.html')}">Screens</a>
 <a href="${L.url('all.html')}">All APIs</a>
 <div class="search"><input id="q" type="search" placeholder="Search (press /)" autocomplete="off" aria-label="Search the docs" data-root="${L.url('')}"><div id="results" hidden></div></div>
 <span class="version">material3 ${esc(M3_VERSION)}</span>
@@ -537,6 +562,7 @@ function searchEntry(file, title, body) {
   const kindText = body.match(/<p class="kind">([^<]*)/)?.[1]?.replace(/\s*·.*$/, '').trim();
   const hand = !/class="todo"/.test(body.slice(0, 3000));
   const k = file.startsWith('guides/') ? 'Guide'
+    : file.startsWith('screens/') ? 'Screen'
     : !kindText ? 'Page'
     : hand && kindText === 'Composable function' && docFor.has(file.replace(/^api\/|\.html$/g, '')) ? 'Component'
     : kindText;
@@ -714,6 +740,12 @@ function functionPage(e) {
     }
     b += '</ul>';
   }
+
+  // Example screens that use this component (or its family).
+  const usedIn = [...new Set((family ?? [e]).flatMap((f) => screensUsing.get(f.fq) ?? []))];
+  if (usedIn.length) b += `
+<h2 id="example-screens">Example screens</h2>
+<ul>${usedIn.map((sc) => `<li><a href="${L.url('screens/' + sc.slug + '.html')}">${esc(sc.meta.title)}</a>: ${L.md(sc.meta.summary ?? '', { inline: true, file: sc.file })}</li>`).join('')}</ul>`;
 
   const defaults = resolveName(`${(main ?? e).name}Defaults`);
   if (defaults && pages.has(defaults.entity.fq)) b += `\n<h2 id="see-also">See also</h2>\n<ul><li><a href="${L.toTarget(defaults)}"><code>${esc(defaults.entity.name)}</code></a>: default values and helper functions for <code>${esc(e.name)}</code>.</li></ul>`;
@@ -937,10 +969,44 @@ function galleryPage() {
     }
     b += '</div>';
   }
+  if (screens.length) {
+    b += `\n<h2 id="screens">Screens</h2>\n<p>Complete example screens that put the components together, on a phone and on a wide window.</p>\n<div class="gallery">${screens.map((sc) => screenCard(sc, L)).join('')}</div>`;
+  }
   const documented = new Set([...docFor.keys()]);
   const rest = [...entities.values()].filter((e) => e.primary && e.composable && !documented.has(e.fq) && !e.deprecated).sort((a, x) => a.name.localeCompare(x.name));
   if (rest.length) b += `\n<h2>Not written yet</h2>\n<p>These have generated pages with parameters, types and links, but no hand-written text or pictures yet.</p>\n<ul class="cols">${rest.map((e) => `<li><a href="${L.toTarget({ entity: e })}">${esc(e.name)}</a>${e.experimental.length ? ' <span class="muted">(exp.)</span>' : ''}</li>`).join('')}</ul>`;
   write(file, 'Gallery', b);
+}
+
+/** A gallery card for a screen, with its phone picture. */
+function screenCard(sc, L) {
+  const thumb = sc.meta.thumb;
+  const size = thumb && pngSize(path.join(ROOT, 'img', `${thumb}-light.png`));
+  const img = thumb ? `<picture><source srcset="${L.url(`img/${thumb}-dark.png`)}" media="(prefers-color-scheme: dark)"><img src="${L.url(`img/${thumb}-light.png`)}" alt=""${size ? ` width="${size.w / 2}" height="${size.h / 2}"` : ''}></picture>` : '';
+  return `<a href="${L.url(`screens/${sc.slug}.html`)}"><div class="thumb">${img}</div><div class="name">${esc(sc.meta.title)}</div><div class="desc">${L.md(sc.meta.summary ?? '', { inline: true, file: sc.file })}</div></a>`;
+}
+
+/** content/screens/*.md: full example screens, with phone and wide pictures. */
+function screenPages() {
+  const file = 'screens/index.html';
+  const L = makeLinker(file);
+  write(file, 'Screens', `<h1>Screens</h1>
+<p class="lead">Complete screens built only from the parts in these docs. Each one has a picture on a phone and on a wide window, and the full code.</p>
+<div class="gallery">${screens.map((sc) => screenCard(sc, L)).join('')}</div>`);
+  for (const sc of screens) {
+    const f = `screens/${sc.slug}.html`;
+    const SL = makeLinker(f);
+    // "Built with" goes before the "## Full code" section, which is long.
+    const cut = sc.intro.search(/^## Full code\s*$/m);
+    const [head, tail] = cut >= 0 ? [sc.intro.slice(0, cut), sc.intro.slice(cut)] : [sc.intro, ''];
+    let b = `<p class="crumbs"><a href="index.html">Screens</a></p>\n<h1>${esc(sc.meta.title)}</h1>\n${SL.md(head, { file: sc.file })}`;
+    const uses = [].concat(sc.meta.uses ?? []).map((n) => resolveName(n));
+    if (uses.length) {
+      b += `\n<h2 id="built-with">Built with</h2>\n<ul class="cols">${uses.map((t) => `<li><a href="${SL.toTarget(t)}"><code>${esc(t.entity.name)}</code></a></li>`).join('')}</ul>`;
+    }
+    b += SL.md(tail, { file: sc.file });
+    write(f, sc.meta.title, b);
+  }
 }
 
 function guidesIndex() {
@@ -1005,6 +1071,7 @@ for (const fq of pages) {
 }
 galleryPage();
 guidesIndex();
+screenPages();
 allPage();
 
 // Search index: a script, not JSON, so it also loads when the site is opened from disk (file://).
