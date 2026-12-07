@@ -14,7 +14,11 @@ import java.io.File
 import java.util.zip.ZipFile
 
 /** One library whose sources jar we read from the local Gradle cache. */
-data class Lib(val id: String, val group: String, val artifact: String, val version: String, val primary: Boolean = false)
+/** repo: where older versions are downloaded from for the "Since" labels (androidx libraries are on Google Maven). */
+data class Lib(
+    val id: String, val group: String, val artifact: String, val version: String, val primary: Boolean = false,
+    val repo: String = "https://repo1.maven.org/maven2",
+)
 
 val LIBS = listOf(
     Lib("material3", "org.jetbrains.compose.material3", "material3", "1.12.0-alpha03", primary = true),
@@ -35,6 +39,10 @@ val LIBS = listOf(
     Lib("adaptive-navigation", "org.jetbrains.compose.material3.adaptive", "adaptive-navigation", "1.3.0", primary = true),
     // The CMP window-core sources jar is empty; read androidx.
     Lib("window-core", "androidx.window", "window-core", "1.5.0"),
+    // Navigation 3: documented like material3. The CMP runtime sources jar is empty; read androidx.
+    Lib("navigation3-runtime", "androidx.navigation3", "navigation3-runtime", "1.2.0", primary = true, repo = "https://dl.google.com/android/maven2"),
+    Lib("navigation3-ui", "org.jetbrains.androidx.navigation3", "navigation3-ui", "1.2.0", primary = true),
+    Lib("adaptive-navigation3", "org.jetbrains.compose.material3.adaptive", "adaptive-navigation3", "1.3.0", primary = true),
 )
 
 fun findSourcesJar(lib: Lib): File {
@@ -511,6 +519,9 @@ val SINCE_VERSIONS = mapOf(
     "adaptive" to listOf("1.0.1", "1.1.2", "1.2.0"),
     "adaptive-layout" to listOf("1.0.1", "1.1.2", "1.2.0"),
     "adaptive-navigation" to listOf("1.0.1", "1.1.2", "1.2.0"),
+    // Navigation 3: 1.0 of the CMP UI library was only released as alphas, so 1.1 is its baseline.
+    "navigation3-runtime" to listOf("1.0.1", "1.1.7"),
+    "navigation3-ui" to listOf("1.1.2"),
 )
 
 /** Keys of a declaration list: "fq" for each declaration, "fq(param" for each parameter,
@@ -545,7 +556,7 @@ fun sinceMain() {
             val name = "${lib.artifact}-$v-sources.jar"
             val jar = File(cache, name)
             if (!jar.exists()) {
-                val url = "https://repo1.maven.org/maven2/${lib.group.replace('.', '/')}/${lib.artifact}/$v/$name"
+                val url = "${lib.repo}/${lib.group.replace('.', '/')}/${lib.artifact}/$v/$name"
                 println("Downloading $url")
                 java.net.URI(url).toURL().openStream().use { input -> jar.outputStream().use { input.copyTo(it) } }
             }

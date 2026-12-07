@@ -1,7 +1,7 @@
 ---
 title: Theming
 summary: How MaterialTheme passes colors, fonts and shapes down, dark mode, nested themes, and adding your own values.
-order: 6
+order: 7
 ---
 
 A theme is one place for the colors, text styles, shapes and motion of your app. Components read it, so you don't pass these values around yourself.

@@ -1,7 +1,7 @@
 ---
 title: Typography
 summary: The 15 text styles, how Text picks one, and how to change fonts.
-order: 5
+order: 6
 ---
 
 The theme has a set of text styles called the **type scale**. It is a [[Typography]]. Read it with `MaterialTheme.typography`.

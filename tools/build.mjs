@@ -564,7 +564,8 @@ function searchEntry(file, title, body) {
   const k = file.startsWith('guides/') ? 'Guide'
     : file.startsWith('screens/') ? 'Screen'
     : !kindText ? 'Page'
-    : hand && kindText === 'Composable function' && docFor.has(file.replace(/^api\/|\.html$/g, '')) ? 'Component'
+    // Any page described by a file in content/components, even when it is an object too (NavDisplay).
+    : hand && docFor.get(file.replace(/^api\/|\.html$/g, ''))?.file.includes('components') ? 'Component'
     : kindText;
   const h = [...body.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/g)].map((m) => plain(m[1])).join(' · ');
   // Drop the crumbs, the h1 and the kind line. Pages without hand-written text get a shorter text.
@@ -826,6 +827,12 @@ ${introBlock(doc, L, t)}
 `;
       for (const p of d.params) { if (seen.has(p.name)) continue; seen.add(p.name); b += paramBlock(p, d, doc, L, `param-${p.name}`) + '\n'; }
     });
+    // Like a component page: the Longer Example and the family (NavDisplay is an object and a function).
+    if (doc.end) b += '\n' + L.md(doc.end, { file: doc.file });
+    const members = [].concat(doc.meta.variants ?? [], doc.meta.parts ?? []).map((n) => resolveName(n)).filter(Boolean);
+    if (members.length) {
+      b += `\n<h2 id="family">${esc(doc.meta.familyTitle ?? 'Related functions')}</h2>\n<ul><li><strong><code>${esc(e.name)}</code></strong></li>${members.map((t) => `<li><a href="${L.toTarget(t)}"><code>${esc(t.entity.name)}</code></a></li>`).join('')}</ul>`;
+    }
   }
 
   // How to get one.

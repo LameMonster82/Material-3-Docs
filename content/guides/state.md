@@ -86,6 +86,7 @@ Bigger components keep their state in an object you create with a `remember...` 
 | [[HorizontalPager]] | `rememberPagerState { pageCount }`: current page |
 | [[SnackbarHost]] | `remember { SnackbarHostState() }`: `showSnackbar(...)` |
 | [[DatePicker]] | `rememberDatePickerState()`: the picked date |
+| [[NavDisplay]] | `rememberNavBackStack(...)` or `mutableStateListOf<Any>(...)`: the back stack. See the [Navigation guide](navigation.html) |
 
 Their actions, like `drawerState.open()` or `listState.animateScrollToItem(0)`, are `suspend` functions. See the next section.
 

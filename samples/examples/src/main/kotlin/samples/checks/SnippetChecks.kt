@@ -12,6 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.animation.animateBounds
+import androidx.compose.animation.togetherWith
+import kotlinx.serialization.modules.polymorphic
+import kotlinx.serialization.modules.subclass
+import androidx.compose.runtime.setValue
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.background
@@ -143,4 +147,86 @@ fun AnimatableSnippet(target: Float) {
         offset.animateTo(target)
     }
     Text("Moves", Modifier.graphicsLayer { translationX = offset.value })
+}
+
+/* ---------- Navigation 3 guide ---------- */
+
+@kotlinx.serialization.Serializable
+data object HomeKey : androidx.navigation3.runtime.NavKey
+
+@kotlinx.serialization.Serializable
+data class ItemKey(val id: Int) : androidx.navigation3.runtime.NavKey
+
+/** Lists every key class, so the back stack can be saved on all platforms. */
+val navConfig = androidx.savedstate.serialization.SavedStateConfiguration {
+    serializersModule = kotlinx.serialization.modules.SerializersModule {
+        polymorphic(androidx.navigation3.runtime.NavKey::class) {
+            subclass(HomeKey::class, HomeKey.serializer())
+            subclass(ItemKey::class, ItemKey.serializer())
+        }
+    }
+}
+
+@Composable
+fun SavedBackStackSnippet() {
+    val backStack = androidx.navigation3.runtime.rememberNavBackStack(navConfig, HomeKey)
+    androidx.navigation3.ui.NavDisplay(
+        backStack = backStack,
+        onBack = { backStack.removeLastOrNull() },
+        entryProvider = androidx.navigation3.runtime.entryProvider {
+            entry<HomeKey> { androidx.compose.material3.Button(onClick = { backStack.add(ItemKey(7)) }) { Text("Open") } }
+            entry<ItemKey> { key -> Text("Item ${key.id}") }
+        },
+    )
+}
+
+data object ColorPicker
+
+@Composable
+fun ResultSnippet() {
+    val backStack = remember { androidx.compose.runtime.mutableStateListOf<Any>(HomeKey) }
+    androidx.navigation3.ui.NavDisplay(
+        backStack = backStack,
+        onBack = { backStack.removeLastOrNull() },
+        entryDecorators = listOf(
+            androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator(),
+            androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator(),
+        ),
+        entryProvider = androidx.navigation3.runtime.entryProvider {
+            entry<HomeKey> {
+                var color by remember { androidx.compose.runtime.mutableStateOf("none") }
+                // Called when the picker sends a String.
+                androidx.navigation3.runtime.result.ResultEffect<String> { picked -> color = picked }
+                androidx.compose.material3.Button(onClick = { backStack.add(ColorPicker) }) { Text("Color: $color") }
+            }
+            entry<ColorPicker> {
+                val bus = androidx.navigation3.runtime.result.LocalResultEventBus.current
+                androidx.compose.material3.Button(onClick = {
+                    bus.sendResult("Blue")
+                    backStack.removeLastOrNull()
+                }) { Text("Blue") }
+            }
+        },
+    )
+}
+
+@Composable
+fun TransitionSnippet(backStack: androidx.compose.runtime.snapshots.SnapshotStateList<Any>) {
+    androidx.navigation3.ui.NavDisplay(
+        backStack = backStack,
+        onBack = { backStack.removeLastOrNull() },
+        transitionSpec = {
+            androidx.compose.animation.slideInHorizontally { it } togetherWith androidx.compose.animation.slideOutHorizontally { -it }
+        },
+        popTransitionSpec = {
+            androidx.compose.animation.slideInHorizontally { -it } togetherWith androidx.compose.animation.slideOutHorizontally { it }
+        },
+        entryProvider = androidx.navigation3.runtime.entryProvider {
+            entry<HomeKey> { Text("Home") }
+            // This screen fades instead.
+            entry<ItemKey>(metadata = androidx.navigation3.ui.NavDisplay.transitionSpec {
+                androidx.compose.animation.fadeIn() togetherWith androidx.compose.animation.fadeOut()
+            }) { Text("Item") }
+        },
+    )
 }

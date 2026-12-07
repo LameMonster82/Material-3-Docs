@@ -1,7 +1,7 @@
 ---
 title: Images and resources
 summary: Add PNG, JPEG, SVG and other files without Android Studio, and use them for images, icons, textures and the app icon.
-order: 9
+order: 10
 ---
 
 Images, icons, fonts and texts that ship with your app are **resources**. In Compose Multiplatform they go into one folder, and work the same on Android, iOS, desktop and web. You only need a text editor and Gradle.

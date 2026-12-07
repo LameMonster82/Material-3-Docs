@@ -1,7 +1,7 @@
 ---
 title: Shapes
 summary: How Shape, RoundedCornerShape, CornerSize, the theme shapes and MaterialShapes fit together.
-order: 3
+order: 4
 ---
 
 Most components have a `shape` parameter. It always takes a [[Shape]]. This page shows where a `Shape` can come from, and why there are so many types.

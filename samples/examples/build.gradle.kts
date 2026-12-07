@@ -1,6 +1,7 @@
 plugins {
     kotlin("jvm")
     kotlin("plugin.compose")
+    kotlin("plugin.serialization")
     id("org.jetbrains.compose")
     application
 }
@@ -13,6 +14,8 @@ dependencies {
     implementation("org.jetbrains.compose.material3.adaptive:adaptive-layout:1.3.0")
     implementation("org.jetbrains.compose.material3.adaptive:adaptive-navigation:1.3.0")
     implementation("org.jetbrains.compose.components:components-resources:1.12.2")
+    implementation("org.jetbrains.androidx.navigation3:navigation3-ui:1.2.0")
+    implementation("org.jetbrains.compose.material3.adaptive:adaptive-navigation3:1.3.0")
 }
 
 // Files in src/main/composeResources become the generated Res class.

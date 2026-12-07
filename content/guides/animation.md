@@ -1,7 +1,7 @@
 ---
 title: Animation
 summary: Animate values, appearing and changing content, sizes and lists. And how Material's motion schemes fit in.
-order: 7
+order: 8
 ---
 
 Most animations in Compose follow one idea: **you set where a value should end up, and Compose animates it there.** When state changes, the animation starts by itself.

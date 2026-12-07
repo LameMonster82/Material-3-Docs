@@ -1,7 +1,7 @@
 ---
 title: Adaptive layouts
 summary: Window size classes, switching between a navigation bar and a rail, and list-detail layouts.
-order: 8
+order: 9
 ---
 
 An adaptive app changes its layout with the window size: a bar at the bottom on a phone, a rail at the side on a tablet, two panes on a desktop. On desktop, the user can resize the window at any time, so this matters there too.
@@ -105,6 +105,8 @@ val openId = navigator.currentDestination?.contentKey
 ```
 
 Each pane's content goes inside an [[AnimatedPane]], so it animates when panes appear and disappear.
+
+If you use Navigation 3, you don't need a navigator: [[ListDetailSceneStrategy]] shows the list and detail entries of your back stack side by side. See the [Navigation guide](navigation.html#list-and-detail-side-by-side).
 
 ## Back
 
