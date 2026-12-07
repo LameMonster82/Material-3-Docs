@@ -3,12 +3,12 @@ title: Grid
 api: Grid
 section: foundation
 category: Layout
-summary: A two-dimensional layout with rows and columns you define. Experimental.
+summary: A two-dimensional layout with rows and columns you define.
 ---
 
 `Grid` places children in rows and columns, like a table or a CSS grid. You set the sizes of the columns and rows once; children fill the cells in order, or you place them in a given cell.
 
-It is new and **experimental**: add `@OptIn(ExperimentalGridApi::class)`. Its API may still change.
+It came in Compose 1.11 as experimental, and is stable since 1.13: no opt-in needed.
 
 ```kotlin
 Grid(

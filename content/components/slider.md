@@ -6,14 +6,19 @@ familyTitle: Slider types
 category: Selection
 thumb: slider.basic
 summary: Picks a value, or a range, by dragging along a track.
-form1: Basic | Takes `value` and `onValueChange`.
-form2: Custom thumb and track | Like basic, plus `thumb` and `track` to draw your own.
-form3: State | Takes a `SliderState` that holds the value.
+also: [SliderState, RangeSliderState, rememberSliderState, rememberRangeSliderState]
 ---
 
 A slider picks a value from a range by dragging. Use it for settings like volume or brightness, where the exact number matters less.
 
-The slider does not remember its value. You keep it in a variable and update it in `onValueChange`.
+The value lives in a **state**: create one with [[rememberSliderState]], and read it with `state.value`. While the user drags, `onValueChange` gets each new value. Write it back to the state to accept it:
+
+```kotlin
+val volume = rememberSliderState(value = 0.4f)
+Slider(state = volume, onValueChange = { volume.value = it })
+```
+
+Because the value goes through `onValueChange`, you can also change or reject it, like rounding it or keeping it below a limit.
 
 ::example slider.basic
 
@@ -21,26 +26,20 @@ The slider does not remember its value. You keep it in a variable and update it 
 
 ::example slider.range
 
-## param value
-The current value. Pass your state here. For a `RangeSlider`, a range like `20f..60f`.
+Before material3 1.13, `Slider` also took a plain `value` and `valueRange`. Those forms are deprecated: the range and steps now live in the state.
+
+## param state
+Holds the value, the range (`trackRange`) and the steps. Create it with [[rememberSliderState]], or [[rememberRangeSliderState]] for a `RangeSlider`.
+
+The range and the steps are set when you create the state: `rememberSliderState(value = 3f, steps = 3, trackRange = 1f..5f)` picks whole numbers from 1 to 5.
+
+::example slider.steps
 
 ## param onValueChange
-Called with the new value while the user drags. Update your state here.
+Called with the new value while the user drags. Write it to the state to accept it: `{ state.value = it }`. For a `RangeSlider` it gets a range; set `startValue` and `endValue`.
 
 ## param onValueChangeFinished
 Called once when the user lets go. Use it to save the value or start an action.
-
-## param state
-Holds the value, range and steps. Create it with `remember { SliderState(value = 0.5f) }`.
-
-## param valueRange
-The lowest and highest value. Default: `0f..1f`.
-
-## param steps
-The number of stops between the ends. The thumb snaps to them. Default: 0, which means no stops.
-For 1 to 5 in whole numbers, use `steps = 3`.
-
-::example slider.steps
 
 ## param modifier
 Changes size, padding, or position. Set the width (or height for a vertical slider) here.
@@ -66,22 +65,22 @@ Draws the end thumb of a `RangeSlider`.
 ## param track
 Draws the track. Default: `SliderDefaults.Track`.
 
-## param reverseDirection
-Set to `true` to put the lowest value at the top of a vertical slider.
+## param topToBottom
+For a vertical slider: `true` (default) puts the lowest value at the top. Set to `false` to put it at the bottom.
 
 ::example slider.vertical
 
 ## param interactionSource
-Lets you observe or control press, drag and focus states.
+Lets you observe or control press, drag and focus states. See [[InteractionSource]].
 
-## param startInteractionSource
+## param startThumbInteractionSource
 The interaction source of the start thumb of a `RangeSlider`.
 
-## param endInteractionSource
+## param endThumbInteractionSource
 The interaction source of the end thumb of a `RangeSlider`.
 
 ## variant RangeSlider
-A slider with two thumbs that picks a range, like a price from 20 to 80.
+A slider with two thumbs that picks a range, like a price from 20 to 80. Its state has `startValue` and `endValue`.
 
 ::example slider.range
 

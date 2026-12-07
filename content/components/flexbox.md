@@ -3,12 +3,12 @@ title: FlexBox
 api: FlexBox
 section: foundation
 category: Layout
-summary: A row or column whose children grow, shrink and wrap, like CSS Flexbox. Experimental.
+summary: A row or column whose children grow, shrink and wrap, like CSS Flexbox.
 ---
 
 `FlexBox` lays out children in one direction and wraps them onto new lines, like [[FlowRow]]. In addition, each child can **grow** to fill free space or **shrink** when space is short, like CSS Flexbox. It can do everything [[Row]], [[Column]] and the flow layouts do.
 
-It is new and **experimental**: add `@OptIn(ExperimentalFlexBoxApi::class)`. Its API may still change.
+It came in Compose 1.11 as experimental, and is stable since 1.13: no opt-in needed.
 
 ```kotlin
 FlexBox(
@@ -27,7 +27,7 @@ FlexBox(
 - The container settings go in `config`: `direction`, `wrap`, `justifyContent` (along the line), `alignItems` (across it), and `gap`.
 - Each child sets its own behavior with `Modifier.flex { }`: `grow`, `shrink`, `basis` (its starting size), `alignSelf` and `order`.
 
-If a [[Row]] with `Modifier.weight` or a [[FlowRow]] does what you need, use those. They are stable.
+If a [[Row]] with `Modifier.weight` or a [[FlowRow]] does what you need, use those. They are simpler.
 
 ## Read more
 

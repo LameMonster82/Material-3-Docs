@@ -1,15 +1,13 @@
 ---
 title: Menu
 api: DropdownMenu
-parts: [DropdownMenuItem, DropdownMenuGroup, DropdownMenuPopup]
+parts: [DropdownMenuItem, CheckableDropdownMenuItem, SelectableDropdownMenuItem, DropdownMenuGroup, DropdownMenuPopup]
 familyTitle: Parts
 category: Selection
 thumb: menu.basic
 summary: A list of choices that opens on top of the screen.
 form1: Basic | Text, icons and `onClick`.
-form2: With shape | Expressive. Takes a `shape` and `supportingText`.
-form3: Checkable | Expressive. Takes `checked` and `onCheckedChange`, like a checkbox.
-form4: Selectable | Expressive. Takes `selected` and `onClick`, like a radio button.
+form2: Expressive | Takes a `shape`, `supportingText` and `trailingContent`.
 ---
 
 A menu shows a list of choices on top of the screen, usually opened from a "more" button.
@@ -61,6 +59,9 @@ The leading icon while the item is checked, usually a checkmark.
 ## param selectedLeadingIcon
 The leading icon while the item is selected.
 
+## param trailingContent
+Something after the label: an icon, or a short text like a keyboard shortcut.
+
 ## param trailingIcon
 An icon or a short text after the label, like a keyboard shortcut.
 
@@ -111,3 +112,9 @@ Lets you observe or control press, hover and focus states. Leave it `null` unles
 
 ## param popupPositionProvider
 Where the popup opens. The default puts it next to its parent.
+
+## variant CheckableDropdownMenuItem
+An Expressive menu item that works like a checkbox: it shows a checkmark when `checked`, and stays in the menu. Use it for options like "Show hidden files". Before material3 1.13 this was a form of `DropdownMenuItem`.
+
+## variant SelectableDropdownMenuItem
+An Expressive menu item that works like a radio button: one item of a group is `selected`. Use it for choices like "Sort by: name, date, size". Before material3 1.13 this was a form of `DropdownMenuItem`.

@@ -74,6 +74,9 @@ What shows when the user scrolls past the end. Pass `null` for none.
 ## param content
 The items: calls to `item` and `items`.
 
+## param cacheWindow
+How far ahead and behind the visible area items are prepared and kept. Increase it if fast scrolling stutters.
+
 ## variant LazyHorizontalGrid
 A grid with a fixed number of rows that scrolls sideways. Set the rows with `rows = GridCells.Fixed(2)`, and give the grid a height.
 

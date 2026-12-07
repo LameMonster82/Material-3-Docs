@@ -20,7 +20,7 @@ LazyColumn(
 ) {
     item { Text("Messages", style = MaterialTheme.typography.titleLarge) }
     items(messages, key = { it.id }) { message ->
-        ListItem(headlineContent = { Text(message.subject) })
+        ListItem { Text(message.subject) }
     }
 }
 ```
@@ -86,6 +86,9 @@ What shows when the user scrolls past the end, like a stretch. Pass `null` for n
 
 ## param content
 The items: calls to `item`, `items` and `stickyHeader`.
+
+## param cacheWindow
+How far ahead and behind the visible area items are prepared and kept. By default nothing is cached while the list is not scrolling. Increase it if fast scrolling stutters.
 
 ## variant LazyRow
 The same, horizontal. Use it for a scrolling row of cards or images.

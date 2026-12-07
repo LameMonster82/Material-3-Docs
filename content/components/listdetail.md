@@ -84,6 +84,9 @@ Called when the user taps the scrim. The default closes the floating pane.
 ## param color
 The color of the scrim.
 
+## param shape
+The shape of the pane. Also used for its shadow when the pane floats over the others.
+
 ## variant AnimatedPane
 The wrapper for the content of each pane. It animates the pane in and out when the layout changes, like when the window gets wider or the user opens an item.
 Use it inside the pane slots of [[ListDetailPaneScaffold]] and [[SupportingPaneScaffold]] only.

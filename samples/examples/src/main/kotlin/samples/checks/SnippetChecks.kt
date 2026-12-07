@@ -1,8 +1,4 @@
 // Code shown in content pages without a picture. Kept here only so it compiles; never rendered.
-@file:OptIn(
-    androidx.compose.foundation.layout.ExperimentalGridApi::class,
-    androidx.compose.foundation.layout.ExperimentalFlexBoxApi::class,
-)
 
 package samples.checks
 

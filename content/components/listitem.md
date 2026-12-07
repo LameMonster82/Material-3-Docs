@@ -6,7 +6,7 @@ familyTitle: List item types
 category: Containment
 thumb: listitem.leading.trailing
 summary: One row in a list, with text, an icon and a control.
-form1: Basic | Not clickable. Add `Modifier.clickable` yourself if needed.
+form1: Basic | Not clickable. The headline goes in the trailing `content` lambda.
 form2: Clickable | Takes `onClick`. The headline goes in `content`.
 form3: Selectable | Takes `selected` and `onClick`.
 form4: Toggleable | Takes `checked` and `onCheckedChange`. The whole row toggles.
@@ -20,7 +20,9 @@ Put list items in a `LazyColumn` for long lists.
 
 ::example listitem.leading.trailing
 
-The newer forms (clickable, selectable, toggleable) make the whole row react, and change shape while pressed. They are Expressive.
+The headline goes in the trailing lambda: `ListItem(supportingContent = { ... }) { Text("Headline") }`. Before material3 1.13 it was a `headlineContent` parameter; that form is deprecated.
+
+The clickable, selectable and toggleable forms make the whole row react, and change shape while pressed. They are Expressive.
 
 ::example listitem.checkbox
 
@@ -34,11 +36,8 @@ The list is a `mutableStateListOf`. Changing an element (`contacts[i] = contact.
 
 ::example lists.longer.listitem
 
-## param headlineContent
-The main text of the row. Usually one `Text`.
-
 ## param content
-The main text of the row, in the newer forms. Same as `headlineContent`.
+The main text of the row, the headline. Usually one `Text`.
 
 ## param overlineContent
 A small line above the headline.

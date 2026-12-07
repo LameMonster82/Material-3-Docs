@@ -1,6 +1,8 @@
 ---
 title: Exposed drop-down menu
 api: ExposedDropdownMenuBox
+parts: [ExposedDropdownMenu]
+familyTitle: Parts
 category: Selection
 thumb: menu.exposed
 summary: A text field that opens a menu to pick a value.
@@ -31,3 +33,30 @@ Changes size, padding, or position. See the [Modifier guide](../guides/modifier.
 
 ## param content
 The text field and the menu. See the three pieces above.
+
+## param onDismissRequest
+Called when the user taps outside the menu or presses back. Set `expanded` to `false` here.
+
+## param scrollState
+Controls scrolling when the list is longer than the menu.
+
+## param matchAnchorWidth
+Set to `false` to let the menu be as wide as its items, instead of as wide as the text field.
+
+## param shape
+The outline of the menu.
+
+## param containerColor
+The background color of the menu.
+
+## param tonalElevation
+Tints the menu background a little toward the primary color.
+
+## param shadowElevation
+The size of the shadow under the menu.
+
+## param border
+Draws an outline around the menu.
+
+## variant ExposedDropdownMenu
+The menu under the text field, inside an [[ExposedDropdownMenuBox]]. Put one [[DropdownMenuItem]] per option in it. Since Compose 1.13 it is a normal function, not only part of the box's scope; it still has to be inside the box.

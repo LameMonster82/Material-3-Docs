@@ -133,7 +133,7 @@ fun PullToRefreshRefreshing() {
         modifier = Modifier.size(360.dp, 260.dp),
     ) {
         LazyColumn(Modifier.fillMaxSize()) {
-            items(5) { i -> ListItem(headlineContent = { Text("Message ${i + 1}") }) }
+            items(5) { i -> ListItem { Text("Message ${i + 1}") } }
         }
     }
 }
@@ -157,7 +157,7 @@ fun SwipeBasic() {
         onDismiss = { direction -> /* remove the item */ },
         modifier = Modifier.width(360.dp),
     ) {
-        ListItem(headlineContent = { Text("Swipe me") })
+        ListItem { Text("Swipe me") }
     }
 }
 

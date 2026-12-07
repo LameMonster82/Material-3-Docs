@@ -103,7 +103,7 @@ Changes or rejects what the user types, for example to allow only digits.
 Changes how the text is shown without changing the text itself, for example to add spaces to a phone number.
 
 ## param visualTransformation
-Changes how the text is shown. Use `PasswordVisualTransformation()` to hide a password. The String-form version of `outputTransformation`.
+Changes how the text is shown, for the String form. The String-form version of `outputTransformation`. For passwords, use [[SecureTextField]] instead: `PasswordVisualTransformation` is deprecated since Compose 1.13.
 
 ## param keyboardOptions
 Which keyboard to show (text, number, email, …) and what the action key says (Done, Search, Next, …).

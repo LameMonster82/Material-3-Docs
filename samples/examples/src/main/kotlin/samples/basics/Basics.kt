@@ -185,18 +185,16 @@ fun BadgeBasic() {
 @Composable
 fun ListItemBasic() {
     Column(Modifier.width(360.dp)) {
-        ListItem(headlineContent = { Text("One line") })
+        ListItem { Text("One line") }
         HorizontalDivider()
         ListItem(
-            headlineContent = { Text("Two lines") },
             supportingContent = { Text("Supporting text") },
-        )
+        ) { Text("Two lines") }
         HorizontalDivider()
         ListItem(
             overlineContent = { Text("OVERLINE") },
-            headlineContent = { Text("Three lines") },
             supportingContent = { Text("Supporting text that is a bit longer") },
-        )
+        ) { Text("Three lines") }
     }
 }
 
@@ -206,12 +204,11 @@ fun ListItemBasic() {
 fun ListItemLeadingTrailing() {
     var on by remember { mutableStateOf(true) }
     ListItem(
-        headlineContent = { Text("Notifications") },
         supportingContent = { Text("Sounds and banners") },
         leadingContent = { Icon(Icons.Filled.Notifications, contentDescription = null) },
         trailingContent = { Switch(checked = on, onCheckedChange = { on = it }) },
         modifier = Modifier.width(360.dp),
-    )
+    ) { Text("Notifications") }
 }
 
 // example: listitem.avatar
@@ -219,7 +216,6 @@ fun ListItemLeadingTrailing() {
 @Composable
 fun ListItemAvatar() {
     ListItem(
-        headlineContent = { Text("Alex Doe") },
         supportingContent = { Text("See you at 6?") },
         leadingContent = {
             Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer) {
@@ -228,7 +224,7 @@ fun ListItemAvatar() {
         },
         trailingContent = { Text("12:30") },
         modifier = Modifier.width(360.dp),
-    )
+    ) { Text("Alex Doe") }
 }
 
 // example: listitem.checkbox
@@ -253,13 +249,12 @@ fun ListItemCheckable() {
 @Composable
 fun ListItemColorsExample() {
     ListItem(
-        headlineContent = { Text("Selected") },
         leadingContent = { Icon(Icons.Filled.Favorite, contentDescription = null) },
         colors = androidx.compose.material3.ListItemDefaults.colors(
             containerColor = MaterialTheme.colorScheme.secondaryContainer,
         ),
         modifier = Modifier.width(360.dp),
-    )
+    ) { Text("Selected") }
 }
 
 /* ---------------- Box helper for sizing ---------------- */

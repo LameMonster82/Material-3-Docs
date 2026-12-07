@@ -21,28 +21,28 @@ data class Lib(
 )
 
 val LIBS = listOf(
-    Lib("material3", "org.jetbrains.compose.material3", "material3", "1.12.0-alpha03", primary = true),
-    Lib("foundation", "org.jetbrains.compose.foundation", "foundation", "1.12.2"),
-    Lib("foundation-layout", "org.jetbrains.compose.foundation", "foundation-layout", "1.12.2"),
-    Lib("ui", "org.jetbrains.compose.ui", "ui", "1.12.2"),
-    Lib("ui-graphics", "org.jetbrains.compose.ui", "ui-graphics", "1.12.2"),
-    Lib("ui-unit", "org.jetbrains.compose.ui", "ui-unit", "1.12.2"),
-    Lib("ui-text", "org.jetbrains.compose.ui", "ui-text", "1.12.2"),
-    Lib("ui-geometry", "org.jetbrains.compose.ui", "ui-geometry", "1.12.2"),
+    Lib("material3", "org.jetbrains.compose.material3", "material3", "1.13.0", primary = true),
+    Lib("foundation", "org.jetbrains.compose.foundation", "foundation", "1.13.0"),
+    Lib("foundation-layout", "org.jetbrains.compose.foundation", "foundation-layout", "1.13.0"),
+    Lib("ui", "org.jetbrains.compose.ui", "ui", "1.13.0"),
+    Lib("ui-graphics", "org.jetbrains.compose.ui", "ui-graphics", "1.13.0"),
+    Lib("ui-unit", "org.jetbrains.compose.ui", "ui-unit", "1.13.0"),
+    Lib("ui-text", "org.jetbrains.compose.ui", "ui-text", "1.13.0"),
+    Lib("ui-geometry", "org.jetbrains.compose.ui", "ui-geometry", "1.13.0"),
     // The CMP runtime sources jar only redirects to androidx, so read androidx directly.
-    Lib("runtime", "androidx.compose.runtime", "runtime", "1.12.1"),
-    Lib("animation-core", "org.jetbrains.compose.animation", "animation-core", "1.12.2"),
-    Lib("graphics-shapes", "androidx.graphics", "graphics-shapes", "1.1.0"),
+    Lib("runtime", "androidx.compose.runtime", "runtime", "1.13.0", repo = "https://dl.google.com/android/maven2"),
+    Lib("animation-core", "org.jetbrains.compose.animation", "animation-core", "1.13.0"),
+    Lib("graphics-shapes", "androidx.graphics", "graphics-shapes", "1.1.0", repo = "https://dl.google.com/android/maven2"),
     // Adaptive layouts: documented like material3 (every declaration gets a page).
-    Lib("adaptive", "org.jetbrains.compose.material3.adaptive", "adaptive", "1.3.0", primary = true),
-    Lib("adaptive-layout", "org.jetbrains.compose.material3.adaptive", "adaptive-layout", "1.3.0", primary = true),
-    Lib("adaptive-navigation", "org.jetbrains.compose.material3.adaptive", "adaptive-navigation", "1.3.0", primary = true),
+    Lib("adaptive", "org.jetbrains.compose.material3.adaptive", "adaptive", "1.4.0-alpha01", primary = true),
+    Lib("adaptive-layout", "org.jetbrains.compose.material3.adaptive", "adaptive-layout", "1.4.0-alpha01", primary = true),
+    Lib("adaptive-navigation", "org.jetbrains.compose.material3.adaptive", "adaptive-navigation", "1.4.0-alpha01", primary = true),
     // The CMP window-core sources jar is empty; read androidx.
-    Lib("window-core", "androidx.window", "window-core", "1.5.0"),
+    Lib("window-core", "androidx.window", "window-core", "1.5.1", repo = "https://dl.google.com/android/maven2"),
     // Navigation 3: documented like material3. The CMP runtime sources jar is empty; read androidx.
     Lib("navigation3-runtime", "androidx.navigation3", "navigation3-runtime", "1.2.0", primary = true, repo = "https://dl.google.com/android/maven2"),
     Lib("navigation3-ui", "org.jetbrains.androidx.navigation3", "navigation3-ui", "1.2.0", primary = true),
-    Lib("adaptive-navigation3", "org.jetbrains.compose.material3.adaptive", "adaptive-navigation3", "1.3.0", primary = true),
+    Lib("adaptive-navigation3", "org.jetbrains.compose.material3.adaptive", "adaptive-navigation3", "1.4.0-alpha01", primary = true),
     // Lifecycle and ViewModel: the CMP sources jars are empty; read androidx (same API and version numbers).
     Lib("lifecycle-viewmodel", "androidx.lifecycle", "lifecycle-viewmodel", "2.11.0", primary = true, repo = "https://dl.google.com/android/maven2"),
     Lib("lifecycle-viewmodel-compose", "androidx.lifecycle", "lifecycle-viewmodel-compose", "2.11.0", primary = true, repo = "https://dl.google.com/android/maven2"),
@@ -526,13 +526,13 @@ fun main(args: Array<String>) {
 
 /** Older releases to compare with. The first one is the baseline: what it has gets no "since" label. */
 val SINCE_VERSIONS = mapOf(
-    "material3" to listOf("1.7.3", "1.8.2", "1.9.0", "1.10.0-alpha05", "1.11.0-alpha07"),
-    "foundation" to listOf("1.7.3", "1.8.2", "1.9.3", "1.10.3", "1.11.1"),
-    "foundation-layout" to listOf("1.7.3", "1.8.2", "1.9.3", "1.10.3", "1.11.1"),
-    "ui" to listOf("1.7.3", "1.8.2", "1.9.3", "1.10.3", "1.11.1"),
-    "adaptive" to listOf("1.0.1", "1.1.2", "1.2.0"),
-    "adaptive-layout" to listOf("1.0.1", "1.1.2", "1.2.0"),
-    "adaptive-navigation" to listOf("1.0.1", "1.1.2", "1.2.0"),
+    "material3" to listOf("1.7.3", "1.8.2", "1.9.0", "1.10.0-alpha05", "1.11.0-alpha07", "1.12.0-alpha03"),
+    "foundation" to listOf("1.7.3", "1.8.2", "1.9.3", "1.10.3", "1.11.1", "1.12.2"),
+    "foundation-layout" to listOf("1.7.3", "1.8.2", "1.9.3", "1.10.3", "1.11.1", "1.12.2"),
+    "ui" to listOf("1.7.3", "1.8.2", "1.9.3", "1.10.3", "1.11.1", "1.12.2"),
+    "adaptive" to listOf("1.0.1", "1.1.2", "1.2.0", "1.3.0"),
+    "adaptive-layout" to listOf("1.0.1", "1.1.2", "1.2.0", "1.3.0"),
+    "adaptive-navigation" to listOf("1.0.1", "1.1.2", "1.2.0", "1.3.0"),
     // Navigation 3: 1.0 of the CMP UI library was only released as alphas, so 1.1 is its baseline.
     "navigation3-runtime" to listOf("1.0.1", "1.1.7"),
     "navigation3-ui" to listOf("1.1.2"),

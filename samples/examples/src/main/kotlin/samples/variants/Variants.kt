@@ -205,7 +205,7 @@ fun ToggleTonal() {
     val checked = remember { mutableStateListOf(false, true) }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         checked.forEachIndexed { i, isChecked ->
-            TonalToggleButton(checked = isChecked, onCheckedChange = { checked[i] = it }) { Text("Bold") }
+            FilledTonalToggleButton(checked = isChecked, onCheckedChange = { checked[i] = it }) { Text("Bold") }
         }
     }
 }
@@ -542,32 +542,6 @@ fun LoadingContained() {
 
 /* ---------------- Search ---------------- */
 
-// example: searchbar.docked
-// title: A docked search bar with suggestions open
-@Composable
-fun SearchBarDocked() {
-    var query by remember { mutableStateOf("") }
-    var expanded by remember { mutableStateOf(true) }
-    DockedSearchBar(
-        inputField = {
-            SearchBarDefaults.InputField(
-                query = query,
-                onQueryChange = { query = it },
-                onSearch = { expanded = false },
-                expanded = expanded,
-                onExpandedChange = { expanded = it },
-                placeholder = { Text("Search photos") },
-                leadingIcon = { Icon(Icons.Filled.Search, null) },
-            )
-        },
-        expanded = expanded,
-        onExpandedChange = { expanded = it },
-        modifier = Modifier.width(360.dp),
-    ) {
-        listOf("Beach", "Mountains", "Snow").forEach { ListItem(headlineContent = { Text(it) }) }
-    }
-}
-
 // example: searchbar.appbar
 // title: A search field in an app bar
 // theme: expressive
@@ -595,10 +569,9 @@ fun SearchBarAppBar() {
 private fun Suggestions() {
     listOf("Beach", "Mountains", "Snow").forEach {
         ListItem(
-            headlineContent = { Text(it) },
             leadingContent = { Icon(Icons.Filled.Search, null) },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        )
+        ) { Text(it) }
     }
 }
 
@@ -804,5 +777,5 @@ fun SmallLabel() {
 @Composable
 fun SmallScrollField() {
     val state = rememberScrollFieldState(itemCount = 60, index = 15)
-    ScrollField(state = state, modifier = Modifier.size(96.dp, 160.dp))
+    ScrollField(state = state, contentDescription = "Minutes", modifier = Modifier.size(96.dp, 160.dp))
 }

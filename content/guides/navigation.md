@@ -37,7 +37,7 @@ fun NotesApp() {
 commonMain.dependencies {
     implementation("org.jetbrains.androidx.navigation3:navigation3-ui:1.2.0")
     // Only for list-detail and supporting pane scenes:
-    implementation("org.jetbrains.compose.material3.adaptive:adaptive-navigation3:1.3.0")
+    implementation("org.jetbrains.compose.material3.adaptive:adaptive-navigation3:1.4.0-alpha01")
 }
 ```
 

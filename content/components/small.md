@@ -80,6 +80,15 @@ Changes size, padding, or position. See the [Modifier guide](../guides/modifier.
 ## param interactionSource
 Lets you observe or control press, hover and focus states. Leave it `null` unless your code must react to them. See [[InteractionSource]].
 
+## param contentDescription
+What the scroll field picks, for screen readers, with the range if it isn't obvious: "Minutes, 0 to 59". The wheel wraps around, so this is the only way to learn its bounds.
+
+## param enabled
+Set to `false` to make the scroll field gray and not scrollable.
+
+## param fieldAccessibilityDescription
+What screen readers say for the number at an index. Should match what `field` shows.
+
 ## variant Scrim
 A dim layer over content. Use it behind your own popup, and close the popup in `onClick`.
 

@@ -1,18 +1,16 @@
 ---
 title: Search bar
 api: SearchBar
-variants: [DockedSearchBar, AppBarWithSearch, ExpandedFullScreenSearchBar, ExpandedFullScreenContainedSearchBar, ExpandedDockedSearchBar, ExpandedDockedSearchBarWithGap]
+variants: [AppBarWithSearch, ExpandedFullScreenSearchBar, ExpandedFullScreenContainedSearchBar, ExpandedDockedSearchBar, ExpandedDockedSearchBarWithGap]
 familyTitle: Search bar types
 category: Text input
 thumb: searchbar.basic
 summary: A search field that opens a view with suggestions and results.
-form1: State | The newer form. Takes a `SearchBarState`. Pair it with an expanded search bar.
-form2: Expanded flag | The older form. Takes `expanded` and shows results inside itself.
 ---
 
 A search bar is a field for searching. When the user taps it, it opens a view for suggestions and results.
 
-In the newer form, the work is split in two:
+The work is split in two:
 
 1. A collapsed `SearchBar` (or `AppBarWithSearch` at the top of a screen) shows the field.
 2. An expanded bar shows results: `ExpandedFullScreenSearchBar` on phones, `ExpandedDockedSearchBar` on wider screens. Pass it the same state and field.
@@ -22,6 +20,8 @@ Both get a `SearchBarState` from `rememberSearchBarState()`. The text lives in a
 ::example searchbar.basic
 
 Make the field with `SearchBarDefaults.InputField`. Pass it the text state, the search bar state, and `onSearch`, which runs when the user presses the search key.
+
+Before material3 1.13 there was also an older form, `SearchBar(expanded = ...)`, and `DockedSearchBar`. Both are deprecated now: use `SearchBar` with a state and an expanded bar, like `ExpandedDockedSearchBar` for a drop-down.
 
 ## param state
 Whether the bar is collapsed or expanded. Create it with `rememberSearchBarState()`. Share it between the collapsed and the expanded bar.
@@ -82,11 +82,6 @@ Space kept free for system bars. The default is usually right.
 
 ## param properties
 Window options for the expanded bar, like whether back closes it.
-
-## variant DockedSearchBar
-A search bar whose results open as a drop-down under the field, not over the whole screen. This is the older API: you keep the `query` and `expanded` state yourself.
-
-::example searchbar.docked
 
 ## variant AppBarWithSearch
 A top app bar with a search field in the middle and room for icons on both sides.

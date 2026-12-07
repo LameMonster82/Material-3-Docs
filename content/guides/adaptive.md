@@ -26,9 +26,9 @@ The adaptive APIs are in separate libraries. Add them in `build.gradle.kts`:
 
 ```kotlin
 commonMain.dependencies {
-    implementation("org.jetbrains.compose.material3.adaptive:adaptive:1.3.0")            // size classes
-    implementation("org.jetbrains.compose.material3.adaptive:adaptive-layout:1.3.0")     // pane layouts
-    implementation("org.jetbrains.compose.material3.adaptive:adaptive-navigation:1.3.0") // navigators
+    implementation("org.jetbrains.compose.material3.adaptive:adaptive:1.4.0-alpha01")            // size classes
+    implementation("org.jetbrains.compose.material3.adaptive:adaptive-layout:1.4.0-alpha01")     // pane layouts
+    implementation("org.jetbrains.compose.material3.adaptive:adaptive-navigation:1.4.0-alpha01") // navigators
 }
 ```
 

@@ -18,7 +18,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 
 // example: textfield.basic
@@ -89,15 +88,14 @@ fun TextFieldPrefix() {
 }
 
 // example: textfield.string
-// title: The String form, here as a password field
+// title: The older String form: you keep the text in your own state
 @Composable
 fun TextFieldString() {
-    var password by remember { mutableStateOf("hunter2") }
+    var name by remember { mutableStateOf("Ada") }
     TextField(
-        value = password,
-        onValueChange = { password = it },
-        label = { Text("Password") },
-        visualTransformation = PasswordVisualTransformation(),
+        value = name,
+        onValueChange = { name = it },
+        label = { Text("First name") },
         singleLine = true,
     )
 }

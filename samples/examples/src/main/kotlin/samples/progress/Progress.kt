@@ -14,6 +14,8 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Slider
+import androidx.compose.material3.rememberRangeSliderState
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
@@ -93,23 +95,21 @@ fun LoadingBasic() {
 // title: A slider from 0 to 1
 @Composable
 fun SliderBasic() {
-    var volume by remember { mutableFloatStateOf(0.4f) }
-    Slider(value = volume, onValueChange = { volume = it }, modifier = Modifier.width(280.dp))
+    // The state holds the value. onValueChange gets each new value while dragging;
+    // write it back to accept it.
+    val volume = rememberSliderState(value = 0.4f)
+    Slider(state = volume, onValueChange = { volume.value = it }, modifier = Modifier.width(280.dp))
 }
 
 // example: slider.steps
 // title: Steps and a range
 @Composable
 fun SliderSteps() {
-    var rating by remember { mutableFloatStateOf(3f) }
+    // 3 stops between 1 and 5: 2, 3 and 4.
+    val rating = rememberSliderState(value = 3f, steps = 3, trackRange = 1f..5f)
     Column(Modifier.width(280.dp)) {
-        Text("Rating: ${rating.roundToInt()}")
-        Slider(
-            value = rating,
-            onValueChange = { rating = it },
-            valueRange = 1f..5f,
-            steps = 3, // 3 stops between 1 and 5: 2, 3 and 4
-        )
+        Text("Rating: ${rating.value.roundToInt()}")
+        Slider(state = rating, onValueChange = { rating.value = it })
     }
 }
 
@@ -117,10 +117,16 @@ fun SliderSteps() {
 // title: Pick a range with two thumbs
 @Composable
 fun SliderRange() {
-    var price by remember { mutableStateOf(20f..60f) }
+    val price = rememberRangeSliderState(startValue = 20f, endValue = 60f, trackRange = 0f..100f)
     Column(Modifier.width(280.dp)) {
-        Text("€${price.start.roundToInt()} – €${price.endInclusive.roundToInt()}")
-        RangeSlider(value = price, onValueChange = { price = it }, valueRange = 0f..100f)
+        Text("€${price.startValue.roundToInt()} – €${price.endValue.roundToInt()}")
+        RangeSlider(
+            state = price,
+            onValueChange = { range ->
+                price.startValue = range.start
+                price.endValue = range.endInclusive
+            },
+        )
     }
 }
 
@@ -128,10 +134,10 @@ fun SliderRange() {
 // title: Tertiary colors
 @Composable
 fun SliderColorsExample() {
-    var value by remember { mutableFloatStateOf(0.7f) }
+    val value = rememberSliderState(value = 0.7f)
     Slider(
-        value = value,
-        onValueChange = { value = it },
+        state = value,
+        onValueChange = { value.value = it },
         colors = SliderDefaults.colors(
             thumbColor = MaterialTheme.colorScheme.tertiary,
             activeTrackColor = MaterialTheme.colorScheme.tertiary,
@@ -145,6 +151,7 @@ fun SliderColorsExample() {
 // theme: expressive
 @Composable
 fun SliderVertical() {
-    val state = remember { SliderState(value = 0.3f) }
-    VerticalSlider(state = state, modifier = Modifier.height(200.dp))
+    val state = rememberSliderState(value = 0.3f)
+    // The state holds the value; onValueChange decides what to do with a new one.
+    VerticalSlider(state = state, onValueChange = { state.value = it }, modifier = Modifier.height(200.dp))
 }

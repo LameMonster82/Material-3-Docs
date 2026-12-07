@@ -72,5 +72,8 @@ What shows when the user swipes past the last page. Pass `null` for none.
 ## param pageContent
 What each page shows. Gets the page number, starting at 0.
 
+## param bringIntoViewSpec
+How the pager scrolls when something inside a page asks to be shown, like a focused text field.
+
 ## variant VerticalPager
 The same, swiping up and down. Like short-video apps.

@@ -99,15 +99,19 @@ fun main(args: Array<String>) {
     val filter = args.getOrNull(1)
     val todo = EXAMPLES.filter { filter == null || it.id.startsWith(filter) }
     var failed = 0
-    for (ex in todo) {
-        try {
-            for (dark in listOf(false, true)) {
-                File(outDir, "${ex.id}-${if (dark) "dark" else "light"}.png").writeBytes(renderPng(ex, dark))
+    // Render on the Swing thread, the "main thread" of a desktop app. Lifecycle code
+    // (Navigation 3, ViewModel) refuses to run anywhere else.
+    javax.swing.SwingUtilities.invokeAndWait {
+        for (ex in todo) {
+            try {
+                for (dark in listOf(false, true)) {
+                    File(outDir, "${ex.id}-${if (dark) "dark" else "light"}.png").writeBytes(renderPng(ex, dark))
+                }
+                println("ok   ${ex.id}")
+            } catch (e: Throwable) {
+                failed++
+                println("FAIL ${ex.id}: ${e.message}")
             }
-            println("ok   ${ex.id}")
-        } catch (e: Throwable) {
-            failed++
-            println("FAIL ${ex.id}: ${e.message}")
         }
     }
     println("Rendered ${todo.size - failed}/${todo.size} examples to ${outDir.absolutePath}")

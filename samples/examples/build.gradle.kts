@@ -8,19 +8,19 @@ plugins {
 
 dependencies {
     implementation(compose.desktop.currentOs)
-    implementation("org.jetbrains.compose.material3:material3:1.12.0-alpha03")
+    implementation("org.jetbrains.compose.material3:material3:1.13.0")
     implementation("org.jetbrains.compose.material:material-icons-core:1.7.3")
-    implementation("org.jetbrains.compose.material3.adaptive:adaptive:1.3.0")
-    implementation("org.jetbrains.compose.material3.adaptive:adaptive-layout:1.3.0")
-    implementation("org.jetbrains.compose.material3.adaptive:adaptive-navigation:1.3.0")
-    implementation("org.jetbrains.compose.components:components-resources:1.12.2")
+    implementation("org.jetbrains.compose.material3.adaptive:adaptive:1.4.0-alpha01")
+    implementation("org.jetbrains.compose.material3.adaptive:adaptive-layout:1.4.0-alpha01")
+    implementation("org.jetbrains.compose.material3.adaptive:adaptive-navigation:1.4.0-alpha01")
+    implementation("org.jetbrains.compose.components:components-resources:1.13.0")
     implementation("org.jetbrains.androidx.navigation3:navigation3-ui:1.2.0")
     implementation("org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
     implementation("org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.11.0")
     implementation("org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3:2.11.0")
     // Dispatchers.Main on desktop (used by viewModelScope). Desktop apps need this too.
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.9.0")
-    implementation("org.jetbrains.compose.material3.adaptive:adaptive-navigation3:1.3.0")
+    implementation("org.jetbrains.compose.material3.adaptive:adaptive-navigation3:1.4.0-alpha01")
 }
 
 // Files in src/main/composeResources become the generated Res class.

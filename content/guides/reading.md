@@ -44,4 +44,4 @@ The search box at the top searches the title, headings and text of every page. P
 
 A **Since 1.10** label marks something added in a recent release: a component, a form of it, or a single parameter. Use it to see what needs a newer library version.
 
-Versions are those of the Compose Multiplatform libraries: `material3` for Material, `foundation` and `ui` for the building blocks, `adaptive` for adaptive layouts. Anything already in material3 1.7 or foundation 1.7 (late 2024) has no label. material3 1.10 and 1.11 were only released as alpha versions.
+Versions are those of the Compose Multiplatform libraries: `material3` for Material, `foundation` and `ui` for the building blocks, `adaptive` for adaptive layouts. Anything already in material3 1.7 or foundation 1.7 (late 2024) has no label. material3 1.10, 1.11 and 1.12 were only released as alpha versions; 1.13 is the next stable one.

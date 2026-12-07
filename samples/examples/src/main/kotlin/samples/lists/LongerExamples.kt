@@ -63,11 +63,10 @@ fun LongerLazyColumn() {
                 }
                 items(contacts, key = { it.id }) { contact ->
                     ListItem(
-                        headlineContent = { Text(contact.name) },
                         leadingContent = { Avatar(contact.name) },
                         // animateItem moves the row smoothly when items are added, removed or reordered.
                         modifier = Modifier.animateItem(),
-                    )
+                    ) { Text(contact.name) }
                 }
             }
         }
@@ -91,7 +90,6 @@ fun LongerListItem() {
     LazyColumn(Modifier.width(360.dp)) {
         items(contacts, key = { it.id }) { contact ->
             ListItem(
-                headlineContent = { Text(contact.name) },
                 supportingContent = { Text(contact.email) },
                 leadingContent = { Avatar(contact.name) },
                 trailingContent = {
@@ -111,7 +109,7 @@ fun LongerListItem() {
                     }
                 },
                 modifier = Modifier.clickable { /* open the contact */ },
-            )
+            ) { Text(contact.name) }
             HorizontalDivider(Modifier.padding(start = 72.dp))
         }
     }
@@ -152,7 +150,7 @@ fun LongerSwipe() {
                     },
                     modifier = Modifier.animateItem(),
                 ) {
-                    ListItem(headlineContent = { Text(contact.name) }, leadingContent = { Avatar(contact.name) })
+                    ListItem(leadingContent = { Avatar(contact.name) }) { Text(contact.name) }
                 }
             }
         }
@@ -183,7 +181,7 @@ fun LongerRefresh() {
         // or the pull gesture can't start.
         LazyColumn(Modifier.fillMaxSize()) {
             items(messages, key = { it }) { message ->
-                ListItem(headlineContent = { Text(message) }, modifier = Modifier.animateItem())
+                ListItem(modifier = Modifier.animateItem()) { Text(message) }
             }
         }
     }

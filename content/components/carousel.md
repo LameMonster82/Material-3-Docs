@@ -32,9 +32,6 @@ The width of the large item. The carousel fits as many as it can, and fills the 
 ## param itemWidth
 The width of every item in an uncontained carousel.
 
-## param maxItemWidth
-The widest the center item of a hero carousel can be.
-
 ## param minSmallItemWidth
 The narrowest a small item can be.
 

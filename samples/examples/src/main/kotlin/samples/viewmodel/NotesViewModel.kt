@@ -105,11 +105,10 @@ fun NotesScreen(uiState: NotesUiState, onAdd: (String) -> Unit, onDelete: (Int) 
         LazyColumn {
             items(uiState.notes, key = { it.id }) { note ->
                 ListItem(
-                    headlineContent = { Text(note.text) },
                     trailingContent = {
                         IconButton(onClick = { onDelete(note.id) }) { Icon(Icons.Filled.Delete, "Delete") }
                     },
-                )
+                ) { Text(note.text) }
             }
         }
     }

@@ -96,9 +96,8 @@ private fun ProfileTabs(modifier: Modifier = Modifier) {
             LazyColumn(Modifier.fillMaxSize()) {
                 items(4) { i ->
                     ListItem(
-                        headlineContent = { Text("${tabs[page]}: item ${i + 1}") },
                         supportingContent = { Text("A short preview of this item.") },
-                    )
+                    ) { Text("${tabs[page]}: item ${i + 1}") }
                 }
             }
         }

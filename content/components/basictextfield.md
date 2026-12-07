@@ -6,9 +6,6 @@ familyTitle: Basic text fields
 section: foundation
 category: Text
 summary: A text input without Material styling. For your own text field designs.
-form1: With a state | The current API. The text lives in a `TextFieldState`.
-form2: With a String | The older API. You keep the text in your own state.
-form3: With a TextFieldValue | The older API, with the cursor and selection.
 ---
 
 `BasicTextField` is a plain area where the user types. It has no label, no outline, no background: only the text and the cursor.
@@ -28,7 +25,7 @@ BasicTextField(
 
 Read the text with `state.text`. Change it with `state.setTextAndPlaceCursorAtEnd("...")` or `state.edit { }`.
 
-The older forms take a `value` and an `onValueChange`, like a checkbox. They still work, but new code should use the form with a state.
+Before Compose 1.13 there were also forms that take a `value` and an `onValueChange`. They are deprecated now; use the form with a state.
 
 ## param state
 Holds the text, the cursor and the selection. Create it with `rememberTextFieldState()`.

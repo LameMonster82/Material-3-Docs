@@ -7,9 +7,7 @@ category: Navigation
 thumb: bottomappbar.basic
 summary: A bar at the bottom of the screen with actions and a FAB.
 form1: Actions and FAB | Icon buttons on the start, a FAB on the end.
-form2: Actions and FAB, hides on scroll | Adds `scrollBehavior`.
-form3: Custom content | You place everything.
-form4: Custom content, hides on scroll | Adds `scrollBehavior`.
+form2: Custom content | You place everything.
 ---
 
 A bottom app bar holds actions for the current screen, at the bottom where thumbs reach easily.

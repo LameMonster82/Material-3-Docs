@@ -24,7 +24,7 @@ Add the resources library in `composeApp/build.gradle.kts`. Use the same version
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("org.jetbrains.compose.components:components-resources:1.12.2")
+            implementation("org.jetbrains.compose.components:components-resources:1.13.0")
         }
     }
 }

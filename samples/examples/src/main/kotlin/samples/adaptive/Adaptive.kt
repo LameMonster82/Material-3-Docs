@@ -104,7 +104,6 @@ private fun Inbox(windowWidthDp: Int) {
                 LazyColumn {
                     itemsIndexed(messages) { index, message ->
                         ListItem(
-                            headlineContent = { Text(message) },
                             colors = ListItemDefaults.colors(
                                 containerColor = if (index == selected) MaterialTheme.colorScheme.secondaryContainer
                                 else MaterialTheme.colorScheme.surface,
@@ -112,7 +111,7 @@ private fun Inbox(windowWidthDp: Int) {
                             modifier = Modifier.clickable {
                                 scope.launch { navigator.navigateTo(ListDetailPaneScaffoldRole.Detail, index) }
                             },
-                        )
+                        ) { Text(message) }
                     }
                 }
             }

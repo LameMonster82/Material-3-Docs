@@ -64,6 +64,9 @@ The background color of the dialog.
 ## param properties
 Window options of the dialog, like whether back closes it.
 
+## param toggle
+A control to switch between picker modes, like between `TimeInput` and the new `TimeScroll`.
+
 ## variant TimeInput
 Two text fields for hours and minutes, instead of a clock.
 

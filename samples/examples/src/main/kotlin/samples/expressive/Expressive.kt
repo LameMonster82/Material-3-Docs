@@ -48,7 +48,7 @@ import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.ToggleFloatingActionButtonDefaults.animateIcon
-import androidx.compose.material3.TonalToggleButton
+import androidx.compose.material3.FilledTonalToggleButton
 import androidx.compose.material3.WideNavigationRail
 import androidx.compose.material3.WideNavigationRailItem
 import androidx.compose.material3.WideNavigationRailValue
@@ -78,7 +78,7 @@ fun ToggleButtonVariants() {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         ToggleButton(checked = checked[0], onCheckedChange = { checked[0] = it }) { Text("Filled") }
         ElevatedToggleButton(checked = checked[1], onCheckedChange = { checked[1] = it }) { Text("Elevated") }
-        TonalToggleButton(checked = checked[2], onCheckedChange = { checked[2] = it }) { Text("Tonal") }
+        FilledTonalToggleButton(checked = checked[2], onCheckedChange = { checked[2] = it }) { Text("Tonal") }
         OutlinedToggleButton(checked = checked[3], onCheckedChange = { checked[3] = it }) { Text("Outlined") }
     }
 }
@@ -89,9 +89,12 @@ fun ToggleButtonVariants() {
 @Composable
 fun ToggleButtonIcon() {
     var starred by remember { mutableStateOf(true) }
-    ToggleButton(checked = starred, onCheckedChange = { starred = it }) {
-        Icon(Icons.Filled.Star, contentDescription = null, Modifier.size(ToggleButtonDefaults.IconSize))
-        Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
+    // icon is placed before the text, with the right size and spacing for the button size.
+    ToggleButton(
+        checked = starred,
+        onCheckedChange = { starred = it },
+        icon = { Icon(Icons.Filled.Star, contentDescription = null) },
+    ) {
         Text(if (starred) "Starred" else "Star")
     }
 }
