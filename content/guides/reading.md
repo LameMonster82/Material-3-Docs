@@ -32,6 +32,10 @@ For a type like [[Shape]]:
 - **Expressive theme**: the picture uses `MaterialExpressiveTheme`.
 - Gray text with a **docs** label comes from the library's own docs. It has not been rewritten yet.
 
+## Vibrant means Expressive
+
+In names, **Vibrant** is another word for **Expressive**: the Material 3 Expressive style. `VibrantTimePickerDialog`, `TimePickerDefaults.vibrantColors()`, `MenuDefaults.selectableItemVibrantColors()` and `FloatingToolbarDefaults.vibrantFloatingToolbarColors()` are the Expressive versions of their standard counterparts. Material's own docs note this on the [time picker page](https://m3.material.io/components/time-pickers/overview).
+
 ## Pictures
 
 Pictures are rendered from the shown code with Compose Desktop, in light and dark. They use the Inter font, so the medium and bold weights of the theme show. Your app uses the platform font unless you set one; see the [Typography guide](typography.html#loading-a-font).

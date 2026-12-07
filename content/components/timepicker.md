@@ -75,7 +75,9 @@ An Expressive picker with two scroll wheels, one for hours and one for minutes. 
 Pass `shapes = TimePickerDefaults.shapes()`. The form with `toggle` adds a button to switch to another mode, like `TimeInput`.
 
 ## variant VibrantTimePickerDialog
-A dialog for a time picker, in the Expressive "vibrant" style: a colored container, with your picker inside and buttons below. New in material3 1.13.
+A dialog for a time picker in the Expressive style: a colored container, with your picker inside and buttons below. New in material3 1.13.
+
+**Vibrant** is another name for **Expressive** in Material 3; see the note on Material's [time picker page](https://m3.material.io/components/time-pickers/overview). The same goes for `TimePickerDefaults.vibrantColors()`, the Expressive colors of the pickers.
 
 ::example timepicker.vibrantdialog
 

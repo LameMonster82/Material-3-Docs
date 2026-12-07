@@ -45,7 +45,7 @@ Hides or collapses the toolbar while the user scrolls. Get one from `FloatingToo
 Changes size, padding, or position. See the [Modifier guide](../guides/modifier.html).
 
 ## param colors
-Sets toolbar and FAB colors. Use [[FloatingToolbarDefaults.standardFloatingToolbarColors]] or [[FloatingToolbarDefaults.vibrantFloatingToolbarColors]] for a stronger color.
+Sets toolbar and FAB colors. Use [[FloatingToolbarDefaults.standardFloatingToolbarColors]] or [[FloatingToolbarDefaults.vibrantFloatingToolbarColors]] for a stronger color. "Vibrant" means the Expressive style; see [Vibrant means Expressive](../guides/reading.html#vibrant-means-expressive).
 
 ## param contentPadding
 Space between the edge of the toolbar and its content.
