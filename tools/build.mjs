@@ -935,7 +935,8 @@ function galleryPage() {
   }
   let b = `<h1>Material 3 for Compose</h1>
 <p class="lead">Every component, what each parameter does, and how the types connect.</p>
-<p class="muted">For Compose Multiplatform <code>${esc(M3.coords)}</code>. Start with the <a href="guides/index.html">guides</a> if you are new.</p>`;
+<p class="muted">For Compose Multiplatform <code>${esc(M3.coords)}</code>. Start with the <a href="guides/index.html">guides</a> if you are new.</p>
+<p class="disclaimer"><strong>AI disclaimer:</strong> everything here, the text, examples, pictures and tools, was written with AI (Claude). It can contain mistakes, and is open to corrections and changes.</p>`;
   // Order from content/gallery.md: "# Section", "## Category", "- Title".
   const order = { Foundation: { cats: [], items: [] }, Material: { cats: [], items: [] } };
   {

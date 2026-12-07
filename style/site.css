@@ -12,6 +12,7 @@
   --warn: #8c1d18;
   /* Code highlighting */
   --hl-kw: #9a3a5c; --hl-str: #3a6a1f; --hl-num: #1b6680; --hl-cm: #7a757f; --hl-an: #8a5600;
+  --note-bg: #fff4c2; --note-line: #e0b400; --note-text: #3d3000;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -26,6 +27,7 @@
     --tag: #4a4458;
     --warn: #f2b8b5;
     --hl-kw: #f4b2c8; --hl-str: #a8d48e; --hl-num: #8fd0ea; --hl-cm: #948f99; --hl-an: #eac170;
+    --note-bg: #3a3000; --note-line: #c9a200; --note-text: #fff0b3;
     color-scheme: dark;
   }
 }
@@ -33,6 +35,7 @@
   --bg: #141218; --text: #e6e0e9; --muted: #cac4d0; --label: #e6e0e9; --link: #d0bcff;
   --code-bg: #211f26; --line: #36343b; --tag: #4a4458; --warn: #f2b8b5;
   --hl-kw: #f4b2c8; --hl-str: #a8d48e; --hl-num: #8fd0ea; --hl-cm: #948f99; --hl-an: #eac170;
+  --note-bg: #3a3000; --note-line: #c9a200; --note-text: #fff0b3;
   color-scheme: dark;
 }
 
@@ -180,3 +183,6 @@ img { max-width: 100%; }
 .flist li a { font-weight: 600; margin-right: 6px; }
 .tag.since { background: none; border: 1px solid var(--line); color: var(--muted); }
 .label.since { margin-left: 6px; }
+
+/* AI disclaimer on the gallery page */
+.disclaimer { background: var(--note-bg); color: var(--note-text); border: 1px solid var(--note-line); border-left: 4px solid var(--note-line); border-radius: 6px; padding: 8px 12px; font-size: 15px; }

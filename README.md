@@ -22,3 +22,5 @@ A JDK is needed for `extract` and `render`. `tools/gradle.mjs` uses `JAVA_HOME`,
 - `samples/examples/` example code. Each example becomes a picture and a code block.
 - `samples/extractor/` reads the library sources and writes `api/material3.json`.
 - `tools/build.mjs` builds the site and fails on broken links.
+
+See `CONTRIBUTING.md` for how to add to the docs, and the rules they follow.
