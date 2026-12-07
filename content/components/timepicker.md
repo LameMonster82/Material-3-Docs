@@ -1,8 +1,8 @@
 ---
 title: Time picker
 api: TimePicker
-variants: [TimeInput]
-parts: [TimePickerDialog]
+variants: [TimeInput, TimeScroll]
+parts: [TimePickerDialog, VibrantTimePickerDialog]
 familyTitle: Types and parts
 category: Selection
 thumb: timepicker.basic
@@ -66,6 +66,20 @@ Window options of the dialog, like whether back closes it.
 
 ## param toggle
 A control to switch between picker modes, like between `TimeInput` and the new `TimeScroll`.
+
+## variant TimeScroll
+An Expressive picker with two scroll wheels, one for hours and one for minutes. The user flicks to a time. New in material3 1.13.
+
+::example timepicker.scroll
+
+Pass `shapes = TimePickerDefaults.shapes()`. The form with `toggle` adds a button to switch to another mode, like `TimeInput`.
+
+## variant VibrantTimePickerDialog
+A dialog for a time picker, in the Expressive "vibrant" style: a colored container, with your picker inside and buttons below. New in material3 1.13.
+
+::example timepicker.vibrantdialog
+
+Like [[TimePickerDialog]], it only draws the window and the buttons; put a `TimePicker`, `TimeInput` or `TimeScroll` in `content`. Read the time from the picker's state in `confirmButton`.
 
 ## variant TimeInput
 Two text fields for hours and minutes, instead of a clock.

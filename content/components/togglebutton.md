@@ -36,6 +36,8 @@ An icon before the content. Its size and the space after it follow `buttonSize`.
 ## param buttonSize
 The size of the button, from `ToggleButtonSize.ExtraSmall` to `ExtraLarge`. It sets the height, the default shapes, the padding and the icon size together. Default: small.
 
+::example togglebutton.sizes
+
 ## param modifier
 Changes size, padding, or position. See the [Modifier guide](../guides/modifier.html).
 

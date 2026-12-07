@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.animation.animateBounds
 import androidx.compose.animation.togetherWith
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.initializer
@@ -279,5 +280,36 @@ fun LifecycleSnippet(onRefresh: () -> Unit) {
     androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
         onRefresh()
         onPauseOrDispose { }
+    }
+}
+
+/* ---------- Search bar that hides on scroll (material3 1.13) ---------- */
+
+@Composable
+fun SearchBarScrollSnippet() {
+    val textState = androidx.compose.foundation.text.input.rememberTextFieldState()
+    val searchState = androidx.compose.material3.rememberSearchBarState()
+    // Saved scroll position of the bar; survives recreation.
+    val scrollState = androidx.compose.material3.rememberSearchBarScrollState()
+    val scrollBehavior = androidx.compose.material3.SearchBarDefaults.enterAlwaysSearchBarScrollBehavior(scrollState = scrollState)
+    androidx.compose.material3.Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        topBar = {
+            androidx.compose.material3.AppBarWithSearch(
+                state = searchState,
+                inputField = {
+                    androidx.compose.material3.SearchBarDefaults.InputField(
+                        textFieldState = textState,
+                        searchBarState = searchState,
+                        onSearch = {},
+                    )
+                },
+                scrollBehavior = scrollBehavior,
+            )
+        },
+    ) { padding ->
+        androidx.compose.foundation.lazy.LazyColumn(contentPadding = padding) {
+            items(50) { Text("Result $it") }
+        }
     }
 }

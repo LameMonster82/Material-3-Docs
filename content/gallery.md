@@ -104,6 +104,7 @@ Pages not listed here go at the end of their category.
 - Bottom sheet
 - Carousel
 - Swipe to dismiss
+- Scrollbar
 
 ## Communication
 - Dialog

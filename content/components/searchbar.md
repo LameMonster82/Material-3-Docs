@@ -21,6 +21,8 @@ Both get a `SearchBarState` from `rememberSearchBarState()`. The text lives in a
 
 Make the field with `SearchBarDefaults.InputField`. Pass it the text state, the search bar state, and `onSearch`, which runs when the user presses the search key.
 
+To hide the bar while the user scrolls down and show it again when they scroll up, pass `scrollBehavior = SearchBarDefaults.enterAlwaysSearchBarScrollBehavior()` to `AppBarWithSearch`, and add `Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)` to the `Scaffold`. Since material3 1.13 its position lives in a [[SearchBarScrollState]], which is saved when the app is recreated.
+
 Before material3 1.13 there was also an older form, `SearchBar(expanded = ...)`, and `DockedSearchBar`. Both are deprecated now: use `SearchBar` with a state and an expanded bar, like `ExpandedDockedSearchBar` for a drop-down.
 
 ## param state

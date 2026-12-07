@@ -2,7 +2,9 @@
 title: Carousel
 api: HorizontalMultiBrowseCarousel
 variants: [HorizontalUncontainedCarousel, HorizontalCenteredHeroCarousel]
+parts: [carouselParallaxScrollEffect]
 familyTitle: Carousel types
+also: [CarouselParallaxScrollEffectState]
 category: Containment
 thumb: carousel.multibrowse
 summary: A scrolling row of items, usually images, that change size as they move.
@@ -62,3 +64,25 @@ All items have the same width. Items at the edge are cut off.
 One big item in the middle, with small items on both sides.
 
 ::example carousel.hero
+
+## variant carouselParallaxScrollEffect
+A modifier that gives the items of your own `LazyRow` or lazy grid the look of a carousel: each item is clipped to a shape, and its content moves a little slower than the list while scrolling (parallax). New in material3 1.13.
+
+Unlike the carousels above, items can have **different sizes**, like photos with different aspect ratios.
+
+::example carousel.parallax
+
+1. Create the effect state from the list state: `remember(listState) { CarouselParallaxScrollEffectState(listState) }`.
+2. Add `Modifier.carouselParallaxScrollEffect(index, state, shape)` to each item, before its background or image.
+
+## param index
+The position of this item in the list.
+
+## param state@carouselParallaxScrollEffect
+The effect state, made from the list state: `remember(listState) { CarouselParallaxScrollEffectState(listState) }`.
+
+## param shape@carouselParallaxScrollEffect
+The shape each item is clipped to, like `MaterialTheme.shapes.extraLarge`.
+
+## param border@carouselParallaxScrollEffect
+An outline around each item, drawn on the clipped shape.

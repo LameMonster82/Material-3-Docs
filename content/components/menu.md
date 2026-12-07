@@ -19,6 +19,10 @@ The menu is shown while `expanded` is `true`. You keep that in a variable.
 
 ::example menu.icons
 
+For options that stay on or off, use [[CheckableDropdownMenuItem]]. For one choice from a few, use [[SelectableDropdownMenuItem]]. Both are new in material3 1.13 and work inside `DropdownMenuGroup`s:
+
+::example menu.checkable
+
 Expressive menus can split items into groups: put `DropdownMenuGroup`s inside a `DropdownMenuPopup`.
 
 To pick a value in a form, use an [[ExposedDropdownMenuBox]] instead.
@@ -116,5 +120,9 @@ Where the popup opens. The default puts it next to its parent.
 ## variant CheckableDropdownMenuItem
 An Expressive menu item that works like a checkbox: it shows a checkmark when `checked`, and stays in the menu. Use it for options like "Show hidden files". Before material3 1.13 this was a form of `DropdownMenuItem`.
 
+::example menu.checkable
+
 ## variant SelectableDropdownMenuItem
 An Expressive menu item that works like a radio button: one item of a group is `selected`. Use it for choices like "Sort by: name, date, size". Before material3 1.13 this was a form of `DropdownMenuItem`.
+
+::example menu.checkable
